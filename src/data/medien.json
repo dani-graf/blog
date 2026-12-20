@@ -1,5 +1,125 @@
 [
  {
+  "id": "DG-0383",
+  "datum": "2026-12-16",
+  "ungefaehr": false,
+  "medium": "24 heures",
+  "titel": "Signatures: près de 10’000 paraphes invalidés en un an",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.24heures.ch/signatures-pres-de-10000-paraphes-invalides-en-un-an-151737803664",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0382",
+  "datum": "2026-12-16",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "«Familienfälle»: Tausende Unterschriften für ungültig erklärt – Bund wehrt sich gegen Kritik",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.tagesanzeiger.ch/unterschriften-9866-familienfaelle-fuer-ungueltig-erklaert-192687304656",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0381",
+  "datum": "2026-12-14",
+  "ungefaehr": false,
+  "medium": "20 minutes (Romandie)",
+  "titel": "Pétition à Berne: la Fondation pour la démocratie directe réclame un moratoire",
+  "format": "text",
+  "art": null,
+  "organisation": "Stiftung für direkte Demokratie",
+  "link": "https://www.20min.ch/fr/story/initiative-et-referendum-moratoire-reclame-sur-les-invalidations-de-signatures-103685145",
+  "abo": false,
+  "geprueft": true,
+  "status": "Organisation im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0380",
+  "datum": "2026-12-14",
+  "ungefaehr": false,
+  "medium": "20 Minuten",
+  "titel": "Ungültige Unterschriften: Stiftung reicht Petition gegen Bundeskanzlei ein",
+  "format": "text",
+  "art": null,
+  "organisation": "Stiftung für direkte Demokratie",
+  "link": "https://www.20min.ch/story/bei-initiativen-10-000-unterschriften-ungueltig-stiftung-und-bern-zoffen-sich-103685314",
+  "abo": false,
+  "geprueft": true,
+  "status": "Organisation im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0379",
+  "datum": "2026-11-20",
+  "ungefaehr": false,
+  "medium": "watson (Romandie)",
+  "titel": "Fraude à la récolte de signatures, la solution montre sa limite",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.watson.ch/fr/suisse/politique/839649841-fraude-a-la-recolte-de-signatures-la-solution-montre-sa-limite",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0378",
+  "datum": "2026-11-20",
+  "ungefaehr": false,
+  "medium": "CH Media, Tagblatt",
+  "titel": "Unterschriften-Bschiss: Stiftung warnt vor Folgen der Kontrollen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.tagblatt.ch/schweiz/unterschriften-bschiss-stiftung-warnt-vor-folgen-der-kontrollen-ld.4270137",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0377",
+  "datum": "2026-11-11",
+  "ungefaehr": false,
+  "medium": "WOZ",
+  "titel": "Auf allen Kanälen: Slogans gesucht",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.woz.ch/2646/auf-allen-kanaelen/slogans-gesucht/!JC2AT2E107RY",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0376",
+  "datum": "2026-10-22",
+  "ungefaehr": false,
+  "medium": "Inside IT",
+  "titel": "Bund sucht Leitung E-ID",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.inside-it.ch/bund-sucht-leitung-e-id-20261022",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0236",
   "datum": "2026-09-21",
   "ungefaehr": false,
@@ -45,6 +165,21 @@
   "highlight": null
  },
  {
+  "id": "DG-0375",
+  "datum": "2026-08-26",
+  "ungefaehr": false,
+  "medium": "Bajour",
+  "titel": "Ein Demokratie-Labor auf der Theaterbühne",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://bajour.ch/a/ein-demokratie-labor-auf-der-theaterbuehne",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0271",
   "datum": "2026-08-25",
   "ungefaehr": false,
@@ -75,6 +210,21 @@
   "highlight": null
  },
  {
+  "id": "DG-0374",
+  "datum": "2026-08-19",
+  "ungefaehr": false,
+  "medium": "CH Media, Aargauer Zeitung",
+  "titel": "Neue Unterschriftenregeln bei Initiativen: Kritik von Betroffenen",
+  "format": "text",
+  "art": null,
+  "organisation": "Stiftung für direkte Demokratie",
+  "link": "https://www.aargauerzeitung.ch/schweiz/neue-unterschriftenregeln-bei-initiativen-kritik-von-betroffenen-ld.4218149",
+  "abo": false,
+  "geprueft": true,
+  "status": "Organisation im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0276",
   "datum": "2026-08-18",
   "ungefaehr": false,
@@ -87,6 +237,51 @@
   "abo": false,
   "geprueft": true,
   "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
+  "highlight": null
+ },
+ {
+  "id": "DG-0373",
+  "datum": "2026-07-20",
+  "ungefaehr": false,
+  "medium": "SRF Rendez-vous",
+  "titel": "Chancen und Risiken der elektronischen Unterschriftensammlung",
+  "format": "audio",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.srf.ch/play/radio/redirect/detail/51e7ea18-54ed-37b2-ab0d-15a9ed285bbd",
+  "abo": false,
+  "geprueft": true,
+  "status": "Laut Daniel (Auswahl 20.12.2026)",
+  "highlight": null
+ },
+ {
+  "id": "DG-0372",
+  "datum": "2026-06-28",
+  "ungefaehr": false,
+  "medium": "Politbeobachter",
+  "titel": "Lebensmittelschutzinitiative gescheitert",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://politbeobachter.ch/news/lebensmittelschutzinitiative-gescheitert-1",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0371",
+  "datum": "2026-06-19",
+  "ungefaehr": false,
+  "medium": "Inside IT",
+  "titel": "Parlament macht Weg frei für E-Collecting",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.inside-it.ch/parlament-macht-weg-frei-fuer-e-collecting-20260619",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -345,6 +540,66 @@
   "highlight": null
  },
  {
+  "id": "DG-0370",
+  "datum": "2026-03-27",
+  "ungefaehr": false,
+  "medium": "Blick (Romandie)",
+  "titel": "Votations: Un nombre affolant de fraudes à la signature",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.blick.ch/fr/suisse/votations-un-nombre-affolant-de-fraudes-a-la-signature/j3rgw7v",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0369",
+  "datum": "2026-03-26",
+  "ungefaehr": false,
+  "medium": "Blick (Romandie)",
+  "titel": "Code de conduite lancé contre les signatures falsifiées",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.blick.ch/fr/suisse/code-de-conduite-lance-contre-les-signatures-falsifiees/4ww4t55",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0368",
+  "datum": "2026-03-26",
+  "ungefaehr": false,
+  "medium": "RTS",
+  "titel": "Un code de conduite lancé pour lutter contre les signatures falsifiées",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.rts.ch/info/suisse/2026/article/code-de-conduite-contre-les-fausses-signatures-lance-par-la-confederation-29194822.html",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0367",
+  "datum": "2026-03-26",
+  "ungefaehr": false,
+  "medium": "Blick",
+  "titel": "Kritik an neuen Regeln für Beglaubigung von Unterschriften",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.blick.ch/politik/kritik-an-neuen-regeln-fuer-beglaubigung-von-unterschriften/xmvkzge",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0231",
   "datum": "2026-03-08",
   "ungefaehr": false,
@@ -390,6 +645,21 @@
   "highlight": null
  },
  {
+  "id": "DG-0366",
+  "datum": "2026-02-10",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Tina, Katrin und Marco als Sparringspartner",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.persoenlich.com/digital/tina-katrin-und-marco-als-sparringspartner",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0230",
   "datum": "2026-02-02",
   "ungefaehr": false,
@@ -402,6 +672,51 @@
   "abo": false,
   "geprueft": true,
   "status": "19.10.2026 geprüft (Spotify, Captivate-Feed)",
+  "highlight": null
+ },
+ {
+  "id": "DG-0365",
+  "datum": "2026-01-30",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Damit schärfen die Gegner ihre Argumentation",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.persoenlich.com/digital/damit-scharfen-die-gegner-ihre-argumentation",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0364",
+  "datum": "2026-01-19",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Die Gegner diskutieren am Küchentisch",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.persoenlich.com/gesellschaft/die-gegner-diskutieren-am-kuchentisch",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0363",
+  "datum": "2026-01-16",
+  "ungefaehr": false,
+  "medium": "20 Minuten",
+  "titel": "Zu viele Initiativen? Debatte um 100’000 Unterschriften",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.20min.ch/story/zu-viele-initiativen-debatte-um-100-000-unterschriften-103482535",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -435,6 +750,51 @@
   "highlight": null
  },
  {
+  "id": "DG-0362",
+  "datum": "2025-11-13",
+  "ungefaehr": false,
+  "medium": "RTS",
+  "titel": "La Chancellerie fédérale plus stricte dans la vérification des signatures",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.rts.ch/info/suisse/2025/article/controle-des-signatures-renforce-la-democratie-directe-suisse-en-danger-29056977.html",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0361",
+  "datum": "2025-11-12",
+  "ungefaehr": false,
+  "medium": "20 minutes (Romandie)",
+  "titel": "Changement de règles: la Chancellerie fédérale invalide des signatures",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.20min.ch/fr/story/initiatives-populaires-la-chancellerie-federale-invalide-des-milliers-de-signatures-103449642",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0360",
+  "datum": "2025-11-12",
+  "ungefaehr": false,
+  "medium": "Nau.ch",
+  "titel": "Änderung bei Initiativen: Tausende Unterschriften plötzlich ungültig",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.nau.ch/politik/bundeshaus/anderung-bei-initiativen-tausende-unterschriften-plotzlich-ungultig-67064640",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0279",
   "datum": "2025-11-08",
   "ungefaehr": false,
@@ -446,7 +806,7 @@
   "link": "https://www.youtube.com/watch?v=tqQhw4aDsqI",
   "abo": false,
   "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
+  "status": "Auftritt noch nicht geklärt (Stand 20.10.2026); laut Daniel trotzdem auf Webseite",
   "highlight": null
  },
  {
@@ -462,6 +822,21 @@
   "abo": false,
   "geprueft": true,
   "status": "laut Daniel 19.10.2026; Folge und Datum über Simplecast belegt, Audio nicht angehört",
+  "highlight": null
+ },
+ {
+  "id": "DG-0359",
+  "datum": "2025-09-04",
+  "ungefaehr": false,
+  "medium": "Bajour",
+  "titel": "«Digitalisierung abzulehnen, ist keine Option»",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "link": "https://bajour.ch/a/daniel-graf-ueber-die-abstimmung-zur-e-id-digitalisierung",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -600,6 +975,21 @@
   "highlight": null
  },
  {
+  "id": "DG-0358",
+  "datum": "2025-04-03",
+  "ungefaehr": false,
+  "medium": "SRF News",
+  "titel": "«Unterschriften-Bschiss»: Wenn sogar der Roboter unterschreibt",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.srf.ch/news/schweiz/sammelfirmen-unter-verdacht-unterschriften-bschiss-wenn-sogar-der-roboter-unterschreibt",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0224",
   "datum": "2025-03-01",
   "ungefaehr": false,
@@ -615,6 +1005,21 @@
   "highlight": null
  },
  {
+  "id": "DG-0357",
+  "datum": "2025-01-19",
+  "ungefaehr": false,
+  "medium": "Nau.ch",
+  "titel": "Künstliche Intelligenz kann jetzt Unterschriften fälschen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.nau.ch/news/schweiz/kunstliche-intelligenz-kann-jetzt-unterschriften-falschen-66889696",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0095",
   "datum": "2024-12-04",
   "ungefaehr": false,
@@ -627,6 +1032,21 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0356",
+  "datum": "2024-11-12",
+  "ungefaehr": false,
+  "medium": "SRF News",
+  "titel": "Runde Tische: Beliebtes Polit-Instrument, bescheidene Wirkung",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.srf.ch/news/schweiz/haeufige-loesungssuche-runde-tische-beliebtes-polit-instrument-bescheidene-wirkung",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -720,6 +1140,21 @@
   "highlight": null
  },
  {
+  "id": "DG-0355",
+  "datum": "2024-09-12",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Unterschriften-Bschiss: Rasche Massnahmen gefordert",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.aargauerzeitung.ch/schweiz/volksinitiativen-unterschriften-bschiss-stellt-komitees-vor-probleme-ld.2668685",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0163",
   "datum": "2024-09-12",
   "ungefaehr": false,
@@ -780,6 +1215,21 @@
   "highlight": 5
  },
  {
+  "id": "DG-0354",
+  "datum": "2024-09-04",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Unterschriften-Skandal: Politik muss rasch handeln",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.aargauerzeitung.ch/schweiz/unterschriften-zoegern-der-politik-waere-verheerend-experte-fordert-rasches-handeln-vom-bundesrat-nach-unterschriftenskandal-ld.2663850",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0133",
   "datum": "2024-09-04",
   "ungefaehr": false,
@@ -792,6 +1242,21 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0353",
+  "datum": "2024-09-03",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "«So wird eine Initiative zur Ware»",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "link": "https://www.tagesanzeiger.ch/unterschriften-bschiss-campaigner-vergleicht-initiative-mit-pizza-106353335173",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -1451,7 +1916,7 @@
   "link": "https://www.youtube.com/watch?v=zUcytX4QZ3Q",
   "abo": false,
   "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
+  "status": "Auftritt noch nicht geklärt (Stand 20.10.2026); laut Daniel trotzdem auf Webseite",
   "highlight": null
  },
  {
@@ -1481,7 +1946,7 @@
   "link": "https://www.youtube.com/watch?v=vr00p2WioKI",
   "abo": false,
   "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
+  "status": "Auftritt noch nicht geklärt (Stand 20.10.2026); laut Daniel trotzdem auf Webseite",
   "highlight": null
  },
  {
@@ -1527,6 +1992,21 @@
   "abo": true,
   "geprueft": true,
   "status": "eigener Tweet 14.03.2021: «fürs Porträt @hossli»; Titel passt",
+  "highlight": null
+ },
+ {
+  "id": "DG-0352",
+  "datum": "2021-03-11",
+  "ungefaehr": false,
+  "medium": "Bajour",
+  "titel": "Dani gegen Goliath",
+  "format": "text",
+  "art": "Porträt",
+  "organisation": null,
+  "link": "https://bajour.ch/a/dani-gegen-goliath",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -1856,7 +2336,7 @@
   "link": "https://www.youtube.com/watch?v=bs4V23fNMkE",
   "abo": false,
   "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
+  "status": "Auftritt noch nicht geklärt (Stand 20.10.2026); laut Daniel trotzdem auf Webseite",
   "highlight": null
  },
  {
@@ -2036,7 +2516,7 @@
   "link": "https://www.youtube.com/watch?v=13nynGnE9WE",
   "abo": false,
   "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
+  "status": "Auftritt noch nicht geklärt (Stand 20.10.2026); laut Daniel trotzdem auf Webseite",
   "highlight": null
  },
  {
@@ -2082,6 +2562,21 @@
   "abo": true,
   "geprueft": true,
   "status": "Name im Artikeltext, automatisch geprüft 18.10.2026",
+  "highlight": null
+ },
+ {
+  "id": "DG-0351",
+  "datum": "2020-03-08",
+  "ungefaehr": false,
+  "medium": "Le Temps",
+  "titel": "Daniel Graf, le démocrate 4.0",
+  "format": "text",
+  "art": "Porträt",
+  "organisation": null,
+  "link": "https://www.letemps.ch/suisse/daniel-graf-democrate-40",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -2651,7 +3146,7 @@
   "link": "https://www.youtube.com/watch?v=pG-B7LuuCV0",
   "abo": false,
   "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
+  "status": "Auftritt noch nicht geklärt (Stand 20.10.2026); laut Daniel trotzdem auf Webseite",
   "highlight": null
  },
  {
@@ -2802,7 +3297,7 @@
   "abo": false,
   "geprueft": true,
   "status": "19.10.2026 geprüft",
-  "highlight": 7
+  "highlight": null
  },
  {
   "id": "DG-0261",

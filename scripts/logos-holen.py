@@ -13,7 +13,7 @@ QUELLEN={
 "persoenlich":"persoenlich.com","publiceye":"publiceye.ch","republik":"republik.ch","schweizermonat":"schweizermonat.ch",
 "socialmediagipfel":"socialmediagipfel.ch","tagblatt":"tagblatt.ch","tdg":"tdg.ch","telebasel":"telebasel.ch",
 "philanthropist":"thephilanthropist.ch","teletop":"toponline.ch","tsri":"tsri.ch","watson":"watson.ch","woz":"woz.ch",
-"zeit":"zeit.de","swissinfo":"swissinfo.ch","radio24":"radio24.ch","radiomunot":"radiomunot.ch","apropos":"tagesanzeiger.ch",
+"zeit":"zeit.de","swissinfo":"swissinfo.ch","radio24":"radio24.ch","radiomunot":"radiomunot.ch","24heures":"24heures.ch","insideit":"inside-it.ch","nau":"nau.ch","politbeobachter":"politbeobachter.ch","apropos":"tagesanzeiger.ch",
 }
 # Medium (exakt) -> key; sonst Prefix-Regeln; sonst Domain
 MEDIEN={"20 Minuten":"20min","Radio 3FACH":"3fach","Aargauer Zeitung":"az","CH Media":"az","Tages-Anzeiger Apropos":"tagesanzeiger",
@@ -27,6 +27,8 @@ MEDIEN={"20 Minuten":"20min","Radio 3FACH":"3fach","Aargauer Zeitung":"az","CH M
 "Tribune de Genève":"tdg","Telebasel":"telebasel","Telebasel punkt6 thema":"telebasel","The Philanthropist":"philanthropist",
 "Tele TOP":"teletop","Tsüri":"tsri","Watson":"watson","watson":"watson","WOZ":"woz","DIE ZEIT":"zeit","SWI swissinfo":"swissinfo",
 "Radio 24":"radio24","Radio Munot":"radiomunot","Tages-Anzeiger":"tagesanzeiger","NZZ":"nzz","NZZ am Sonntag":"nzz",
+"20 minutes (Romandie)":"20min","Blick (Romandie)":"blick","watson (Romandie)":"watson","24 heures":"24heures","Inside IT":"insideit","Nau.ch":"nau","Politbeobachter":"politbeobachter",
+"CH Media, Aargauer Zeitung":"az","CH Media, Tagblatt":"tagblatt",
 "RTS":"rts","RTS 19h30":"rts","RSI Info":"rsi"}
 if "--json-only" not in sys.argv:
     for k,dom in QUELLEN.items():
