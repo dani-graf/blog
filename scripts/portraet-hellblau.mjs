@@ -2,7 +2,9 @@
 // Aufruf (macOS, alles lokal):
 //   swift scripts/portraet-maske.swift src/assets/ueber-mich/daniel-graf.jpg /tmp/maske.png
 //   node scripts/portraet-hellblau.mjs /tmp/maske.png [alpha-pruefbild.png]
-// Ergebnis: src/assets/ueber-mich/daniel-graf-hellblau.png (4:5, deckend)
+// Ergebnis: src/assets/ueber-mich/daniel-graf-hellblau.png (4:5, deckend, gerade; daraus entsteht die Sharing-Karte)
+//         + src/assets/ueber-mich/daniel-graf-hellblau-schraeg.png (4:5, deckend, 7° im Uhrzeigersinn gedreht,
+//           Schulter schliesst rechts an den Bildrand an; Porträt der Startseite)
 //
 // Ablauf: Vision-Maske → unsichere Randzone (breit am Haar, schmal am Körper) → Alphawerte
 // nach Levin u. a. («closed-form matting») → alte Wand unter dem Rand schätzen →
@@ -12,6 +14,9 @@ import sharp from 'sharp';
 
 const QUELLE = 'src/assets/ueber-mich/daniel-graf.jpg';
 const ZIEL = 'src/assets/ueber-mich/daniel-graf-hellblau.png';
+const ZIEL_SCHRAEG = 'src/assets/ueber-mich/daniel-graf-hellblau-schraeg.png';
+// Schräge Fassung: Winkel (Uhrzeigersinn), Breite des Ausschnitts in Foto-px, Luft über dem Haar, Anschnitt rechts (Foto-px)
+const SCHRAEG = { g: 7, w: 1416, luft: 118, cut: 16 };
 const BLAU = [0xa9, 0xd6, 0xf5];
 // Ausschnitt im Foto (4:5): Luft über dem Haar, beide Arme ganz, unten durch das T-Shirt geschnitten
 const AUS = { left: -9, top: 78, width: 1416, height: 1770 };
@@ -291,3 +296,29 @@ const gross = await sharp(aus, { raw: { width: W, height: H, channels: 3 } })
 	.extend({ left: -AUS.left, right: Math.max(0, rechts), background: { r: BLAU[0], g: BLAU[1], b: BLAU[2] } }).png().toBuffer();
 await sharp(gross).extract({ left: 0, top: AUS.top, width: AUS.width, height: AUS.height }).png({ compressionLevel: 9 }).toFile(ZIEL);
 console.log(`${ZIEL}: ${AUS.width}×${AUS.height}`);
+
+// Schräge Fassung: das ganze Bild (Foto-Format) samt Alphakanal um SCHRAEG.g drehen, dann so ausschneiden,
+// dass die rechte Schulter 'cut' px über den Rand hinausreicht (kein Spalt). Doppelte Auflösung beim Drehen.
+{
+	const v = SCHRAEG, F = 2, BG = { r: BLAU[0], g: BLAU[1], b: BLAU[2] };
+	const al = Buffer.from(alpha.map((a) => a * 255)); // wie die Alpha-Prüfdatei: auf 8 Bit gekürzt
+	const gross = await sharp(aus, { raw: { width: W, height: H, channels: 3 } }).resize(W * F, H * F, { kernel: 'lanczos3' }).png({ compressionLevel: 1 }).toBuffer();
+	const t = (v.g * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t);
+	let mx = -1e9, T = 1e9;
+	for (let y = 0; y < H; y++) {
+		let l = -1, r = -1;
+		for (let x = 0; x < W; x++) if (al[y * W + x] > 127) { if (l < 0) l = x; r = x + 1; }
+		if (l < 0) continue;
+		mx = Math.max(mx, c * r - s * y);
+		T = Math.min(T, s * l + c * y, s * r + c * y);
+	}
+	const hoehe = v.w * 1.25, x0 = mx - v.cut - v.w, y0 = T - v.luft; // Ausschnitt im gedrehten Koordinatensystem
+	const bw = Math.round(v.w * F), bh = Math.round(hoehe * F);
+	const { data, info } = await sharp(gross).affine([[c, -s], [s, c]], { background: BG, interpolator: 'bicubic' }).png({ compressionLevel: 1 }).toBuffer({ resolveWithObject: true });
+	const left = Math.round(x0 * F + s * H * F), top = Math.round(y0 * F);
+	const e = { left: Math.max(0, -left), top: Math.max(0, -top), right: Math.max(0, left + bw - info.width), bottom: Math.max(0, top + bh - info.height) };
+	const ex = await sharp(data).extend({ ...e, background: BG }).png({ compressionLevel: 1 }).toBuffer();
+	await sharp(ex).extract({ left: left + e.left, top: top + e.top, width: bw, height: bh }).removeAlpha()
+		.resize(AUS.width, AUS.height, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toFile(ZIEL_SCHRAEG);
+	console.log(`${ZIEL_SCHRAEG}: ${AUS.width}×${AUS.height}, ${v.g}°`);
+}

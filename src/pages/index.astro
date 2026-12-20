@@ -9,7 +9,7 @@ import Header from '../components/Header.astro';
 import MedienLogo from '../components/MedienLogo.astro';
 import Sozial from '../components/Sozial.astro';
 import Titelbild from '../components/Titelbild.astro';
-import portrait from '../assets/ueber-mich/daniel-graf-hellblau.png'; // erzeugt mit scripts/portraet-hellblau.mjs
+import portrait from '../assets/ueber-mich/daniel-graf-hellblau-schraeg.png'; // erzeugt mit scripts/portraet-hellblau.mjs (7° gedreht; die Sharing-Karte nutzt die gerade Fassung)
 import aktionBild from '../assets/aktion/bern.jpg';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { datumLang, FORMAT, medienDatum, startseitenDaten } from '../lib/startseite';
@@ -18,7 +18,7 @@ import '../styles/start.css';
 
 const d = await startseitenDaten();
 const [aufmacher, ...weitere] = d.highlights;
-const portraitAlt = 'Daniel Graf mit Brille und schwarzem T-Shirt, die Arme verschränkt, vor hellblauem Hintergrund';
+const portraitAlt = 'Daniel Graf mit Brille und schwarzem T-Shirt, die Arme verschränkt, lehnt am Rand einer hellblauen Fläche';
 // Aktion Kundgebung Bern (befristet): spätere Builds lassen sie weg, das Skript blendet sie im bereits gebauten Stand aus
 const AKTION_ENDE = '2026-11-21T23:59:00+01:00';
 const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
