@@ -4,13 +4,13 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Sozial from '../components/Sozial.astro';
 import { Image } from 'astro:assets';
-// Hemd leicht geglättet (Daniel, 20.12.2026): Stofffläche mit GPT-6 überarbeitet, alles andere pixelgleich mit daniel-graf-hemd-hellblau.png
-import portrait from '../assets/ueber-mich/daniel-graf-hemd-gebuegelt.png';
-import portraitQuer from '../assets/ueber-mich/daniel-graf-hemd-quer.jpg';
+// Foto mit Schild statt Studioporträt (Daniel, 20.12.2026); die Porträts im weinroten Hemd liegen weiter unter assets/ueber-mich/
+import portrait from '../assets/ueber-mich/daniel-graf-schild.jpg';
+import portraitQuer from '../assets/ueber-mich/daniel-graf-schild-quer.jpg';
 
-// Social-Vorschau: Querausschnitt (1200×630) aus dem Porträt, erzeugt von scripts/og-standard.mjs.
-const querAlt = 'Daniel Graf mit Brille und weinrotem Hemd vor hellblauem Hintergrund, Porträt';
-const portraitAlt = 'Daniel Graf mit Brille und weinrotem Hemd vor hellblauem Hintergrund';
+// Social-Vorschau: Querausschnitt (1200×630) aus demselben Foto.
+const querAlt = 'Daniel Graf mit roter Mütze hält ein Kartonschild mit der Aufschrift «Ohne Journis keine Demokratie», hinter ihm der Tamedia-Hauptsitz mit dem Logo der TX Group';
+const portraitAlt = 'Daniel Graf mit roter Mütze hält ein Kartonschild mit der Aufschrift «Ohne Journis keine Demokratie», hinter ihm der Tamedia-Hauptsitz mit dem Logo der TX Group';
 ---
 
 <!doctype html>
@@ -38,12 +38,11 @@ const portraitAlt = 'Daniel Graf mit Brille und weinrotem Hemd vor hellblauem Hi
 				display: block;
 				width: 100%;
 				height: auto;
-				aspect-ratio: 20 / 21; /* unten kurz über dem Ellbogen, oben wenig Luft (Daniel, 20.12.2026) */
+				aspect-ratio: 20 / 21;
 				max-height: 70vh;
 				object-fit: cover;
-				object-position: 50% 29%;
+				object-position: 50% 60%; /* TX-Logo, Schild und Mütze ganz im Bild */
 				border-radius: 0;
-				background: #a9d6f5; /* auch im Dunkelmodus: das Porträt ist auf Hellblau freigestellt */
 			}
 			.ueber-bild figcaption {
 				margin-top: 8px;
@@ -123,7 +122,6 @@ const portraitAlt = 'Daniel Graf mit Brille und weinrotem Hemd vor hellblauem Hi
 						loading="eager"
 						fetchpriority="high"
 					/>
-					<figcaption>Foto: Katharina Schillinger</figcaption>
 				</figure>
 				<div class="ueber-text">
 					<p class="ueber-lead">Ich lebe in Basel und beschäftige mich seit über 20 Jahren mit einer Frage: Wie gelingt das Update der Demokratie?</p>
