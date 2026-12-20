@@ -74,14 +74,7 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 								<li>
 									<h3>{p.name}</h3>
 									<p class="teaser">{p.kurz}</p>
-									{p.themaAnzahl > 0 && <a class="mehr-link" href={`/themen/${p.themaSlug}/`}>Beiträge zum Thema</a>}
-									{p.themenLinks.length > 0 && (
-										<p class="hashtags">
-											{p.themenLinks.map((t) => (
-												<a href={`/themen/${t.slug}/`}>#{t.name}</a>
-											))}
-										</p>
-									)}
+									{p.themaAnzahl > 0 && <a class="mehr-link" href={`/themen/${p.themaSlug}/`} aria-label={`Mehr zu ${p.name}`}>Mehr</a>}
 								</li>
 							))}
 						</ul>
@@ -93,7 +86,7 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 				aufmacher && (
 					<section class="band" aria-labelledby="hl-titel">
 						<div class="wrap">
-							<h2 id="hl-titel">Ausgewählte Texte</h2>
+							<h2 id="hl-titel">Aktuell</h2>
 							<div class={`hl hl-${d.highlights.length}`}>
 								<a class="hl-gross" href={`/blog/${aufmacher.id}/`}>
 									<Titelbild post={aufmacher} class="r32" sizes="(max-width: 760px) 100vw, 680px" />
