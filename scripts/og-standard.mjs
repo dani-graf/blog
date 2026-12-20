@@ -25,6 +25,7 @@ function chrome(args) {
 		[
 			'--headless=new',
 			`--user-data-dir=${join(tmp, 'profil')}`,
+			'--disable-cookie-encryption', // sonst fragt headless_shell nach dem Schlüsselbund
 			'--disable-gpu',
 			'--hide-scrollbars',
 			'--allow-file-access-from-files',
@@ -40,9 +41,10 @@ function chrome(args) {
 
 try {
 	// 1. Standardkarte
-	// Porträt: Ausschnitt aus dem Hochformat (mehr Umfeld), Seitenverhältnis 600:630 wie der Rahmen.
-	// Gewählt am 02.11.2026: Kopf ganz drin, ≥ 40 px Luft links (zur Kante x 600) und über dem Haar.
-	const PORTRAET = { quelle: 'src/assets/ueber-mich/daniel-graf.jpg', left: 381, top: 118, width: 900, height: 945 };
+	// Porträt vor Hellblau #a9d6f5: Ausschnitt Kopf und Oberkörper, Seitenverhältnis 600:630 wie der Rahmen.
+	// Gewählt am 20.12.2026: Kopf ganz drin, ≥ 45 px Luft links (zur Kante x 600) und über dem Haar,
+	// beide Brillengläser im quadratischen Mittelausschnitt (x 285–915).
+	const PORTRAET = { quelle: 'src/assets/ueber-mich/daniel-graf-hellblau.png', left: 380, top: 43, width: 900, height: 945 };
 	const portraet = join(tmp, 'portraet.png');
 	await sharp(join(ROOT, PORTRAET.quelle))
 		.extract({ left: PORTRAET.left, top: PORTRAET.top, width: PORTRAET.width, height: PORTRAET.height })
