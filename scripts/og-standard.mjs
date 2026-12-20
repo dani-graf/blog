@@ -1,6 +1,6 @@
 // Erzeugt die Sharing-Bilder (og:image), reproduzierbar und nur mit lokalen Werkzeugen:
 //   1. src/assets/og-standard.jpg            Standardkarte (Design A6, Iris-Spec 02.11.2026)
-//   2. src/assets/ueber-mich/daniel-graf-hemd-quer.jpg   Querausschnitt für /about/
+//   2. src/assets/ueber-mich/daniel-graf-hemd-quer.jpg   Querausschnitt für /about/ (aus daniel-graf-hemd-hellblau.png)
 //
 // Aufruf (macOS): node scripts/og-standard.mjs
 // Braucht: Google Chrome (Pfad per CHROME überschreibbar), sharp (Projekt-Abhängigkeit),
@@ -76,6 +76,8 @@ try {
 
 	// 2. Querausschnitt für /about/: volle Breite, Höhe 1200:630, Kopf (Gesicht + Haare) mittig
 	const quelle = join(ROOT, 'src/assets/ueber-mich/daniel-graf-hemd.jpg');
+	// Gesichtserkennung am Foto, Ausschnitt aus der freigestellten Fassung vor Hellblau (gleiche Pixelgrösse, siehe scripts/portraet-hemd-hellblau.mjs)
+	const hellblau = join(ROOT, 'src/assets/ueber-mich/daniel-graf-hemd-hellblau.png');
 	const { width: w, height: h } = await sharp(quelle).metadata();
 	const info = JSON.parse(execFileSync('swift', [join(ROOT, 'scripts/gesichter.swift'), quelle], { encoding: 'utf8' }).trim());
 	const hoehe = Math.round((w * 630) / 1200);
@@ -86,9 +88,25 @@ try {
 		const kopfUnten = (fy + fh * 1.1) * h;
 		oben = Math.round((kopfOben + kopfUnten) / 2 - hoehe / 2);
 	}
+	// Luft über dem Haar: oberste Zeile mit deutlich vom Hellblau abweichenden Pixeln (≥ 3 Pixel) suchen, davon LUFT px (Karte) Abstand
+	{
+		const { data, info } = await sharp(hellblau).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+		let haar = 0;
+		for (let y = 0; y < info.height && !haar; y++) {
+			let n = 0;
+			for (let x = 0; x < info.width; x++) {
+				const i = (y * info.width + x) * 3;
+				if (Math.abs(data[i] - 0xa9) + Math.abs(data[i + 1] - 0xd6) + Math.abs(data[i + 2] - 0xf5) > 90) n++;
+			}
+			if (n >= 3) haar = y;
+		}
+		const LUFT = 60, skala = w / 1200;
+		oben = Math.round(haar - LUFT * skala);
+		console.log(`Haaransatz oben bei y ${haar}, Luft ${LUFT} px (Karte)`);
+	}
 	oben = Math.max(0, Math.min(h - hoehe, oben));
 	const quer = join(ROOT, 'src/assets/ueber-mich/daniel-graf-hemd-quer.jpg');
-	await sharp(quelle).extract({ left: 0, top: oben, width: w, height: hoehe }).resize(1200, 630).jpeg({ quality: 85, mozjpeg: true }).toFile(quer);
+	await sharp(hellblau).extract({ left: 0, top: oben, width: w, height: hoehe }).resize(1200, 630).jpeg({ quality: 85, mozjpeg: true }).toFile(quer);
 	console.log(`daniel-graf-hemd-quer.jpg: Ausschnitt y ${oben}–${oben + hoehe} von ${h}, ${Math.round(statSync(quer).size / 1024)} KB`);
 } finally {
 	rmSync(tmp, { recursive: true, force: true });
