@@ -56,8 +56,10 @@ main.start > *:not(.wrap) {
 	display: block;
 	width: 100%;
 	aspect-ratio: 4 / 5;
-	object-fit: cover;
-	object-position: 50% 25%;
+	/* Fläche im Ton des Bilds, auch im Dunkelmodus: Kopf und Arme werden nie beschnitten */
+	background: #a9d6f5;
+	object-fit: contain;
+	object-position: 50% 100%;
 }
 .intro-bild figcaption {
 	margin-top: 8px;
