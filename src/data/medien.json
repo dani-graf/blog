@@ -8,6 +8,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.24heures.ch/signatures-pres-de-10000-paraphes-invalides-en-un-an-151737803664",
   "abo": false,
   "geprueft": true,
@@ -23,6 +27,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.tagesanzeiger.ch/unterschriften-9866-familienfaelle-fuer-ungueltig-erklaert-192687304656",
   "abo": false,
   "geprueft": true,
@@ -38,6 +46,10 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.20min.ch/fr/story/initiative-et-referendum-moratoire-reclame-sur-les-invalidations-de-signatures-103685145",
   "abo": false,
   "geprueft": true,
@@ -53,6 +65,10 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.20min.ch/story/bei-initiativen-10-000-unterschriften-ungueltig-stiftung-und-bern-zoffen-sich-103685314",
   "abo": false,
   "geprueft": true,
@@ -68,6 +84,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.watson.ch/fr/suisse/politique/839649841-fraude-a-la-recolte-de-signatures-la-solution-montre-sa-limite",
   "abo": false,
   "geprueft": true,
@@ -83,6 +103,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.tagblatt.ch/schweiz/unterschriften-bschiss-stiftung-warnt-vor-folgen-der-kontrollen-ld.4270137",
   "abo": false,
   "geprueft": true,
@@ -98,6 +122,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Medien"
+  ],
   "link": "https://www.woz.ch/2646/auf-allen-kanaelen/slogans-gesucht/!JC2AT2E107RY",
   "abo": false,
   "geprueft": true,
@@ -113,6 +140,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.inside-it.ch/bund-sucht-leitung-e-id-20261022",
   "abo": false,
   "geprueft": true,
@@ -128,6 +158,9 @@
   "format": "podcast",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://apropos.simplecast.com/episodes/neues-kapitel-im-unterschriften-bschiss-mit-spuren-in-die-usa-Nx84cNey",
   "abo": false,
   "geprueft": true,
@@ -143,6 +176,10 @@
   "format": "tv",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Bevölkerungsrat",
+   "Basel"
+  ],
   "link": "https://telebasel.ch/sendungen/punkt6-thema/240036",
   "abo": false,
   "geprueft": true,
@@ -158,6 +195,10 @@
   "format": "text",
   "art": "Eigener Text",
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.schweizermonat.ch/die-demokratie-bleibt-mit-den-eu-vertragen-auf-dem-papier-intakt-vor-allem-das-parlament-verliert-jedoch-an-gestaltungsspielraum/",
   "abo": false,
   "geprueft": true,
@@ -173,6 +214,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bevölkerungsrat",
+   "Basel"
+  ],
   "link": "https://bajour.ch/a/ein-demokratie-labor-auf-der-theaterbuehne",
   "abo": false,
   "geprueft": true,
@@ -188,6 +233,10 @@
   "format": "video",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Inklusion",
+   "Jede Unterschrift zählt"
+  ],
   "link": "https://www.youtube.com/watch?v=KTQ2cHhACAs",
   "abo": false,
   "geprueft": true,
@@ -203,6 +252,10 @@
   "format": "video",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Inklusion",
+   "Jede Unterschrift zählt"
+  ],
   "link": "https://www.youtube.com/watch?v=hfA7NB8DoxM",
   "abo": false,
   "geprueft": true,
@@ -218,6 +271,11 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Inklusion",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/neue-unterschriftenregeln-bei-initiativen-kritik-von-betroffenen-ld.4218149",
   "abo": false,
   "geprueft": true,
@@ -233,6 +291,10 @@
   "format": "video",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Inklusion",
+   "Jede Unterschrift zählt"
+  ],
   "link": "https://www.youtube.com/watch?v=lGhgEuRJukw",
   "abo": false,
   "geprueft": true,
@@ -248,6 +310,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Klima & Umwelt"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.10017748",
   "abo": true,
   "geprueft": true,
@@ -263,6 +328,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.srf.ch/play/radio/redirect/detail/51e7ea18-54ed-37b2-ab0d-15a9ed285bbd",
   "abo": false,
   "geprueft": true,
@@ -278,6 +346,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://politbeobachter.ch/news/lebensmittelschutzinitiative-gescheitert-1",
   "abo": false,
   "geprueft": true,
@@ -293,6 +365,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.inside-it.ch/parlament-macht-weg-frei-fuer-e-collecting-20260619",
   "abo": false,
   "geprueft": true,
@@ -308,6 +383,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.watson.ch/schweiz/interview/548385281-demokratieforscher-andreas-glaser-kritisiert-vertraege-mit-der-eu",
   "abo": false,
   "geprueft": true,
@@ -323,6 +402,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.20min.ch/story/svp-warnte-davor-das-sagen-politiker-zu-eu-schutzmassnahmen-vor-demokratieverlust-103584777",
   "abo": false,
   "geprueft": true,
@@ -338,6 +421,10 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.watson.ch/schweiz/eu/276735994-bilaterale-iii-studie-verlangt-wegen-europavertraege-mehr-demokratie",
   "abo": false,
   "geprueft": true,
@@ -353,6 +440,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/eu-vertraege-und-demokratie-studie-sieht-risiko-fuer-mitsprache-ld.4187153",
   "abo": true,
   "geprueft": true,
@@ -368,6 +459,10 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.tagesanzeiger.ch/bilaterale-3-studie-sieht-machtverlust-fuer-parlament-256311098567",
   "abo": true,
   "geprueft": true,
@@ -383,6 +478,10 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/eu-vertraege-und-mitsprache-wie-der-profi-aktivist-daniel-graf-die-demokratie-retten-will-ld.10011491",
   "abo": true,
   "geprueft": true,
@@ -398,6 +497,10 @@
   "format": "tv",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.srf.ch/play/tv/-/video/-?urn=urn:srf:video:5ccba062-eb44-49a8-99d8-8252294756a2",
   "abo": false,
   "geprueft": true,
@@ -413,6 +516,10 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.20min.ch/story/neue-studie-eu-vertraege-duerften-die-direkte-demokratie-unter-druck-setzen-103584774",
   "abo": false,
   "geprueft": true,
@@ -428,6 +535,10 @@
   "format": "audio",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.srf.ch/audio/echo-der-zeit/die-dynamische-rechtsuebernahme-und-die-schweizer-demokratie?partId=Gk0Gyyoi8djjeS8PjZjSO2avVE4",
   "abo": false,
   "geprueft": true,
@@ -443,6 +554,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bevölkerungsrat",
+   "Basel"
+  ],
   "link": "https://fazetten.ch/a/bevoelkerungsrat-kickoff",
   "abo": false,
   "geprueft": true,
@@ -458,6 +573,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bevölkerungsrat",
+   "Basel"
+  ],
   "link": "https://bevoelkerungsrat-basel.ch/__l5e/assets-v1/e5ac5218-37c0-4c13-b5ae-18b9a2c124c7/riehener-zeitung-2026-06-12.pdf",
   "abo": false,
   "geprueft": true,
@@ -473,6 +592,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Netzpolitik",
+   "WeCollect"
+  ],
   "link": "https://www.rts.ch/info/suisse/2026/article/deepfakes-une-petition-de-25-000-signatures-contre-les-violences-en-ligne-29268319.html",
   "abo": false,
   "geprueft": true,
@@ -488,6 +611,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bevölkerungsrat",
+   "Basel"
+  ],
   "link": "https://bajour.ch/a/pilotprojekt-bevoelkerungsrat-in-basel-per-los-zu-mehr-demokratie",
   "abo": false,
   "geprueft": true,
@@ -503,6 +630,10 @@
   "format": "text",
   "art": null,
   "organisation": "Bevölkerungsrat Basel",
+  "themen": [
+   "Bevölkerungsrat",
+   "Basel"
+  ],
   "link": "https://www.bzbasel.ch/basel/basel-stadt/basel-will-bevoelkerungsrat-als-politisches-pilotprojekt-testen-ld.4179566",
   "abo": true,
   "geprueft": true,
@@ -518,6 +649,10 @@
   "format": "audio",
   "art": null,
   "organisation": "Bevölkerungsrat Basel",
+  "themen": [
+   "Bevölkerungsrat",
+   "Basel"
+  ],
   "link": "https://bevoelkerungsrat-basel.ch/#medien",
   "abo": false,
   "geprueft": true,
@@ -533,6 +668,10 @@
   "format": "tv",
   "art": null,
   "organisation": "Bevölkerungsrat Basel",
+  "themen": [
+   "Bevölkerungsrat",
+   "Basel"
+  ],
   "link": "https://www.srf.ch/news/schweiz/direkte-demokratie-wackelt-premiere-in-basel-stimmberechtigte-sind-keine-mehrheit-mehr",
   "abo": false,
   "geprueft": true,
@@ -548,6 +687,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bevölkerungsrat",
+   "Direkte Demokratie"
+  ],
   "link": "https://bevoelkerungsrat-basel.ch/__l5e/assets-v1/f9c08c02-576b-4724-93c5-d127aadc696c/das-magazin-philipp-loser.pdf",
   "abo": false,
   "geprueft": true,
@@ -563,6 +706,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.blick.ch/fr/suisse/votations-un-nombre-affolant-de-fraudes-a-la-signature/j3rgw7v",
   "abo": false,
   "geprueft": true,
@@ -578,6 +724,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.blick.ch/fr/suisse/code-de-conduite-lance-contre-les-signatures-falsifiees/4ww4t55",
   "abo": false,
   "geprueft": true,
@@ -593,6 +742,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.rts.ch/info/suisse/2026/article/code-de-conduite-contre-les-fausses-signatures-lance-par-la-confederation-29194822.html",
   "abo": false,
   "geprueft": true,
@@ -608,6 +760,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.blick.ch/politik/kritik-an-neuen-regeln-fuer-beglaubigung-von-unterschriften/xmvkzge",
   "abo": false,
   "geprueft": true,
@@ -623,6 +778,9 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1931218",
   "abo": true,
   "geprueft": true,
@@ -638,6 +796,11 @@
   "format": "podcast",
   "art": "Gesprächsrunde",
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Campaigning",
+   "SRG",
+   "KI"
+  ],
   "link": "https://open.spotify.com/episode/4hcLN5gYY3fED7uvIpozdv",
   "abo": false,
   "geprueft": true,
@@ -653,6 +816,10 @@
   "format": "video",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "SRG",
+   "Abstimmungen"
+  ],
   "link": "https://www.youtube.com/watch?v=-KozZTcjU7E",
   "abo": false,
   "geprueft": true,
@@ -668,6 +835,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://media.ccc.de/v/dgwk2026-56524-direkte-demokratie-digita",
   "abo": false,
   "geprueft": true,
@@ -683,6 +853,11 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "KI",
+   "SRG",
+   "Campaigning"
+  ],
   "link": "https://www.persoenlich.com/digital/tina-katrin-und-marco-als-sparringspartner",
   "abo": false,
   "geprueft": true,
@@ -698,6 +873,11 @@
   "format": "podcast",
   "art": "Gespräch",
   "organisation": null,
+  "themen": [
+   "SRG",
+   "Campaigning",
+   "KI"
+  ],
   "link": "https://open.spotify.com/episode/070jhlDq4rl8RRKgoENwun",
   "abo": false,
   "geprueft": true,
@@ -713,6 +893,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "SRG",
+   "Campaigning"
+  ],
   "link": "https://www.persoenlich.com/digital/damit-scharfen-die-gegner-ihre-argumentation",
   "abo": false,
   "geprueft": true,
@@ -728,6 +912,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "SRG",
+   "Campaigning"
+  ],
   "link": "https://www.persoenlich.com/gesellschaft/die-gegner-diskutieren-am-kuchentisch",
   "abo": false,
   "geprueft": true,
@@ -743,6 +931,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.20min.ch/story/zu-viele-initiativen-debatte-um-100-000-unterschriften-103482535",
   "abo": false,
   "geprueft": true,
@@ -758,6 +950,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1917840",
   "abo": true,
   "geprueft": true,
@@ -773,6 +968,7 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [],
   "link": "https://www.youtube.com/watch?v=V4g2YvMMqDs",
   "abo": false,
   "geprueft": true,
@@ -788,6 +984,7 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [],
   "link": "https://www.youtube.com/watch?v=1eYHtrd427o",
   "abo": false,
   "geprueft": true,
@@ -803,6 +1000,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.rts.ch/info/suisse/2025/article/controle-des-signatures-renforce-la-democratie-directe-suisse-en-danger-29056977.html",
   "abo": false,
   "geprueft": true,
@@ -818,6 +1019,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.20min.ch/fr/story/initiatives-populaires-la-chancellerie-federale-invalide-des-milliers-de-signatures-103449642",
   "abo": false,
   "geprueft": true,
@@ -833,6 +1038,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.nau.ch/politik/bundeshaus/anderung-bei-initiativen-tausende-unterschriften-plotzlich-ungultig-67064640",
   "abo": false,
   "geprueft": true,
@@ -848,6 +1057,10 @@
   "format": "video",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media",
+   "Campaigning"
+  ],
   "link": "https://www.youtube.com/watch?v=tqQhw4aDsqI",
   "abo": false,
   "geprueft": true,
@@ -863,6 +1076,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1909583",
   "abo": true,
   "geprueft": true,
@@ -878,6 +1095,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1903140",
   "abo": true,
   "geprueft": true,
@@ -893,6 +1114,9 @@
   "format": "podcast",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://apropos.simplecast.com/episodes/unterschriften-bschiss-geht-weiter-involviert-sind-bekannten-svpler-kdqmqIRa",
   "abo": false,
   "geprueft": true,
@@ -908,6 +1132,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://bajour.ch/a/daniel-graf-ueber-die-abstimmung-zur-e-id-digitalisierung",
   "abo": false,
   "geprueft": true,
@@ -923,6 +1151,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.watson.ch/fr/suisse/societe/692560285-vote-comment-l-e-id-pourrait-changer-le-quotidien-des-suisses",
   "abo": false,
   "geprueft": true,
@@ -938,6 +1169,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.watson.ch/schweiz/gesellschaft-politik/296902617-e-id-so-wuerde-sie-unseren-alltag-veraendern",
   "abo": false,
   "geprueft": true,
@@ -953,6 +1187,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.woz.ch/2534/elektronische-identitaet/eine-frage-des-vertrauens/%21B0G2ZFBJ6S8C",
   "abo": false,
   "geprueft": true,
@@ -968,6 +1205,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.youtube.com/watch?v=aEloqXbPfRw",
   "abo": false,
   "geprueft": true,
@@ -983,6 +1224,9 @@
   "format": "podcast",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://apropos.simplecast.com/episodes/digitale-identitat-darum-ist-die-e-id-umstritten-zTEMCzXx",
   "abo": false,
   "geprueft": true,
@@ -998,6 +1242,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bilaterale III"
+  ],
   "link": "https://www.watson.ch/schweiz/eu/727279582-kompass-europa-schweizer-anti-eu-bewegung-waechst-weiter",
   "abo": false,
   "geprueft": true,
@@ -1013,6 +1260,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Lobbying"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1888842",
   "abo": true,
   "geprueft": true,
@@ -1028,6 +1279,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Lobbying"
+  ],
   "link": "https://www.tagesanzeiger.ch/economiesuisse-baut-eine-grosse-kampagnenmaschine-850353217969",
   "abo": false,
   "geprueft": true,
@@ -1043,6 +1298,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.srf.ch/news/schweiz/e-collecting-digitales-unterschriftensammeln-kommt-voran",
   "abo": false,
   "geprueft": true,
@@ -1058,6 +1316,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Klima & Umwelt"
+  ],
   "link": "https://www.rts.ch/info/suisse/2025/article/la-politique-pro-ogm-de-migros-suscite-le-debat-28882621.html",
   "abo": false,
   "geprueft": true,
@@ -1073,6 +1335,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.srf.ch/news/schweiz/sammelfirmen-unter-verdacht-unterschriften-bschiss-wenn-sogar-der-roboter-unterschreibt",
   "abo": false,
   "geprueft": true,
@@ -1088,6 +1353,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://media.ccc.de/v/dgwk2025-56333-pilotprojekt-e-collecting",
   "abo": false,
   "geprueft": true,
@@ -1103,6 +1371,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss",
+   "KI"
+  ],
   "link": "https://www.nau.ch/news/schweiz/kunstliche-intelligenz-kann-jetzt-unterschriften-falschen-66889696",
   "abo": false,
   "geprueft": true,
@@ -1118,6 +1390,9 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Campaigning"
+  ],
   "link": "https://www.moneta.ch/hoffnung-schafft-eine-staerkere-verbindung-als-angst",
   "abo": false,
   "geprueft": true,
@@ -1133,6 +1408,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.srf.ch/news/schweiz/haeufige-loesungssuche-runde-tische-beliebtes-polit-instrument-bescheidene-wirkung",
   "abo": false,
   "geprueft": true,
@@ -1148,6 +1426,9 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://thephilanthropist.ch/demokratie-lebt-vom-engagement-und-muss-aktiv-gefoerdert-werden/",
   "abo": false,
   "geprueft": true,
@@ -1163,6 +1444,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Fundraising"
+  ],
   "link": "https://www.nzz.ch/schweiz/politplattform-wecollect-in-not-fuer-netzaktivist-daniel-graf-zaehlt-jeder-rappen-ld.1852777",
   "abo": true,
   "geprueft": true,
@@ -1178,6 +1463,10 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Fundraising"
+  ],
   "link": "https://www.srf.ch/audio/srf-4-news/kampagnen-plattform-wecollect-in-der-krise?uuid=52ae16b1-e287-47dd-a408-b1995d061c0f",
   "abo": false,
   "geprueft": true,
@@ -1193,6 +1482,9 @@
   "format": "podcast",
   "art": "Gesprächsrunde",
   "organisation": null,
+  "themen": [
+   "ADHS & Neurodiversität"
+  ],
   "link": "https://www.youtube.com/watch?v=Y5svJq5XQh0",
   "abo": false,
   "geprueft": true,
@@ -1208,6 +1500,9 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.srf.ch/news/schweiz/nach-unterschriften-skandal-unterschriftensammeln-fuer-initiativen-wird-doch-noch-digital",
   "abo": false,
   "geprueft": true,
@@ -1223,6 +1518,9 @@
   "format": "podcast",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://apropos.simplecast.com/episodes/die-dreisten-methoden-der-unterschriftensammler-18mTYf8Q",
   "abo": false,
   "geprueft": true,
@@ -1238,6 +1536,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/volksinitiativen-unterschriften-bschiss-stellt-komitees-vor-probleme-ld.2668685",
   "abo": false,
   "geprueft": true,
@@ -1253,6 +1554,9 @@
   "format": "audio",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.srf.ch/play/radio/popupaudioplayer?id=2694e599-eddd-433a-bd98-ff4b1a607b12",
   "abo": false,
   "geprueft": true,
@@ -1268,6 +1572,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.srf.ch/news/schweiz/verdacht-auf-wahlfaelschung-demokratie-stiftung-will-bezahltes-unterschriftensammeln-stoppen",
   "abo": false,
   "geprueft": true,
@@ -1283,6 +1590,9 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.rsi.ch/info/svizzera/Le-raccolte-firme-a-pagamento-%E2%80%9Cvanno-bloccate%E2%80%9D--2250828.html",
   "abo": false,
   "geprueft": true,
@@ -1298,6 +1608,10 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "ADHS & Neurodiversität",
+   "Inklusion"
+  ],
   "link": "https://bajour.ch/a/daniel-graf-spricht-ueber-seine-adhs-diagnose",
   "abo": false,
   "geprueft": true,
@@ -1313,6 +1627,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/unterschriften-zoegern-der-politik-waere-verheerend-experte-fordert-rasches-handeln-vom-bundesrat-nach-unterschriftenskandal-ld.2663850",
   "abo": true,
   "geprueft": true,
@@ -1328,6 +1645,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.beobachter.ch/gesetze-recht/unterschriften-digital-sammeln-darum-gehts-nicht-vorwarts-745307",
   "abo": false,
   "geprueft": true,
@@ -1343,6 +1664,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.tagesanzeiger.ch/unterschriften-bschiss-campaigner-vergleicht-initiative-mit-pizza-106353335173",
   "abo": false,
   "geprueft": true,
@@ -1358,6 +1682,9 @@
   "format": "podcast",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://apropos.simplecast.com/episodes/unterschriften-beschiss-massenhaft-gefalschte-daten-aufgedeckt-t9_Yj37J",
   "abo": false,
   "geprueft": true,
@@ -1373,6 +1700,9 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.srf.ch/play/tv/10-vor-10/video/fokus-bundesbern-nach-unterschriften-betrug-in-aufruhr?urn=urn:srf:video:4fdc0e7e-68d8-4735-9011-029b6dc91ec6",
   "abo": false,
   "geprueft": true,
@@ -1388,6 +1718,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.watson.ch/schweiz/analyse/526984651-gefaelschte-unterschriften-ein-kaufverbot-hilft-nur-bedingt",
   "abo": false,
   "geprueft": true,
@@ -1403,6 +1736,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Basel"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1840825",
   "abo": true,
   "geprueft": true,
@@ -1418,6 +1755,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1839366",
   "abo": true,
   "geprueft": true,
@@ -1433,6 +1774,10 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/daniel-graf-duracell-demokrat-will-einen-sieg-von-blochers-svp-verhindern-aber-jetzt-erhaelt-er-applaus-von-rechts-ld.1838830",
   "abo": true,
   "geprueft": true,
@@ -1448,6 +1793,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/interview-die-warnung-des-radikaldemokraten-graf-die-dynamische-uebernahme-von-eu-recht-gefaehrdet-die-direkte-demokratie-ld.2643243",
   "abo": false,
   "geprueft": true,
@@ -1463,6 +1812,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "ADHS & Neurodiversität",
+   "Basel"
+  ],
   "link": "https://bajour.ch/a/psychische-gesundheit-und-adhs-versorgungskrise-basel",
   "abo": false,
   "geprueft": true,
@@ -1478,6 +1831,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte",
+   "Campaigning"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1830930",
   "abo": true,
   "geprueft": true,
@@ -1493,6 +1850,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte",
+   "Campaigning"
+  ],
   "link": "https://www.letemps.ch/suisse/le-versant-politique-de-la-victoire-de-nemo-a-l-eurovision-un-troisieme-genre-va-t-il-entrer-dans-le-code-civil-suisse",
   "abo": true,
   "geprueft": true,
@@ -1508,6 +1869,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1830088",
   "abo": true,
   "geprueft": true,
@@ -1523,6 +1887,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/keine-totalrevision-der-bundesverfassung-der-linke-politaktivist-daniel-graf-muss-die-rettung-der-demokratie-verschieben-ld.1828233",
   "abo": true,
   "geprueft": true,
@@ -1538,6 +1906,11 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Referendum",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.srf.ch/news/schweiz/direkte-demokratie-ein-warnsignal-an-regierung-und-parlament-in-bern",
   "abo": false,
   "geprueft": true,
@@ -1553,6 +1926,9 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Wahlen"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1824114",
   "abo": true,
   "geprueft": true,
@@ -1568,6 +1944,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "Volksinitiative"
+  ],
   "link": "https://www.schweizermonat.ch/das-establishment-verteidigt-seinen-einfluss/",
   "abo": false,
   "geprueft": true,
@@ -1583,6 +1963,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.srf.ch/news/pflichtdienst-fuer-alle-der-bundesrat-lehnt-die-volksinitiative-fuer-einen-buergerdienst-ab",
   "abo": false,
   "geprueft": true,
@@ -1598,6 +1981,10 @@
   "format": "video",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.youtube.com/watch?v=WJepV-4sOg4",
   "abo": false,
   "geprueft": true,
@@ -1613,6 +2000,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://media.ccc.de/v/dgwk2024-56179-update-schweiz-demokratie",
   "abo": false,
   "geprueft": true,
@@ -1628,6 +2019,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Medien",
+   "Social Media"
+  ],
   "link": "https://www.watson.ch/schweiz/migration/986461612-kanton-bern-kuendigt-zusammenarbeit-mit-baba-news-auf",
   "abo": false,
   "geprueft": true,
@@ -1643,6 +2038,11 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Klima & Umwelt",
+   "Lobbying"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1762852",
   "abo": true,
   "geprueft": true,
@@ -1658,6 +2058,9 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://tsri.ch/a/demokratie-experte-daniel-graf-kritisiert-schweizer-demokratie",
   "abo": false,
   "geprueft": true,
@@ -1673,6 +2076,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.republik.ch/2023/09/12/175-jahre-bundesverfassung-wir-schreiben-die-verfassung-neu",
   "abo": false,
   "geprueft": true,
@@ -1688,6 +2095,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.blick.ch/politik/bundesverfassung-wird-175-jahre-alt-daniel-graf-will-sie-modernisieren-die-schweiz-braucht-ein-systemupdate-id18932572.html",
   "abo": false,
   "geprueft": true,
@@ -1703,6 +2114,9 @@
   "format": "podcast",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung"
+  ],
   "link": "https://apropos.simplecast.com/episodes/die-verfassung-4-4-mC5Hg0Wj",
   "abo": false,
   "geprueft": true,
@@ -1718,6 +2132,10 @@
   "format": "video",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.youtube.com/watch?v=O-hyCPIgDeU",
   "abo": false,
   "geprueft": true,
@@ -1733,6 +2151,9 @@
   "format": "podcast",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung"
+  ],
   "link": "https://www.tagesanzeiger.ch/apropos-der-taegliche-podcast-ist-unsere-verfassung-noch-zeitgemaess-279258999340",
   "abo": false,
   "geprueft": true,
@@ -1748,6 +2169,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.blick.ch/politik/freunde-der-verfassung-lancieren-referendums-plattform/rm6kgwt",
   "abo": false,
   "geprueft": true,
@@ -1763,6 +2188,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Digitale Demokratie",
+   "Campaigning"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1747434",
   "abo": true,
   "geprueft": true,
@@ -1778,6 +2207,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.nzz.ch/meinung/ld.1750678",
   "abo": true,
   "geprueft": true,
@@ -1793,6 +2226,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie",
+   "Bundesverfassung"
+  ],
   "link": "https://thephilanthropist.ch/demokratie-kann-man-nicht-aus-buechern-lernen/",
   "abo": false,
   "geprueft": true,
@@ -1808,6 +2245,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1748102",
   "abo": true,
   "geprueft": true,
@@ -1823,6 +2263,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1728977",
   "abo": true,
   "geprueft": true,
@@ -1838,6 +2282,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.tdg.ch/deux-hommes-en-appellent-au-peuple-pour-changer-la-constitution-196637289359",
   "abo": false,
   "geprueft": true,
@@ -1853,6 +2301,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.srf.ch/news/schweiz/initiative-fuer-neue-verfassung-die-zeit-ist-reif-fuer-ein-update-der-schweiz",
   "abo": false,
   "geprueft": true,
@@ -1868,6 +2320,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
   "link": "https://www.beobachter.ch/gesetze-recht/volksinitiative-von-michel-huissoud-und-daniel-graf-update-schweiz-verlangt-eine-totalrevision-der-bundesverfassung-578747",
   "abo": false,
   "geprueft": true,
@@ -1883,6 +2339,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Netzpolitik",
+   "Volksinitiative"
+  ],
   "link": "https://media.ccc.de/v/dgwk2023-56050-datenschutz-initiative",
   "abo": false,
   "geprueft": true,
@@ -1898,6 +2358,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss",
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1727710",
   "abo": true,
   "geprueft": true,
@@ -1913,6 +2377,9 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.srf.ch/play/tv/tagesschau/video/initiative-fuer-ein-bedingungsloses-grundeinkommen-ist-abgebrochen?urn=urn:srf:video:f285d7da-1b93-4a13-b80f-83a1017106dc",
   "abo": false,
   "geprueft": true,
@@ -1928,6 +2395,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Unterschriften-Bschiss"
+  ],
   "link": "https://www.blick.ch/fr/suisse/ils-signent-jusqua-neuf-fois-une-initiative-des-jeunes-verts/sdsqtqg",
   "abo": false,
   "geprueft": true,
@@ -1943,6 +2414,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.blick.ch/politik/noch-fehlen-unterschriften-fuer-die-jungen-gruenen-wird-es-eng/38r00cr",
   "abo": false,
   "geprueft": true,
@@ -1958,6 +2432,10 @@
   "format": "podcast",
   "art": "Gespräch",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "Direkte Demokratie"
+  ],
   "link": "https://open.spotify.com/episode/2Vak8SbBssKR7ve4SOrDWy",
   "abo": false,
   "geprueft": true,
@@ -1973,6 +2451,9 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.tagesanzeiger.ch/zwietracht-unter-den-5g-skeptikern-564047468203",
   "abo": false,
   "geprueft": true,
@@ -1988,6 +2469,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Netzpolitik",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.youtube.com/watch?v=7ZJHJHok7BY",
   "abo": false,
   "geprueft": true,
@@ -2003,6 +2488,10 @@
   "format": "video",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "Netzpolitik"
+  ],
   "link": "https://www.youtube.com/watch?v=TyihA8nU2qQ",
   "abo": false,
   "geprueft": true,
@@ -2018,6 +2507,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie",
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/neue-initiative-die-demokratie-soll-leben-ld.1785022",
   "abo": false,
   "geprueft": true,
@@ -2033,6 +2526,10 @@
   "format": "video",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Direkte Demokratie",
+   "Volksinitiative"
+  ],
   "link": "https://www.youtube.com/watch?v=jFAniYPuZ9g",
   "abo": false,
   "geprueft": true,
@@ -2048,6 +2545,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.srf.ch/news/schweiz/elektronische-demokratie-initiativen-auf-dem-handy-unterschreiben-bald-realitaet",
   "abo": false,
   "geprueft": true,
@@ -2063,6 +2563,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1684043",
   "abo": true,
   "geprueft": true,
@@ -2078,6 +2581,9 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.srf.ch/news/schweiz/nach-nein-an-der-urne-wie-weiter-mit-der-elternzeit-fuer-vaeter-und-muetter",
   "abo": false,
   "geprueft": true,
@@ -2093,6 +2599,10 @@
   "format": "text",
   "art": null,
   "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Referendum",
+   "Menschenrechte"
+  ],
   "link": "https://www.blick.ch/politik/daniel-graf-ist-der-mann-hinter-dem-frontex-referendum/r7hne6m",
   "abo": false,
   "geprueft": true,
@@ -2108,6 +2618,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1677424",
   "abo": true,
   "geprueft": true,
@@ -2123,6 +2636,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://media.ccc.de/v/dgwk2022-4145-virtuelle-demokratie-ein-n",
   "abo": false,
   "geprueft": true,
@@ -2138,6 +2654,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Basel",
+   "Volksinitiative"
+  ],
   "link": "https://www.bzbasel.ch/basel/basel-stadt/zur-ig-musik-ruhe-vor-dem-sturm-oder-sturm-im-wasserglas-ld.2253242",
   "abo": false,
   "geprueft": true,
@@ -2153,6 +2673,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.blick.ch/politik/schon-ueber-100000-unterschriften-ahv-referendum-kommt-zustande/k409ycn",
   "abo": false,
   "geprueft": true,
@@ -2168,6 +2691,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.nzz.ch/meinung/ld.1664479",
   "abo": true,
   "geprueft": true,
@@ -2183,6 +2709,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1665643",
   "abo": true,
   "geprueft": true,
@@ -2198,6 +2727,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum",
+   "Menschenrechte"
+  ],
   "link": "https://www.blick.ch/politik/uber-55000-unterschriften-frontex-referendum-kommt-zustande/lc8wg8c",
   "abo": false,
   "geprueft": true,
@@ -2213,6 +2746,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum",
+   "Menschenrechte"
+  ],
   "link": "https://www.woz.ch/2201/frontex-referendum/es-wird-knapp-sehr-knapp",
   "abo": false,
   "geprueft": true,
@@ -2228,6 +2765,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.youtube.com/watch?v=S0EzP7sLgJU",
   "abo": false,
   "geprueft": true,
@@ -2243,6 +2783,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.youtube.com/watch?v=zUcytX4QZ3Q",
   "abo": false,
   "geprueft": true,
@@ -2258,6 +2801,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Lobbying",
+   "Klima & Umwelt"
+  ],
   "link": "https://www.blick.ch/politik/lobbyieren-per-knopfdruck-neue-plattform-bringt-klima-buerger-ins-parlament/nt9z3qx",
   "abo": false,
   "geprueft": true,
@@ -2273,6 +2820,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.youtube.com/watch?v=vr00p2WioKI",
   "abo": false,
   "geprueft": true,
@@ -2288,6 +2838,7 @@
   "format": "video",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.youtube.com/watch?v=PSbaQQMym04",
   "abo": false,
   "geprueft": true,
@@ -2303,6 +2854,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1640110",
   "abo": true,
   "geprueft": true,
@@ -2318,6 +2872,9 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.zeit.de/2021/32/demokratie-schweiz-politik-aktivismus-abstimmung-daniel-graf",
   "abo": false,
   "geprueft": true,
@@ -2333,6 +2890,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Abstimmungen"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1638068",
   "abo": true,
   "geprueft": true,
@@ -2348,6 +2908,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum",
+   "Campaigning"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1635131",
   "abo": true,
   "geprueft": true,
@@ -2363,6 +2927,10 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie",
+   "Fundraising"
+  ],
   "link": "https://nzzas.nzz.ch/hintergrund/spezialist-fuer-wahlkaempfe-startet-abo-fuer-direkte-demokratie-ld.1606527",
   "abo": true,
   "geprueft": true,
@@ -2378,6 +2946,10 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "E-ID"
+  ],
   "link": "https://bajour.ch/a/dani-gegen-goliath",
   "abo": false,
   "geprueft": true,
@@ -2393,6 +2965,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.youtube.com/watch?v=bmAqHWvNVYU",
   "abo": false,
   "geprueft": true,
@@ -2408,6 +2983,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Lobbying",
+   "Social Media"
+  ],
   "link": "https://www.srf.ch/news/wirtschaft/neue-lobby-allianzen-social-media-powerplay-gegen-das-rahmenabkommen",
   "abo": false,
   "geprueft": true,
@@ -2423,6 +3002,9 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Campaigning"
+  ],
   "link": "https://www.srf.ch/play/tv/10-vor-10/video/kampagne-gegen-eu-rahmenabkommen?urn=urn:srf:video:3c0bb2da-ab43-4022-94bd-6289d9aca7b3",
   "abo": false,
   "geprueft": true,
@@ -2438,6 +3020,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1605367",
   "abo": true,
   "geprueft": true,
@@ -2453,6 +3039,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.rts.ch/info/suisse/12027000-le-projet-didentite-electronique-eid-a-ete-balaye-par-le-peuple-suisse.html",
   "abo": false,
   "geprueft": true,
@@ -2468,6 +3058,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.letemps.ch/suisse/un-camouflet-conseil-federal-lidentite-numerique",
   "abo": true,
   "geprueft": true,
@@ -2483,6 +3077,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://media.ccc.de/v/wk04-6784-e-id-abstimmung-what-s-next-",
   "abo": false,
   "geprueft": true,
@@ -2498,6 +3095,9 @@
   "format": "podcast",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://open.spotify.com/episode/0L5yldrytkGTmTktQGakYe",
   "abo": false,
   "geprueft": true,
@@ -2513,6 +3113,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://lecourrier.ch/2021/02/21/un-consortium-prive-en-embuscade/",
   "abo": false,
   "geprueft": true,
@@ -2528,6 +3131,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1602614",
   "abo": true,
   "geprueft": true,
@@ -2543,6 +3150,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1602475",
   "abo": true,
   "geprueft": true,
@@ -2558,6 +3169,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "E-ID"
+  ],
   "link": "https://www.nzz.ch/schweiz/daniel-graf-zur-e-id-als-campaigner-bin-ich-ein-professioneller-verlierer-ld.1602476",
   "abo": true,
   "geprueft": true,
@@ -2573,6 +3188,10 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.srf.ch/play/tv/10-vor-10/video/abstimmung-e-id-gesetz-offene-fragen?urn=urn:srf:video:e9202c4f-0123-46d0-93b2-eaf8a8e1613e",
   "abo": false,
   "geprueft": true,
@@ -2588,6 +3207,10 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Lobbying",
+   "Campaigning"
+  ],
   "link": "https://www.srf.ch/play/tv/tagesschau/video/crowd-lobbying-was-das-ist-und-was-es-kann?urn=urn:srf:video:8940c653-956a-4988-be37-08fd690c4800",
   "abo": false,
   "geprueft": true,
@@ -2603,6 +3226,7 @@
   "format": "tv",
   "art": null,
   "organisation": "Crowd Lobbying",
+  "themen": [],
   "link": "https://www.srf.ch/play/tv/10-vor-10/video/10-vor-10-vom-02-02-2021?urn=urn:srf:video:3018b6e0-2a7d-4de6-908f-5f7a09783571",
   "abo": false,
   "geprueft": true,
@@ -2618,6 +3242,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.rts.ch/info/suisse/11932770-les-partisans-de-lidentification-electronique-lancent-leur-campagne.html",
   "abo": false,
   "geprueft": true,
@@ -2633,6 +3261,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect, Public Beta",
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.nzz.ch/meinung/ld.1598166",
   "abo": true,
   "geprueft": true,
@@ -2648,6 +3279,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.rts.ch/info/suisse/11905120-les-contours-de-lidentification-electronique-au-coeur-du-vote-du-7-mars.html",
   "abo": false,
   "geprueft": true,
@@ -2663,6 +3298,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.woz.ch/2103/elektronische-identitaet/ringier-der-goldschatz-und-die-demokratie",
   "abo": false,
   "geprueft": true,
@@ -2678,6 +3316,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1596236",
   "abo": true,
   "geprueft": true,
@@ -2693,6 +3335,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.rts.ch/info/suisse/11896164-le-conseil-federal-lance-sa-campagne-sur-lidentification-electronique.html",
   "abo": false,
   "geprueft": true,
@@ -2708,6 +3354,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Netzpolitik"
+  ],
   "link": "https://www.watson.ch/schweiz/analyse/135779863-e-impfausweis-so-schlimm-ist-meineimpfungen",
   "abo": false,
   "geprueft": true,
@@ -2723,6 +3372,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum",
+   "Menschenrechte"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/das-ist-fast-surreal-das-referendum-gegen-das-terror-gesetz-kommt-mit-uber-140-000-unterschriften-zustande-ld.2085374",
   "abo": false,
   "geprueft": true,
@@ -2738,6 +3391,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Netzpolitik"
+  ],
   "link": "https://www.srf.ch/news/schweiz/impfung-gegen-corona-die-betreiber-des-elektronischen-impfpasses-stehen-in-der-kritik",
   "abo": false,
   "geprueft": true,
@@ -2753,6 +3409,7 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.republik.ch/2020/12/17/anwaelte-demonstrieren-im-parlament-ihre-macht-impffahrplan-fuer-die-schweiz-steht-und-in-der-romandie-wuetet-der-poebel",
   "abo": false,
   "geprueft": true,
@@ -2768,6 +3425,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.youtube.com/watch?v=1KZgWB6HK5k",
   "abo": false,
   "geprueft": true,
@@ -2783,6 +3444,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.youtube.com/watch?v=bs4V23fNMkE",
   "abo": false,
   "geprueft": true,
@@ -2798,6 +3463,10 @@
   "format": "text",
   "art": null,
   "organisation": "Public Beta",
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.srf.ch/news/elektronische-identitaet/referendum-gegen-e-id-gesetz-komitee-digitaler-pass-darf-nicht-kommerzialisiert-werden",
   "abo": false,
   "geprueft": true,
@@ -2813,6 +3482,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
   "link": "https://www.letemps.ch/suisse/campagne-contre-passeport-numerique-privatise-ouverte",
   "abo": true,
   "geprueft": true,
@@ -2828,6 +3501,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1591457",
   "abo": true,
   "geprueft": true,
@@ -2843,22 +3520,11 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "E-ID"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/digitale-signatur-was-bei-der-post-moglich-ist-gilt-nicht-fur-initiativen-ld.1466441",
-  "abo": false,
-  "geprueft": true,
-  "status": "Name im Artikeltext, automatisch geprüft 18.10.2026",
-  "highlight": null
- },
- {
-  "id": "DG-0100",
-  "datum": "2020-11-17",
-  "ungefaehr": false,
-  "medium": "Aargauer Zeitung",
-  "titel": "Brisante Filmaufnahmen: So überführen Detektive Sozialhilfebezüger",
-  "format": "text",
-  "art": null,
-  "organisation": null,
-  "link": "https://www.aargauerzeitung.ch/schweiz/brisante-filmaufnahmen-so-uberfuhren-detektive-sozialhilfebezuger-ld.1326753",
   "abo": false,
   "geprueft": true,
   "status": "Name im Artikeltext, automatisch geprüft 18.10.2026",
@@ -2873,6 +3539,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1578774",
   "abo": true,
   "geprueft": true,
@@ -2888,6 +3557,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Abstimmungen"
+  ],
   "link": "https://www.blick.ch/politik/abstimmungen/ja-zu-mehr-vaterschaftsurlaub-zwei-kmus-zwei-meinungen/kr300b9",
   "abo": false,
   "geprueft": true,
@@ -2903,6 +3575,9 @@
   "format": "text",
   "art": null,
   "organisation": "Public Beta",
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1576154",
   "abo": true,
   "geprueft": true,
@@ -2918,6 +3593,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.blick.ch/politik/svp-nationalrat-will-mehr-zeit-fuer-unterschriftensammlungen/mc0t767",
   "abo": false,
   "geprueft": true,
@@ -2933,6 +3612,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1573728",
   "abo": true,
   "geprueft": true,
@@ -2948,6 +3631,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative",
+   "WeCollect"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1573090",
   "abo": true,
   "geprueft": true,
@@ -2963,6 +3650,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.youtube.com/watch?v=Jzog7wr_79s",
   "abo": false,
   "geprueft": true,
@@ -2978,6 +3668,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.woz.ch/2025/digi/demokratie-fuer-die-generation-smartphone",
   "abo": false,
   "geprueft": true,
@@ -2993,6 +3686,9 @@
   "format": "text",
   "art": null,
   "organisation": "Public Beta",
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1557998",
   "abo": true,
   "geprueft": true,
@@ -3008,6 +3704,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1557450",
   "abo": true,
   "geprueft": true,
@@ -3023,6 +3722,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.watson.ch/schweiz/gesellschaft-politik/956409161-so-soll-die-politische-digitalisierung-forciert-werden",
   "abo": false,
   "geprueft": true,
@@ -3038,6 +3740,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/coronakrise-deckte-zwei-grosse-versaumnisse-der-schweiz-auf-aktivisten-kampfen-fur-modernere-demokratie-ld.1217384",
   "abo": false,
   "geprueft": true,
@@ -3053,6 +3758,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/wie-kann-die-schweizer-demokratie-digitaler-werden-zehn-vorschlage-von-buch-autor-daniel-graf-ld.1217385",
   "abo": false,
   "geprueft": true,
@@ -3068,6 +3776,10 @@
   "format": "podcast",
   "art": "Gesprächsrunde",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "Basel"
+  ],
   "link": "https://www.youtube.com/watch?v=13nynGnE9WE",
   "abo": false,
   "geprueft": true,
@@ -3083,6 +3795,9 @@
   "format": "video",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.youtube.com/watch?v=andPEIQUxtI",
   "abo": false,
   "geprueft": true,
@@ -3098,6 +3813,9 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.srf.ch/play/tv/tagesschau/video/e-collecting-elektronische-unterschriften-fuer-initiativen?urn=urn:srf:video:d1398ef6-4ea8-4c2e-93a2-624ccbc166e6",
   "abo": false,
   "geprueft": true,
@@ -3113,6 +3831,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.letemps.ch/suisse/berne/democratie-numerique",
   "abo": true,
   "geprueft": true,
@@ -3128,6 +3849,10 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "WeCollect"
+  ],
   "link": "https://www.letemps.ch/suisse/daniel-graf-democrate-40",
   "abo": true,
   "geprueft": true,
@@ -3143,6 +3868,9 @@
   "format": "tv",
   "art": null,
   "organisation": "Volksmotion E-Collecting Schaffhausen",
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.toponline.ch/tele-top/sendungen/top-news/news/top-news-vom-3-maerz-2020-00129936/",
   "abo": false,
   "geprueft": true,
@@ -3158,6 +3886,10 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "E-ID"
+  ],
   "link": "https://x.com/dani_graf/status/1234870981065367559",
   "abo": false,
   "geprueft": true,
@@ -3173,6 +3905,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.letemps.ch/suisse/jaimerais-quon-puisse-signer-un-referendum-smartphone",
   "abo": false,
   "geprueft": true,
@@ -3188,6 +3923,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1535386",
   "abo": true,
   "geprueft": true,
@@ -3203,6 +3941,10 @@
   "format": "text",
   "art": null,
   "organisation": "Public Beta",
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1534431",
   "abo": true,
   "geprueft": true,
@@ -3218,6 +3960,10 @@
   "format": "text",
   "art": null,
   "organisation": "Public Beta",
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.woz.ch/2002/digi/private-e-id-kommt-vors-volk",
   "abo": false,
   "geprueft": true,
@@ -3233,6 +3979,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum",
+   "Campaigning"
+  ],
   "link": "https://www.srf.ch/news/kampfjetbeschaffung/start-zum-kampfjet-referendum-viola-amherd-wird-eine-schwierige-gegnerin",
   "abo": false,
   "geprueft": true,
@@ -3248,6 +3998,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.rts.ch/info/suisse/10962759-le-referendum-contre-la-loi-sur-lidentification-electronique-a-abouti.html",
   "abo": false,
   "geprueft": true,
@@ -3263,6 +4017,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.blick.ch/politik/das-referendum-gegen-die-e-id-kommt-zustande/c0fmpb8",
   "abo": false,
   "geprueft": true,
@@ -3278,6 +4036,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1529622",
   "abo": true,
   "geprueft": true,
@@ -3293,6 +4054,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.blick.ch/news/politik/die-benoetigten-50000-unterschriften-sind-zugesagt-referendum-gegen-kampfjet-kauf-steht-schon-id15668533.html/",
   "abo": false,
   "geprueft": true,
@@ -3308,6 +4072,10 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "https://www.srf.ch/play/tv/tagesschau/video/unterschriften-sammeln-auf-online-plattform-und-der-strasse?urn=urn:srf:video:b0de938c-4471-4d44-a28d-4e8c60d54785",
   "abo": false,
   "geprueft": true,
@@ -3323,6 +4091,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1527386",
   "abo": true,
   "geprueft": true,
@@ -3338,6 +4109,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1520729",
   "abo": true,
   "geprueft": true,
@@ -3353,6 +4127,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Direkte Demokratie"
+  ],
   "link": "https://weltwoche.ch/wp-content/uploads/ausgabe_2019-45_FCE0856A853C8CFC3997834F4B32753A6F4C1AAE.pdf",
   "abo": false,
   "geprueft": true,
@@ -3368,6 +4146,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1514067",
   "abo": true,
   "geprueft": true,
@@ -3383,6 +4165,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.youtube.com/watch?v=2ZUvtd9AdmE",
   "abo": false,
   "geprueft": true,
@@ -3398,6 +4184,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.rts.ch/info/suisse/10767996-collecte-de-signatures-pour-le-referendum-sur-lidentite-electronique.html",
   "abo": false,
   "geprueft": true,
@@ -3413,6 +4203,7 @@
   "format": "tv",
   "art": null,
   "organisation": "E-ID-Referendum",
+  "themen": [],
   "link": "https://www.toponline.ch/tele-top/sendungen/top-news/news/top-news-vom-8-oktober-2019-00121116/",
   "abo": false,
   "geprueft": true,
@@ -3428,6 +4219,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.blick.ch/politik/referendum-gegen-e-id-elektronischer-pass-soll-staatlich-sein/jskpby6",
   "abo": false,
   "geprueft": true,
@@ -3443,6 +4238,7 @@
   "format": "audio",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [],
   "link": "https://www.srf.ch/play/radio/popupaudioplayer?id=9d90e55a-2ae8-4643-9c54-89f735d09b2e",
   "abo": false,
   "geprueft": true,
@@ -3458,6 +4254,9 @@
   "format": "audio",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.srf.ch/play/radio/popupaudioplayer?id=af2154c7-df25-4b18-b2bc-c292a778e603",
   "abo": false,
   "geprueft": true,
@@ -3473,6 +4272,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.watson.ch/schweiz/bundesrat/671559927-elternzeit-initianten-werfen-keller-sutter-steinzeit-denken-vor",
   "abo": false,
   "geprueft": true,
@@ -3488,6 +4290,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "WeCollect"
+  ],
   "link": "https://www.swissinfo.ch/ger/demokratie/demokratie-schweiz_der-marathon-man-der-demokratie-erneuerung-in-der-schweiz/45251034",
   "abo": false,
   "geprueft": true,
@@ -3503,6 +4309,7 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [],
   "link": "https://www.nzz.ch/meinung/ld.1508441",
   "abo": true,
   "geprueft": true,
@@ -3518,6 +4325,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1507625",
   "abo": true,
   "geprueft": true,
@@ -3533,6 +4343,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1507522",
   "abo": true,
   "geprueft": true,
@@ -3548,6 +4361,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1507265",
   "abo": true,
   "geprueft": true,
@@ -3563,6 +4379,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Volksinitiative"
+  ],
   "link": "https://www.publiceye.ch/fileadmin/doc/Magazin/2019_09_PublicEye_Sonderheft_KOVI_7S.pdf",
   "abo": false,
   "geprueft": true,
@@ -3578,6 +4398,9 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "WeCollect"
+  ],
   "link": "https://www.tagesanzeiger.ch/bin-beim-notar-heute-gibt-daniel-graf-wecollect-ab-992961112046",
   "abo": true,
   "geprueft": true,
@@ -3593,6 +4416,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.woz.ch/1932/e-collecting/mit-neuen-huerden-volksrechte-staerken",
   "abo": false,
   "geprueft": true,
@@ -3608,6 +4434,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie",
+   "Volksinitiative"
+  ],
   "link": "https://www.blick.ch/politik/avenir-suisse-will-huerden-fuer-direkte-demokratie-erhoehen/vflwzq7",
   "abo": false,
   "geprueft": true,
@@ -3623,6 +4453,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/wecollect-daniel-graf-bringt-online-plattform-in-stiftung-ein-ld.1493742",
   "abo": true,
   "geprueft": true,
@@ -3638,6 +4471,7 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.srf.ch/play/tv/news-clip/video/was-jetzt-mit-dem-thema-passiert-ist-vergleichbar-mit-klimawandel?urn=urn:srf:video:db71500e-3ba6-4b08-b5bb-5195b2d45266",
   "abo": false,
   "geprueft": true,
@@ -3653,6 +4487,7 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [],
   "link": "https://www.srf.ch/play/tv/10-vor-10/video/fokus-die-forderung-nach-elternzeit?urn=urn:srf:video:1eb941b7-aef4-43b9-8dcf-d2ee1b12670b",
   "abo": false,
   "geprueft": true,
@@ -3668,6 +4503,7 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.srf.ch/news/schweiz/auch-buergerliche-stimmen-zu-elternzeit-nimmt-fahrt-auf",
   "abo": false,
   "geprueft": true,
@@ -3683,6 +4519,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.rts.ch/info/suisse/10477996-deux-romands-lancent-une-alternative-citoyenne-a-facebook.html",
   "abo": false,
   "geprueft": true,
@@ -3698,6 +4538,7 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [],
   "link": "https://www.republik.ch/2019/06/06/daten-fuer-die-firmen-geld-fuer-die-kultur-und-kein-schutz-fuer-whistleblower",
   "abo": false,
   "geprueft": true,
@@ -3713,6 +4554,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1486652",
   "abo": true,
   "geprueft": true,
@@ -3728,6 +4572,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.nzz.ch/schweiz/e-id-klare-mehrheit-will-digitalen-pass-vom-staat-ld.1484835",
   "abo": false,
   "geprueft": true,
@@ -3743,6 +4590,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.srf.ch/news/schweiz/am-volk-vorbei-widerstand-gegen-eine-private-e-id",
   "abo": false,
   "geprueft": true,
@@ -3758,6 +4608,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Netzpolitik",
+   "Volksinitiative"
+  ],
   "link": "http://web.archive.org/web/20200610183116/https://www.blick.ch/news/wirtschaft/telekomfirmen-stecken-milliarden-ins-internet-der-naechsten-generation-5geht-vielen-viel-zu-schnell-id15329030.html",
   "abo": false,
   "geprueft": true,
@@ -3773,6 +4627,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.blick.ch/politik/waffenexporte-korrektur-initiative-wird-im-juni-eingereicht/wsfqm1s",
   "abo": false,
   "geprueft": true,
@@ -3788,6 +4645,10 @@
   "format": "text",
   "art": null,
   "organisation": "Public Beta",
+  "themen": [
+   "WeCollect",
+   "Campaigning"
+  ],
   "link": "https://www.nzz.ch/schweiz/facebook-der-politik-macht-wut-und-idealismus-nutzbar-ld.1476237",
   "abo": false,
   "geprueft": true,
@@ -3803,6 +4664,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1475948",
   "abo": true,
   "geprueft": true,
@@ -3818,6 +4682,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/links-grun-sammelt-stimmen-langst-online-jetzt-startet-die-svp-ein-burgerliches-gegengewicht-ld.1348335",
   "abo": false,
   "geprueft": true,
@@ -3833,6 +4701,10 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "E-Collecting"
+  ],
   "link": "https://www.srf.ch/play/tv/tagesschau/video/unterschriften-per-computer-sammeln?urn=urn:srf:video:c039d2f6-5cef-4d38-bc0c-b9e4028e36bf",
   "abo": false,
   "geprueft": true,
@@ -3848,6 +4720,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Fundraising"
+  ],
   "link": "https://www.tagesanzeiger.ch/jeder-franken-landete-direkt-auf-den-konten-der-komitees-146320468363",
   "abo": false,
   "geprueft": true,
@@ -3863,6 +4739,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "https://www.luzernerzeitung.ch/schweiz/jetzt-kommt-die-sammelhilfe-von-rechts-ld.1092056",
   "abo": false,
   "geprueft": true,
@@ -3878,6 +4758,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1457896",
   "abo": true,
   "geprueft": true,
@@ -3893,6 +4777,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Klima & Umwelt"
+  ],
   "link": "http://web.archive.org/web/20190909095130/https://www.blick.ch/news/politik/neue-sammelstrategie-will-demokratie-umkrempeln-gletscher-initiative-hat-schon-ueber-20000-unterstuetzer-id15153452.html",
   "abo": false,
   "geprueft": true,
@@ -3908,6 +4796,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/wecollect-wie-eine-digitale-politplattform-an-einfluss-gewinnt-ld.1454709",
   "abo": false,
   "geprueft": true,
@@ -3923,6 +4815,10 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "Volksinitiative"
+  ],
   "link": "https://www.youtube.com/watch?v=pG-B7LuuCV0",
   "abo": false,
   "geprueft": true,
@@ -3938,6 +4834,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1453953",
   "abo": true,
   "geprueft": true,
@@ -3953,6 +4852,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1453537",
   "abo": true,
   "geprueft": true,
@@ -3968,6 +4870,11 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Abstimmungen",
+   "Referendum",
+   "Social Media"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1450684",
   "abo": true,
   "geprueft": true,
@@ -3983,6 +4890,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Wahlen",
+   "Campaigning"
+  ],
   "link": "https://www.woz.ch/1902/wahljahr-2019/alle-werden-einen-digitalen-wahlkampf-versuchen",
   "abo": false,
   "geprueft": true,
@@ -3998,6 +4909,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1445063",
   "abo": true,
   "geprueft": true,
@@ -4013,6 +4927,9 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.srf.ch/play/tv/10-vor-10/video/neue-wege-fuer-die-demokratie?urn=urn:srf:video:98f7fda4-cfdb-4a4a-a6de-2b8a461d5829",
   "abo": false,
   "geprueft": true,
@@ -4028,10 +4945,33 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum",
+   "Abstimmungen"
+  ],
   "link": "https://www.letemps.ch/suisse/assurances-surveiller-surveillants",
   "abo": true,
   "geprueft": true,
   "status": "Name im Artikeltext, automatisch geprüft 18.10.2026",
+  "highlight": null
+ },
+ {
+  "id": "DG-0100",
+  "datum": "2018-11-14",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Brisante Filmaufnahmen: So überführen Detektive Sozialhilfebezüger",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Referendum",
+   "Abstimmungen"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/brisante-filmaufnahmen-so-uberfuhren-detektive-sozialhilfebezuger-ld.1326753",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext, automatisch geprüft 18.10.2026; Datum 14.11.2018 auf der Artikelseite gelesen 20.12.2026",
   "highlight": null
  },
  {
@@ -4043,6 +4983,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning"
+  ],
   "link": "https://www.letemps.ch/suisse/dimitri-rougy-activiste-campagne",
   "abo": true,
   "geprueft": true,
@@ -4058,6 +5001,9 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.letemps.ch/suisse/daniel-graf-une-revolution-democratie-marche",
   "abo": false,
   "geprueft": true,
@@ -4073,6 +5019,10 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Referendum",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.watson.ch/schweiz/digital/533291188-dieser-mann-will-die-machtverhaeltnisse-in-der-schweiz-verschieben-und-so-soll-das-gehen",
   "abo": false,
   "geprueft": true,
@@ -4088,6 +5038,7 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.tagblatt.ch/bildergalerien/dieser-netzaktivist-stellt-gerade-die-schweizer-politik-auf-den-kopf-ld.1319022",
   "abo": false,
   "geprueft": false,
@@ -4103,6 +5054,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning"
+  ],
   "link": "https://3fach.ch/programm/krasspolitic/arbeiter-hinter-den-kulissen-daniel-graf",
   "abo": false,
   "geprueft": true,
@@ -4118,6 +5072,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.tagesanzeiger.ch/waffenexport-linke-kuendigt-volksinitiative-an-749363734620",
   "abo": false,
   "geprueft": true,
@@ -4133,6 +5090,9 @@
   "format": "audio",
   "art": "Gespräch",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.srf.ch/audio/rendez-vous/daniel-graf-max-stern-agenda-fuer-eine-digitale-demokratie?partId=791df3f8-bb5f-41c8-8011-c22602a62665",
   "abo": false,
   "geprueft": true,
@@ -4148,6 +5108,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.youtube.com/watch?v=ACVgr0wRLIk",
   "abo": false,
   "geprueft": true,
@@ -4163,6 +5126,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1391386",
   "abo": true,
   "geprueft": true,
@@ -4178,6 +5144,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.rts.ch/info/suisse/9624908-le-referendum-contre-la-surveillance-des-assures-est-en-passe-daboutir.html",
   "abo": false,
   "geprueft": true,
@@ -4193,6 +5162,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1375624",
   "abo": true,
   "geprueft": true,
@@ -4208,6 +5180,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Social Media",
+   "Campaigning"
+  ],
   "link": "https://www.nzz.ch/schweiz/politische-pop-up-stores-halten-die-parteien-in-atem-ld.1375975",
   "abo": false,
   "geprueft": true,
@@ -4223,6 +5199,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1374782",
   "abo": true,
   "geprueft": true,
@@ -4238,6 +5217,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.srf.ch/news/schweiz/hornkuh-initiative-dieser-mann-kaempft-fuer-mehr-hoerner",
   "abo": false,
   "geprueft": true,
@@ -4253,6 +5235,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1370689",
   "abo": true,
   "geprueft": true,
@@ -4268,6 +5253,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.rts.ch/audio-podcast/2018/audio/un-groupe-de-citoyens-lance-le-referendum-contre-la-surveillance-des-assures-25525563.html",
   "abo": false,
   "geprueft": true,
@@ -4283,6 +5271,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.woz.ch/1813/versicherungsspione/die-empoerung-an-der-basis-ist-riesig",
   "abo": false,
   "geprueft": true,
@@ -4298,6 +5289,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1370198",
   "abo": true,
   "geprueft": true,
@@ -4313,6 +5307,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media",
+   "Campaigning"
+  ],
   "link": "https://www.watson.ch/schweiz/digital/823645219-erreicht-der-facebook-skandal-die-schweiz-alle-warten-auf-die-viral-partei-svp",
   "abo": false,
   "geprueft": true,
@@ -4328,6 +5326,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.nzz.ch/schweiz/dein-smartphone-ist-auch-ein-unterschriftenbogen-ld.1359948",
   "abo": false,
   "geprueft": true,
@@ -4343,6 +5344,10 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "E-Collecting",
+   "WeCollect"
+  ],
   "link": "https://www.srf.ch/play/tv/10-vor-10/video/fokus-die-zukunft-des-unterschriftensammelns?urn=urn:srf:video:962e357b-7182-47af-90f8-cea1a07b7ac6",
   "abo": false,
   "geprueft": true,
@@ -4358,6 +5363,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Campaigning"
+  ],
   "link": "https://www.tagesanzeiger.ch/kiffer-starten-speed-sammelaktion-244093659305",
   "abo": false,
   "geprueft": true,
@@ -4373,6 +5382,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "https://www.aargauerzeitung.ch/schweiz/initianten-fur-vaterschaftsurlaub-sammelten-unterschriften-im-internet-ld.1437511",
   "abo": false,
   "geprueft": true,
@@ -4388,6 +5401,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.swissinfo.ch/ger/schweizer-politik/digitale-direkte-demokratie_140-000-digitale-unterschriften-im-startjahr-von-wecollect/43245810",
   "abo": false,
   "geprueft": true,
@@ -4403,6 +5420,10 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "WeCollect"
+  ],
   "link": "https://www.rts.ch/play/tv/19h30/video/democratie-numerique-premier-succes-pour-wecollect?urn=urn:rts:video:8695058",
   "abo": false,
   "geprueft": true,
@@ -4418,6 +5439,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.swissinfo.ch/fre/politique-suisse/wecollect-la-d%C3%A9mocratie-num%C3%A9rique_un-an-et-plus-de-140-000-signatures/43236954",
   "abo": false,
   "geprueft": true,
@@ -4433,6 +5458,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.swissinfo.ch/eng/archive-democracy/wecollect-ch_swiss-signature-gathering-platform-marks-debut-year/43239488",
   "abo": false,
   "geprueft": true,
@@ -4448,6 +5477,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.tagesanzeiger.ch/der-digitalen-demokratie-ein-stueck-naeher-277687228108",
   "abo": false,
   "geprueft": true,
@@ -4463,6 +5496,10 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative",
+   "WeCollect"
+  ],
   "link": "https://www.srf.ch/play/tv/tagesschau/video/initiative-fuer-vaterschaftsurlaub-steht?urn=urn:srf:video:ad61cef7-4824-4bcb-923d-76df77f3692d",
   "abo": false,
   "geprueft": true,
@@ -4478,6 +5515,10 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "WeCollect"
+  ],
   "link": "https://www.srf.ch/news/schweiz/ueber-120-000-unterschriften-vaterschaftsurlaub-dank-effizientem-unterschriftensammeln-1",
   "abo": false,
   "geprueft": true,
@@ -4493,6 +5534,9 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.woz.ch/1721/digitale-politik/die-demokratie-in-deinem-handy",
   "abo": false,
   "geprueft": true,
@@ -4508,6 +5552,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.tagesanzeiger.ch/gsoa-will-ruestung-den-geldhahn-zudrehen-887415397313",
   "abo": false,
   "geprueft": true,
@@ -4523,6 +5570,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media"
+  ],
   "link": "https://nerdfunk.ch/nerdfunk-378/",
   "abo": false,
   "geprueft": true,
@@ -4538,6 +5588,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative",
+   "WeCollect"
+  ],
   "link": "https://www.woz.ch/1703/pflegeinitiative/blitzstart-dank-onlineplattform",
   "abo": false,
   "geprueft": true,
@@ -4553,6 +5607,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.137923",
   "abo": true,
   "geprueft": true,
@@ -4568,6 +5625,7 @@
   "format": "video",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.youtube.com/watch?v=uYgvpvv11e0",
   "abo": false,
   "geprueft": true,
@@ -4583,6 +5641,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.20min.ch/story/schweizer-preise-sollen-deutlich-fallen-161010020534",
   "abo": false,
   "geprueft": true,
@@ -4598,6 +5659,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "WeCollect"
+  ],
   "link": "https://www.dropbox.com/s/si9km5gg2rvfs1u/p003-FAIT%20DU%20JOUR.pdf?dl=0",
   "abo": false,
   "geprueft": true,
@@ -4613,6 +5678,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.zeit.de/2016/26/volksinitiative-schweiz-volksrecht-internet-zulauf",
   "abo": false,
   "geprueft": true,
@@ -4628,6 +5697,9 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
   "link": "https://www.youtube.com/watch?v=eyb3i67PkxA",
   "abo": false,
   "geprueft": true,
@@ -4643,6 +5715,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "http://www.nzz.ch/schweiz/aktuelle-themen/unterschriftensammlung-im-internet-initiative-fuer-vaterschaftsurlaub-legt-blitzstart-hin-ld.84958",
   "abo": false,
   "geprueft": true,
@@ -4658,6 +5734,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.swissinfo.ch/ger/archiv-demokratie/demokratie-2-0_das-internet-erfindet-das-politische-forum-neu/42150824",
   "abo": false,
   "geprueft": true,
@@ -4673,6 +5753,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.20min.ch/story/donat-kaufmann-sammelt-jetzt-fuer-transparenz-572437088435",
   "abo": false,
   "geprueft": true,
@@ -4688,6 +5771,10 @@
   "format": "tv",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.srf.ch/play/tv/tagesschau/video/unterschriften-elektronisch-sammeln?urn=urn:srf:video:57b5bdb5-920b-4274-b81f-47bcf44403e3",
   "abo": false,
   "geprueft": true,
@@ -4703,6 +5790,9 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.14942",
   "abo": true,
   "geprueft": true,
@@ -4718,6 +5808,10 @@
   "format": "audio",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "WeCollect",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.facebook.com/wecollect/posts/472243616308720",
   "abo": false,
   "geprueft": true,
@@ -4733,6 +5827,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/aktuelle-themen/wecollec-rot-gruen-lanciert-den-unterschriften-automat-direkte-demokratie-referendum-initiative-ld.13453",
   "abo": false,
   "geprueft": true,
@@ -4748,6 +5846,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.letemps.ch/suisse/recolte-signatures-internet-va-secouer-systeme-politique-suisse",
   "abo": false,
   "geprueft": true,
@@ -4763,6 +5865,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
   "link": "https://www.srf.ch/news/schweiz/verkehrsfinanzierung-bundeskanzlei-haette-titel-milchkuh-initiative-abgelehnt",
   "abo": false,
   "geprueft": true,
@@ -4778,6 +5883,11 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media",
+   "Abstimmungen",
+   "Campaigning"
+  ],
   "link": "https://www.tagesanzeiger.ch/eine-zaesur-fuer-die-schweiz-742156772973",
   "abo": false,
   "geprueft": true,
@@ -4793,6 +5903,7 @@
   "format": "video",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.youtube.com/watch?v=MPzQ820Tzqg",
   "abo": false,
   "geprueft": true,
@@ -4808,6 +5919,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum",
+   "Digitale Demokratie"
+  ],
   "link": "https://www.nzz.ch/schweiz/das-instant-referendum-ld.1071762",
   "abo": false,
   "geprueft": true,
@@ -4823,6 +5938,9 @@
   "format": "text",
   "art": "Porträt",
   "organisation": null,
+  "themen": [
+   "Medien"
+  ],
   "link": "http://web.archive.org/web/20160101120029/http://blickfeld29.ch:80/zeitungsmensch/",
   "abo": false,
   "geprueft": true,
@@ -4838,6 +5956,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
   "link": "https://www.srf.ch/news/schweiz/unterschriften-sammeln-im-internet",
   "abo": false,
   "geprueft": true,
@@ -4853,6 +5974,9 @@
   "format": "video",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Wahlen"
+  ],
   "link": "https://www.youtube.com/watch?v=FKsgbys8kxw",
   "abo": false,
   "geprueft": true,
@@ -4868,6 +5992,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Social Media"
+  ],
   "link": "https://www.youtube.com/watch?v=a7vXuGRUou8",
   "abo": false,
   "geprueft": true,
@@ -4883,6 +6011,11 @@
   "format": "tv",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Social Media",
+   "Rechtsextremismus"
+  ],
   "link": "https://danielgraf.blog/2015/04/27/toleranz-selfies-skype-interview-mit-3sat-kulturzeit/",
   "abo": false,
   "geprueft": true,
@@ -4898,6 +6031,10 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Social Media"
+  ],
   "link": "https://www.persoenlich.com/digital/keine-angst-vor-der-facebook-demokratie-324265",
   "abo": false,
   "geprueft": true,
@@ -4913,6 +6050,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte",
+   "Campaigning"
+  ],
   "link": "https://www.watson.ch/schweiz/migration/361816454-fluechtlingsdrama-rega-fliegt-keine-hilfseinsaetze-im-mittelmeer",
   "abo": false,
   "geprueft": true,
@@ -4928,6 +6069,10 @@
   "format": "podcast",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Social Media"
+  ],
   "link": "https://danielgraf.ch/blog/online-campaigning-im-ruckspiegel-gast-im-socialgenius-podcast/",
   "abo": false,
   "geprueft": true,
@@ -4943,6 +6088,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Social Media",
+   "Campaigning"
+  ],
   "link": "https://www.youtube.com/watch?v=aGNDABxBlA0",
   "abo": false,
   "geprueft": true,
@@ -4958,6 +6107,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media"
+  ],
   "link": "http://web.archive.org/web/20180817033241/https://www.srf.ch/sendungen/sport-im-gespraech/die-neue-ego-vermarktung-fussballer-auf-facebook-und-twitter",
   "abo": false,
   "geprueft": true,
@@ -4973,6 +6125,11 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media",
+   "Campaigning",
+   "Menschenrechte"
+  ],
   "link": "https://danielgraf.blog/2014/05/14/hashtag-kampagne-bringbackourgirls-mein-interview-auf-radio-srf3/",
   "abo": false,
   "geprueft": true,
@@ -4988,6 +6145,9 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media"
+  ],
   "link": "https://www.srf.ch/play/tv/kulturplatz/video/aus-dem-kunstmuseum-olten?urn=urn:srf:video:89d628c8-5e09-4001-a313-a1c0834c104e",
   "abo": false,
   "geprueft": true,
@@ -5003,6 +6163,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning"
+  ],
   "link": "https://x.com/dani_graf/status/385719673175564288",
   "abo": false,
   "geprueft": true,
@@ -5018,6 +6181,9 @@
   "format": "audio",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Social Media"
+  ],
   "link": "https://x.com/dani_graf/status/343001201845075968",
   "abo": false,
   "geprueft": true,
@@ -5033,6 +6199,9 @@
   "format": "text",
   "art": null,
   "organisation": "Feinheit",
+  "themen": [
+   "Campaigning"
+  ],
   "link": "https://x.com/dani_graf/status/338906799065419776",
   "abo": false,
   "geprueft": true,
@@ -5048,6 +6217,11 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Social Media",
+   "Menschenrechte"
+  ],
   "link": "http://web.archive.org/web/20121030105339/http://vortex.feinheit.ch/2012/04/21/kony2012-das-ist-erst-der-anfang/",
   "abo": false,
   "geprueft": true,
@@ -5063,6 +6237,11 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Social Media",
+   "Menschenrechte"
+  ],
   "link": "https://x.com/dani_graf/status/182766201733251073",
   "abo": false,
   "geprueft": true,
@@ -5078,6 +6257,11 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Social Media",
+   "Menschenrechte"
+  ],
   "link": "https://www.srf.ch/play/tv/kulturplatz/video/kulturplatz-sendung-vom-14-03-2012-22-20-uhr-auf-sf-1?urn=urn:srf:video:cc1e77f5-17eb-4868-bdc7-daf1afd1fa17",
   "abo": false,
   "geprueft": true,
@@ -5093,6 +6277,9 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Medien"
+  ],
   "link": "https://medienwoche.ch/2011/10/20/kernkraft-klimawandel-kinderschnitte/",
   "abo": false,
   "geprueft": true,
@@ -5108,6 +6295,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.swissinfo.ch/ita/politica-svizzera/in-siria-diventer%C3%A0-ancora-peggio/30842506",
   "abo": false,
   "geprueft": true,
@@ -5123,6 +6313,10 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Social Media",
+   "Medien"
+  ],
   "link": "https://www.youtube.com/watch?v=faXJ7ldqFq8",
   "abo": false,
   "geprueft": true,
@@ -5138,6 +6332,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.swissinfo.ch/eng/swiss-politics/chinese-dissident-gets-nobel-peace-prize/28499960",
   "abo": false,
   "geprueft": true,
@@ -5153,6 +6350,9 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.srf.ch/play/tv/news-clip/video/daniel-graf-amnesty-international-ueber-die-integration-der-uiguren-?urn=urn%3Asrf%3Avideo%3A76e4a237-869d-4c0f-a1d5-1e462825e94b",
   "abo": false,
   "geprueft": true,
@@ -5168,6 +6368,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte",
+   "Volksinitiative"
+  ],
   "link": "https://www.swissinfo.ch/spa/politics/iniciativa-para-reactivar-pena-de-muerte-en-suiza/26417360",
   "abo": false,
   "geprueft": true,
@@ -5183,6 +6387,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte",
+   "Volksinitiative"
+  ],
   "link": "https://www.swissinfo.ch/ger/politik/umstrittene-initiative-fuer-die-todesstrafe/26410752",
   "abo": false,
   "geprueft": true,
@@ -5198,6 +6406,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.swissinfo.ch/ita/politica/l-appello-di-goeldi-al-figlio-di-gheddafi/8717342",
   "abo": false,
   "geprueft": true,
@@ -5213,6 +6424,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.swissinfo.ch/fre/politique/max-goeldi-a-purg%C3%A9-la-moiti%C3%A9-de-sa-peine/8717484",
   "abo": true,
   "geprueft": true,
@@ -5228,6 +6442,9 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.youtube.com/watch?v=Ojv26pKeNgA",
   "abo": false,
   "geprueft": true,
@@ -5243,6 +6460,9 @@
   "format": "tv",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.youtube.com/watch?v=2f2DrZI06Kw",
   "abo": false,
   "geprueft": true,
@@ -5258,6 +6478,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.letemps.ch/suisse/verdict-repousse-max-goldi",
   "abo": true,
   "geprueft": true,
@@ -5273,6 +6496,11 @@
   "format": "video",
   "art": "Vortrag",
   "organisation": null,
+  "themen": [
+   "Social Media",
+   "Menschenrechte",
+   "Campaigning"
+  ],
   "link": "https://socialmediagipfel.ch/event/2-social-media-helfen-libyen-geiseln",
   "abo": false,
   "geprueft": true,
@@ -5288,6 +6516,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.swissinfo.ch/eng/swiss-politics/detained-swiss-in-libya-hampered-by-legal-fog/7978218",
   "abo": false,
   "geprueft": true,
@@ -5303,6 +6534,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.woz.ch/0922/obdachlose-in-brasilien/jetzt-sind-wir-halt-nachbarn",
   "abo": false,
   "geprueft": true,
@@ -5318,6 +6552,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
   "link": "https://www.swissinfo.ch/ger/leben-und-altern/195-schweizer-im-ausland-im-gefaengnis/7239060",
   "abo": false,
   "geprueft": true,
@@ -5333,6 +6570,7 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.kleinreport.ch/news/neuer-mediensprecher-bei-amnesty-international-11354/",
   "abo": false,
   "geprueft": true,
@@ -5348,6 +6586,9 @@
   "format": "text",
   "art": "Eigener Text",
   "organisation": null,
+  "themen": [
+   "Medien"
+  ],
   "link": "https://web.archive.org/web/20081016124545/http://www.comedia.ch/37.html?&tx_ttnews%5Btt_news%5D=240&tx_ttnews%5BbackPid%5D=25&cHash=f22a453714",
   "abo": false,
   "geprueft": true,
@@ -5363,6 +6604,9 @@
   "format": "text",
   "art": "Eigener Text",
   "organisation": null,
+  "themen": [
+   "Medien"
+  ],
   "link": "https://www.e-periodica.ch/digbib/view?pid=zus-002%3A2001%3A79%3A%3A64",
   "abo": false,
   "geprueft": true,
@@ -5378,6 +6622,10 @@
   "format": "text",
   "art": null,
   "organisation": "WeCollect",
+  "themen": [
+   "Referendum",
+   "WeCollect"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1785989",
   "abo": true,
   "geprueft": true,
@@ -5393,6 +6641,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1801654",
   "abo": true,
   "geprueft": true,
@@ -5408,6 +6660,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Wahlen",
+   "Campaigning"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1795952",
   "abo": true,
   "geprueft": true,
@@ -5423,6 +6679,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1795530",
   "abo": true,
   "geprueft": true,
@@ -5438,6 +6698,7 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [],
   "link": "https://www.nzz.ch/schweiz/ld.1794396",
   "abo": true,
   "geprueft": true,
@@ -5453,6 +6714,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Lobbying"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1791626",
   "abo": true,
   "geprueft": true,
@@ -5468,6 +6732,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Campaigning"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1790967",
   "abo": true,
   "geprueft": true,
@@ -5483,6 +6750,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Lobbying"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1790908",
   "abo": true,
   "geprueft": true,
@@ -5498,6 +6768,10 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "Direkte Demokratie"
+  ],
   "link": "https://www.nzz.ch/gesellschaft/ld.1788213",
   "abo": true,
   "geprueft": true,
@@ -5513,6 +6787,9 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Bundesverfassung"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1780603",
   "abo": true,
   "geprueft": true,
@@ -5528,6 +6805,11 @@
   "format": "text",
   "art": null,
   "organisation": null,
+  "themen": [
+   "Klima & Umwelt",
+   "Campaigning",
+   "Menschenrechte"
+  ],
   "link": "https://www.nzz.ch/schweiz/ld.1780025",
   "abo": true,
   "geprueft": true,
@@ -5543,6 +6825,9 @@
   "format": "text",
   "art": "Interview",
   "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
   "link": "https://www.demokratie.ch/blog/die-stiftungsgrundung-enthalt-ein-grosses-versprechen-die-demokratisierung",
   "abo": false,
   "geprueft": true,

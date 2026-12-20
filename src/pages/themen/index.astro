@@ -2,10 +2,13 @@
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import { getThemen } from '../../lib/posts';
+import { getThemen, themaSlug } from '../../lib/posts';
 import medienListe from '../../data/medien.json';
 
 const themen = await getThemen();
+// Zahl hinter dem Thema: Beiträge und (geprüfte) Medienberichte zusammen, wie die Trefferliste.
+const medienProThema = new Map<string, number>();
+for (const e of medienListe) if (e.geprueft) for (const t of e.themen) medienProThema.set(themaSlug(t), (medienProThema.get(themaSlug(t)) ?? 0) + 1);
 const aktuellesJahr = new Date().getFullYear();
 // Blog ab 2012; Medienberichte können älter sein (gleiche Jahre wie /medien/).
 const ersteJahre = medienListe.filter((e) => e.geprueft && e.datum).map((e) => +e.datum!.slice(0, 4));
@@ -16,7 +19,7 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 <!doctype html>
 <html lang="de-CH">
 	<head>
-		<BaseHead title="Themen – Daniel Graf" description="Alle Beiträge nach Themen geordnet, mit Suche." />
+		<BaseHead title="Themen – Daniel Graf" description="Beiträge und Medienberichte nach Themen geordnet, mit Suche." />
 		<style is:global>
 			.suche { margin: 1.25rem 0 1rem; font-family: var(--sans); }
 			.suche[hidden] { display: none; }
@@ -88,9 +91,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				max-width: 100%;
 			}
 			.zeit select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-			.suche .anonym { margin: 0.35rem 0 0; font-size: 0.8rem; }
-			.suche .anonym[hidden] { display: none; }
-			.suche .anonym a { color: var(--muted); }
 			.suche .hinweis { margin: 0.5rem 0 0; }
 			.suche .hinweis[hidden] { display: none; }
 			/* «Von»/«Bis» stehen auf allen Breiten kompakt links (nicht über die ganze Breite verteilt) */
@@ -145,19 +145,25 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 			.leiste button:focus-visible, .mehr button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 			.leiste button[hidden], .mehr[hidden] { display: none; }
 			.mehr { margin: 1.5rem 0 0.5rem; text-align: center; }
-			.treffer a { grid-template-columns: minmax(0, 1fr); }
-			.treffer .tags { display: block; margin-top: 0.35rem; }
-			#treffer h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
-			.mliste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-			.mliste li { position: relative; margin: 0; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
-			.mliste .titel { display: block; line-height: 1.4; margin-top: 0.1rem; }
-			.mliste .titel a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 0.18em; }
-			.mliste .titel a:hover { color: var(--accent); text-decoration-color: currentColor; }
-			.mliste .titel a::after { content: ''; position: absolute; inset: 0; }
-			.mliste .titel a:focus-visible { outline: none; }
-			.mliste .titel a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
-			.mliste .medium { display: block; margin-top: 0.1rem; font-family: var(--sans); font-weight: 600; font-size: 0.9rem; color: var(--accent-strong); }
-			.qlogo { width: 18px; height: 18px; border-radius: 4px; vertical-align: -3px; margin-right: 0.4rem; background: #fff; border: 1px solid rgba(128,128,128,0.35); padding: 1px; box-sizing: border-box; object-fit: contain; }
+			/* Eine Trefferliste für Beiträge und Medienberichte: links Vorschaubild oder Logo, rechts Datum, Quelle, Titel */
+			.tliste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+			.tliste li { margin: 0; border-bottom: 1px solid var(--line); }
+			.tliste .zeile { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 1rem; align-items: center; padding: 0.75rem 0; color: var(--text); text-decoration: none; }
+			.tliste a.zeile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+			.tliste .bild { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; }
+			.tliste .bild .foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+			.tliste .bild.medium { background: #fff; border: 1px solid var(--line); }
+			.tliste .bild .logo { display: block; width: 36px; height: 36px; object-fit: contain; }
+			.tliste .bild .kuerzel { font-weight: 700; font-size: 1.125rem; color: var(--muted); }
+			.tliste .text { display: block; min-width: 0; }
+			.tliste .meta { display: block; }
+			.tliste .titel { display: block; margin-top: 0.15rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+			.tliste a.zeile:hover .titel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+			@media (max-width: 760px) {
+				.tliste .zeile { grid-template-columns: 72px minmax(0, 1fr); gap: 0 0.75rem; align-items: start; }
+				.tliste .titel { font-size: 1.0625rem; }
+				.tliste .bild .logo { width: 30px; height: 30px; }
+			}
 			.keine { margin: 1rem 0; color: var(--muted); }
 			.leer { margin: 1rem 0 0; color: var(--muted); font-family: var(--sans); }
 			.leer[hidden] { display: none; }
@@ -172,7 +178,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 			<form class="suche" id="suche" role="search" hidden>
 				<label for="q">Beiträge und Medienberichte durchsuchen</label>
 				<input id="q" type="search" autocomplete="off" placeholder="z. B. Unterschriften, Küng, NZZ" />
-				<p class="meta anonym" id="anonym"><a href="/datenschutz/#suche">Suchbegriffe werden anonym gezählt.</a></p>
 				<p class="meta hinweis" id="hinweis" hidden></p>
 			</form>
 			<details class="klappe" id="klappe">
@@ -192,7 +197,7 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 					themen.map((t) => (
 						<li data-name={t.name}>
 							<a href={`/themen/${t.slug}/`} data-slug={t.slug}>
-								<span class="name">{t.name}</span> <span class="anzahl">{t.posts.length}</span>
+								<span class="name">{t.name}</span> <span class="anzahl">{t.posts.length + (medienProThema.get(t.slug) ?? 0)}</span>
 							</a>
 						</li>
 					))
@@ -208,17 +213,8 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				<p class="leer" id="leer-hinweis" hidden>Such nach einem Begriff oder wähle ein Thema.</p>
 			</div>
 			<div id="treffer" hidden>
-				<section id="sek-posts" aria-labelledby="h-posts" hidden>
-					<h3 id="h-posts"></h3>
-					<ul class="post-list treffer" id="liste-posts"></ul>
-					<p class="mehr" id="mehr" hidden><button type="button">Mehr anzeigen</button></p>
-				</section>
-				<section id="sek-medien" aria-labelledby="h-medien" hidden>
-					<h3 id="h-medien"></h3>
-					<ul class="mliste" id="liste-medien"></ul>
-					<p class="mehr" id="mehr-m" hidden><button type="button">Mehr anzeigen</button></p>
-				</section>
-				<p class="keine" id="medien-hinweis" hidden>Medienberichte haben keine Themen. Suche sie über das Suchfeld oder das Jahr.</p>
+				<ul class="tliste" id="liste-treffer"></ul>
+				<p class="mehr" id="mehr" hidden><button type="button">Mehr anzeigen</button></p>
 				<p class="keine" id="keine" hidden>Nichts gefunden. Weniger Themen oder andere Suchbegriffe probieren.</p>
 			</div>
 		</main>
@@ -227,7 +223,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 			const SEITE = 20;
 			// Anonyme Zählung des fertigen Suchbegriffs (siehe /datenschutz/#suche). Nicht bei «Do Not Track» / GPC.
 			const nichtZaehlen = navigator.doNotTrack === '1' || (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-			if (nichtZaehlen) document.getElementById('anonym')!.hidden = true;
 			const gemeldet = new Set<string>();
 			let getippt = false;
 			let meldeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -246,23 +241,15 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 			const reset = document.getElementById('reset') as HTMLButtonElement;
 			const standard = document.getElementById('standard') as HTMLElement;
 			const trefferBox = document.getElementById('treffer') as HTMLElement;
-			const liste = document.getElementById('liste-posts') as HTMLUListElement;
+			const liste = document.getElementById('liste-treffer') as HTMLUListElement;
 			const leer = document.getElementById('leer-hinweis') as HTMLElement;
-			const sekPosts = document.getElementById('sek-posts') as HTMLElement;
-			const sekMedien = document.getElementById('sek-medien') as HTMLElement;
-			const hPosts = document.getElementById('h-posts') as HTMLElement;
-			const hMedien = document.getElementById('h-medien') as HTMLElement;
-			const listeM = document.getElementById('liste-medien') as HTMLUListElement;
-			const mehrM = document.getElementById('mehr-m') as HTMLElement;
-			const medienHinweis = document.getElementById('medien-hinweis') as HTMLElement;
 			const keine = document.getElementById('keine') as HTMLElement;
 			const mehr = document.getElementById('mehr') as HTMLElement;
 
-			type Eintrag = { i: string; t: string; d: string; g: string[]; b: string; x: string; h: string };
-			type Medium = { d: string; z: string; m: string; t: string; f: string; a: string; l: string; o: string; h: string };
+			type Eintrag = { i: string; t: string; d: string; g: string[]; b: string; x: string; v?: string; f?: string; k?: number; h: string };
+			type Medium = { d: string; z: string; m: string; t: string; f: string; a: string; l: string; o: string; g: string[]; h: string };
 			let medien: Medium[] | null = null;
 			let ladenM: Promise<void> | null = null;
-			let sichtbarM = 10;
 			let index: Eintrag[] | null = null;
 			let laden: Promise<void> | null = null;
 			let sichtbar = SEITE;
@@ -293,7 +280,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 					if (gewaehlt.has(slug)) gewaehlt.delete(slug);
 					else gewaehlt.add(slug);
 					sichtbar = SEITE;
-				sichtbarM = 10;
 					aktualisieren();
 				});
 				a.replaceWith(btn);
@@ -321,7 +307,7 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 					.then((r) => r.json())
 					.then((daten: Medium[]) => {
 						daten.forEach((e) => {
-							e.h = falte([e.t, e.m, e.f, e.a].join(' '));
+							e.h = falte([e.t, e.m, e.f, e.a, e.g.map((s) => namen.get(s) ?? '').join(' ')].join(' '));
 						});
 						medien = daten;
 					})
@@ -331,62 +317,55 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				return ladenM;
 			}
 
-			function medienZeile(e: Medium) {
-				const li = document.createElement('li');
-				const meta = document.createElement('span');
-				meta.className = 'meta';
-				meta.textContent = [e.z, e.f, e.a].filter(Boolean).join(' · ');
-				const t = document.createElement('span');
-				t.className = 'titel';
-				if (e.l) {
-					const a = document.createElement('a');
-					a.href = e.l;
-					a.textContent = e.t;
-					t.append(a);
-				} else t.textContent = e.t;
-				const m = document.createElement('span');
-				m.className = 'medium';
-				if (e.o) {
-					const img = document.createElement('img');
-					img.className = 'qlogo';
-					img.src = e.o;
-					img.alt = '';
-					img.width = 18;
-					img.height = 18;
-					img.loading = 'lazy';
-					m.append(img);
-				}
-				m.append(e.m);
-				li.append(meta, t, m);
-				return li;
+			const MONATE = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
+			const datumLang = (d: string) => `${+d.slice(8, 10)}. ${MONATE[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+
+			function bildElement(src: string, klasse: string) {
+				const img = document.createElement('img');
+				img.className = klasse;
+				img.alt = '';
+				img.loading = 'lazy';
+				img.decoding = 'async';
+				img.src = src;
+				return img;
 			}
 
-			const datum = new Intl.DateTimeFormat('de-CH', { year: 'numeric', month: 'short', day: 'numeric' });
-
-			function zeile(e: Eintrag) {
+			// Gleiche Zeile für beide Arten: Beiträge zeigen ihr Vorschaubild, Medienberichte das Logo des Mediums.
+			function zeile(e: Eintrag | Medium) {
 				const li = document.createElement('li');
-				const a = document.createElement('a');
-				a.href = `/blog/${e.i}/`;
+				const medium = 'm' in e;
+				const adresse = medium ? e.l : `/blog/${e.i}/`;
+				const box = document.createElement(adresse ? 'a' : 'div');
+				box.className = 'zeile';
+				if (adresse) (box as HTMLAnchorElement).href = adresse;
+				const bild = document.createElement('span');
+				bild.className = 'bild';
+				bild.setAttribute('aria-hidden', 'true');
+				if (medium) {
+					bild.classList.add('medium');
+					if (e.o) bild.append(bildElement(e.o, 'logo'));
+					else {
+						const k = document.createElement('span');
+						k.className = 'kuerzel';
+						k.textContent = e.m.slice(0, 1).toUpperCase();
+						bild.append(k);
+					}
+				} else if (e.v) {
+					const foto = bildElement(e.v, 'foto');
+					foto.style.objectPosition = e.f ?? '50% 0%';
+					bild.append(foto);
+				} else bild.classList.add('kachel', `kachel-${e.k ?? 0}`);
 				const text = document.createElement('span');
 				text.className = 'text';
 				const meta = document.createElement('span');
 				meta.className = 'meta';
-				const time = document.createElement('time');
-				time.dateTime = e.d;
-				time.textContent = datum.format(new Date(e.d));
-				meta.append(time);
+				meta.textContent = (medium ? [e.z, e.m, e.a || (e.f === 'Text' ? '' : e.f)] : [datumLang(e.d), 'Blog']).filter(Boolean).join(' · ');
 				const t = document.createElement('span');
-				t.className = 'post-title';
+				t.className = 'titel';
 				t.textContent = e.t;
-				const d = document.createElement('span');
-				d.className = 'post-desc';
-				d.textContent = e.b;
-				const tags = document.createElement('span');
-				tags.className = 'meta tags';
-				tags.textContent = e.g.map((s) => namen.get(s) ?? s).join(' · ');
-				text.append(meta, t, d, tags);
-				a.append(text);
-				li.append(a);
+				text.append(meta, t);
+				box.append(bild, text);
+				li.append(box);
 				return li;
 			}
 
@@ -456,42 +435,32 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 					return;
 				}
 				titel.textContent = 'Treffer';
-				// Medienberichte haben keine Themen: bei gewähltem Thema nicht anzeigen.
-				const mitMedien = gewaehlt.size === 0;
-				if (!index || (mitMedien && !medien)) {
+				if (!index || !medien) {
 					status.textContent = 'Lade Beiträge …';
-					Promise.all([ladeIndex(), mitMedien ? ladeMedien() : null]).then(() => {
-						if (index && (!mitMedien || medien)) aktualisieren();
+					Promise.all([ladeIndex(), ladeMedien()]).then(() => {
+						if (index && medien) aktualisieren();
 						else status.textContent = 'Die Beiträge konnten nicht geladen werden. Bitte die Seite neu laden.';
 					});
 					return;
 				}
 				// Themen: UND (ein Beitrag muss alle gewählten Themen haben); Suchwörter: ebenfalls UND.
 				const imJahr = (d: string) => (!von || +d.slice(0, 4) >= von) && (!bis || +d.slice(0, 4) <= bis);
-				const treffer = index.filter(
-					(e) => [...gewaehlt].every((s) => e.g.includes(s)) && worte.every((w) => e.h.includes(w)) && imJahr(e.d),
-				);
-				const mTreffer = mitMedien && medien ? medien.filter((e) => worte.every((w) => e.h.includes(w)) && imJahr(e.d)) : [];
-				liste.replaceChildren(...treffer.slice(0, sichtbar).map(zeile));
-				mehr.hidden = treffer.length <= sichtbar;
-				sekPosts.hidden = treffer.length === 0;
-				hPosts.textContent = `Beiträge (${treffer.length})`;
-				listeM.replaceChildren(...mTreffer.slice(0, sichtbarM).map(medienZeile));
-				mehrM.hidden = mTreffer.length <= sichtbarM;
-				sekMedien.hidden = mTreffer.length === 0;
-				hMedien.textContent = `Medienberichte (${mTreffer.length})`;
-				medienHinweis.hidden = mitMedien;
-				keine.hidden = treffer.length > 0 || mTreffer.length > 0;
+				const passt = (e: Eintrag | Medium) =>
+					[...gewaehlt].every((s) => e.g.includes(s)) && worte.every((w) => e.h.includes(w)) && imJahr(e.d);
+				const treffer = index.filter(passt);
+				const mTreffer = medien.filter(passt);
+				// Eine Liste, neueste zuerst; Medienberichte ohne Datum stehen am Schluss.
+				const alle = [...treffer, ...mTreffer].sort((a, b) => b.d.localeCompare(a.d));
+				liste.replaceChildren(...alle.slice(0, sichtbar).map(zeile));
+				liste.hidden = alle.length === 0;
+				mehr.hidden = alle.length <= sichtbar;
+				keine.hidden = alle.length > 0;
 				const zaehl = [treffer.length === 1 ? '1 Beitrag' : `${treffer.length} Beiträge`];
-				if (mitMedien) zaehl.push(mTreffer.length === 1 ? '1 Medienbericht' : `${mTreffer.length} Medienberichte`);
+				zaehl.push(mTreffer.length === 1 ? '1 Medienbericht' : `${mTreffer.length} Medienberichte`);
 				status.textContent = zaehl.join(', ');
 				zuletzt = { q: normiere(q), b: treffer.length, m: mTreffer.length };
 			}
 
-			mehrM.querySelector('button')!.addEventListener('click', () => {
-				sichtbarM += 10;
-				aktualisieren();
-			});
 			mehr.querySelector('button')!.addEventListener('click', () => {
 				sichtbar += SEITE;
 				aktualisieren();
@@ -503,7 +472,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				selBis.value = '';
 				hinweis.hidden = true;
 				sichtbar = SEITE;
-				sichtbarM = 10;
 				aktualisieren();
 				input.focus();
 			});
@@ -519,19 +487,17 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				clearTimeout(meldeTimer);
 				meldeTimer = setTimeout(melden, 2000);
 				sichtbar = SEITE;
-				sichtbarM = 10;
 				aktualisieren();
 			});
 			// Index erst laden, wenn jemand die Suche benutzt (spart Daten auf der Startansicht).
 			[selVon, selBis].forEach((el) =>
 				el.addEventListener('change', () => {
 					sichtbar = SEITE;
-				sichtbarM = 10;
 					aktualisieren();
 				}),
 			);
 			input.addEventListener('focus', () => void Promise.all([ladeIndex(), ladeMedien()]), { once: true });
-			chipsEl.addEventListener('pointerover', () => void ladeIndex(), { once: true });
+			chipsEl.addEventListener('pointerover', () => void Promise.all([ladeIndex(), ladeMedien()]), { once: true });
 
 			form.hidden = false;
 			zeit.hidden = false;
