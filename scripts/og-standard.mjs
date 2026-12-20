@@ -41,10 +41,12 @@ function chrome(args) {
 
 try {
 	// 1. Standardkarte
-	// Porträt vor Hellblau #a9d6f5: Ausschnitt Kopf und Oberkörper, Seitenverhältnis 600:630 wie der Rahmen.
-	// Gewählt am 20.12.2026: Kopf ganz drin, ≥ 45 px Luft links (zur Kante x 600) und über dem Haar,
-	// beide Brillengläser im quadratischen Mittelausschnitt (x 285–915).
-	const PORTRAET = { quelle: 'src/assets/ueber-mich/daniel-graf-hellblau.png', left: 380, top: 43, width: 900, height: 945 };
+	// Porträt vor Hellblau, 7° geneigt (wie die Startseite): Die Schulter liegt rechts am Kartenrand x 1200 an,
+	// der Ausschnitt reicht darum bis zur rechten Bildkante. Massstab S = Kartenpixel je Bildpixel;
+	// Kopf ganz drin (≥ 40 px Luft über dem Haar), Gesicht ca. 233 px breit. Gewählt am 20.12.2026.
+	const S = Number(process.env.OG_S ?? 0.62);
+	const BREITE = Math.round(600 / S);
+	const PORTRAET = { quelle: 'src/assets/ueber-mich/daniel-graf-hellblau-schraeg.png', left: 1416 - BREITE, top: Math.round(105 - 42 / S), width: BREITE, height: Math.round(630 / S) };
 	const portraet = join(tmp, 'portraet.png');
 	await sharp(join(ROOT, PORTRAET.quelle))
 		.extract({ left: PORTRAET.left, top: PORTRAET.top, width: PORTRAET.width, height: PORTRAET.height })
