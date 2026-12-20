@@ -36,7 +36,7 @@
 </head>
 <body>
 	<p class="t" id="name">Daniel Graf</p>
-	<p class="t" id="titel">Prototyping<br />for<br />democracy</p>
+	<p class="t" id="titel">Prototyping<br />democracy</p>
 	<p class="t" id="adresse">danielgraf.ch</p>
 	<img id="bild" src="{{BILD}}" alt="" />
 	<pre id="mess" style="display:none"></pre>
@@ -71,7 +71,7 @@
 		const breite80 = ctx.measureText('Prototyping').width - 0.02 * 80 * 'Prototyping'.length;
 		if (64 + breite80 > 536) titel.style.fontSize = '76px';
 		setze(document.getElementById('name'), 64, 'oberkante');
-		setze(titel, 230, 'oberkante');
+		setze(titel, 250, 'oberkante'); // zweizeilig, in der Kartenhöhe eingemittet
 		setze(document.getElementById('adresse'), 556, 'grundlinie');
 		const r = document.createRange();
 		r.selectNodeContents(titel.firstChild);
