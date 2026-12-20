@@ -1,5 +1,24 @@
 [
  {
+  "id": "DG-0456",
+  "datum": "2026-12-16",
+  "ungefaehr": false,
+  "medium": "Nau.ch",
+  "titel": "Fast 10'000 Unterschriften von Initiativen für ungültig erklärt",
+  "format": "text",
+  "art": null,
+  "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Unterschriften-Bschiss"
+  ],
+  "link": "https://www.nau.ch/politik/bundeshaus/fast-10000-unterschriften-von-initiativen-fur-ungultig-erklart-67216146",
+  "abo": false,
+  "geprueft": true,
+  "status": "Organisation im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0383",
   "datum": "2026-12-16",
   "ungefaehr": false,
@@ -206,6 +225,24 @@
   "highlight": null
  },
  {
+  "id": "DG-0461",
+  "datum": "2026-09-10",
+  "ungefaehr": false,
+  "medium": "St. Galler Tagblatt",
+  "titel": "St. Gallen startet E-Collecting für Initiativen und Referenden",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
+  "link": "https://www.tagblatt.ch/ostschweiz/ressort-ostschweiz/st-gallen-startet-e-collecting-fuer-initiativen-und-referenden-ld.4231897",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name in den Schlagwörtern des Artikels, Text hinter Abo; von Daniel freigegeben 20.12.2026",
+  "highlight": null
+ },
+ {
   "id": "DG-0375",
   "datum": "2026-08-26",
   "ungefaehr": false,
@@ -357,6 +394,24 @@
   "highlight": null
  },
  {
+  "id": "DG-0449",
+  "datum": "2026-06-22",
+  "ungefaehr": false,
+  "medium": "Inside IT",
+  "titel": "E-Collecting-Entscheid ebnet Weg für Pilotversuche",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
+  "link": "https://www.inside-it.ch/e-collecting-entscheid-ebnet-weg-fuer-pilotversuche-20260622",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0371",
   "datum": "2026-06-19",
   "ungefaehr": false,
@@ -391,6 +446,25 @@
   "abo": false,
   "geprueft": true,
   "status": "Medienspiegel der Studie; Name nicht im Seitentext",
+  "highlight": null
+ },
+ {
+  "id": "DG-0455",
+  "datum": "2026-06-18",
+  "ungefaehr": false,
+  "medium": "Nau.ch",
+  "titel": "Studie verlangt wegen Europaverträge mehr Demokratie",
+  "format": "text",
+  "art": null,
+  "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
+  "link": "https://www.nau.ch/news/schweiz/studie-verlangt-wegen-europavertrage-mehr-demokratie-67140293",
+  "abo": false,
+  "geprueft": true,
+  "status": "Organisation im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -904,6 +978,26 @@
   "highlight": null
  },
  {
+  "id": "DG-0448",
+  "datum": "2026-01-23",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Volkspartei wirbt mit rotem Teufel",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "SRG",
+   "Abstimmungen",
+   "Campaigning"
+  ],
+  "link": "https://www.persoenlich.com/kategorie-werbung/volkspartei-wirbt-mit-rotem-teufel",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0364",
   "datum": "2026-01-19",
   "ungefaehr": false,
@@ -960,6 +1054,44 @@
   "highlight": null
  },
  {
+  "id": "DG-0403",
+  "datum": "2025-12-11",
+  "ungefaehr": false,
+  "medium": "Le Courrier",
+  "titel": "«La démocratie est vivante»",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "themen": [
+   "Direkte Demokratie",
+   "Volksinitiative"
+  ],
+  "link": "https://lecourrier.ch/2025/12/11/la-democratie-est-vivante/",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0447",
+  "datum": "2025-12-09",
+  "ungefaehr": false,
+  "medium": "20 Minuten",
+  "titel": "Malmö-Nachtzug: SBB scheitert an fehlenden Subventionen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Klima & Umwelt",
+   "Campaigning"
+  ],
+  "link": "https://www.20min.ch/story/gelder-gestrichen-sbb-kampagne-umsonst-politik-schiebt-malmoe-nachtzug-den-riegel-103466270",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0246",
   "datum": "2025-11-21",
   "ungefaehr": false,
@@ -1005,6 +1137,25 @@
    "Unterschriften-Bschiss"
   ],
   "link": "https://www.rts.ch/info/suisse/2025/article/controle-des-signatures-renforce-la-democratie-directe-suisse-en-danger-29056977.html",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0446",
+  "datum": "2025-11-12",
+  "ungefaehr": false,
+  "medium": "tio.ch",
+  "titel": "Svolta sulla raccolta firme: la nuova stretta della Cancelleria federale accende la polemica",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss",
+   "Jede Unterschrift zählt"
+  ],
+  "link": "https://www.tio.ch/svizzera/politica/1882791/firme-comitati-prassi-federale-caf-iniziativa-cancelleria",
   "abo": false,
   "geprueft": true,
   "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
@@ -1124,6 +1275,44 @@
   "highlight": null
  },
  {
+  "id": "DG-0445",
+  "datum": "2025-09-08",
+  "ungefaehr": false,
+  "medium": "Inside IT",
+  "titel": "Elektronischer Lernfahrausweis kommt in der ganzen Schweiz",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "E-ID"
+  ],
+  "link": "https://www.inside-it.ch/elektronischer-lernfahrausweis-kommt-in-der-ganzen-schweiz-20250908",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0444",
+  "datum": "2025-09-05",
+  "ungefaehr": false,
+  "medium": "Inside IT",
+  "titel": "Mit einem Prototypen E-Collecting testen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "E-ID"
+  ],
+  "link": "https://www.inside-it.ch/mit-einem-prototypen-e-collecting-testen-20250904",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name in den Schlagwörtern des Artikels, Text hinter Abo; von Daniel freigegeben 20.12.2026",
+  "highlight": null
+ },
+ {
   "id": "DG-0359",
   "datum": "2025-09-04",
   "ungefaehr": false,
@@ -1194,6 +1383,44 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0443",
+  "datum": "2025-08-19",
+  "ungefaehr": false,
+  "medium": "laRegione",
+  "titel": "Svizzera: verso un'identità elettronica pubblica e sicura",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
+  "link": "https://www.laregione.ch/svizzera/svizzera/1861182/id-e-identita-svizzera-stato-legge",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0442",
+  "datum": "2025-08-19",
+  "ungefaehr": false,
+  "medium": "RTS",
+  "titel": "Une large alliance plaide pour une e-ID «publique, sûre et facultative»",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
+  "link": "https://www.rts.ch/info/suisse/2025/article/e-id-suisse-une-alliance-defend-un-projet-public-sur-et-facultatif-28971941.html",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -1474,6 +1701,44 @@
   "highlight": null
  },
  {
+  "id": "DG-0402",
+  "datum": "2024-10-10",
+  "ungefaehr": false,
+  "medium": "Berner Landbote",
+  "titel": "«Die Demokratie muss zu einem Politikfeld werden»",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "themen": [
+   "Direkte Demokratie",
+   "Bundesverfassung"
+  ],
+  "link": "https://www.bernerlandbote.ch/politik/504-die-demokratie-muss-zu-einem-politikfeld-werden",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0454",
+  "datum": "2024-09-26",
+  "ungefaehr": false,
+  "medium": "Le Courrier",
+  "titel": "La débâcle de notre démocratie directe",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "Direkte Demokratie"
+  ],
+  "link": "https://lecourrier.ch/2024/09/26/la-debacle-de-notre-democratie-directe",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0227",
   "datum": "2024-09-19",
   "ungefaehr": false,
@@ -1525,6 +1790,25 @@
   "abo": false,
   "geprueft": true,
   "status": "laut Daniel 19.10.2026; Folge und Datum über Simplecast belegt, Audio nicht angehört",
+  "highlight": null
+ },
+ {
+  "id": "DG-0460",
+  "datum": "2024-09-13",
+  "ungefaehr": false,
+  "medium": "Luzerner Zeitung",
+  "titel": "Initiativen-Bschiss: Bundesrat und Bundeskanzler schlagen Massnahmen vor",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Unterschriften-Bschiss",
+   "Volksinitiative"
+  ],
+  "link": "https://www.luzernerzeitung.ch/schweiz/volksrechte-initiativen-bschiss-bundeskanzler-viktor-rossi-schlaegt-massnahmen-gegen-gefaelschte-unterschriften-vor-ld.2669333",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name in den Schlagwörtern des Artikels, Text hinter Abo; von Daniel freigegeben 20.12.2026",
   "highlight": null
  },
  {
@@ -1617,6 +1901,44 @@
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
   "highlight": 5
+ },
+ {
+  "id": "DG-0441",
+  "datum": "2024-09-06",
+  "ungefaehr": false,
+  "medium": "Blick",
+  "titel": "Hat der Bund das digitale Unterschriftensammeln verschlafen?",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "Unterschriften-Bschiss"
+  ],
+  "link": "https://www.blick.ch/politik/abstimmungen/unterschriften-bschiss-bund-hat-bei-e-collecting-geschlafen/mddljmy",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0401",
+  "datum": "2024-09-04",
+  "ungefaehr": false,
+  "medium": "Weltwoche",
+  "titel": "Beim Unterschriften-Skandal gibt sich Unterschriften-Sammler Daniel Graf als staatsmännischer Analytiker. Wer ist dieser Mann mit der wertvollen Adresskartei?",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Unterschriften-Bschiss"
+  ],
+  "link": "https://weltwoche.ch/daily/beim-unterschriften-skandal-gibt-sich-unterschriften-sammler-daniel-graf-als-staatsmaennischer-analytiker-wer-ist-dieser-mann-der-mit-seiner-adresskartei-geld-verdient/",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
  },
  {
   "id": "DG-0354",
@@ -1785,6 +2107,44 @@
   "highlight": null
  },
  {
+  "id": "DG-0440",
+  "datum": "2024-07-08",
+  "ungefaehr": false,
+  "medium": "Beobachter",
+  "titel": "«Sie dürfen nicht mehr in Heimen versorgt werden»",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Inklusion",
+   "Volksinitiative"
+  ],
+  "link": "https://www.beobachter.ch/gesellschaft/sie-durfen-nicht-mehr-in-heimen-versorgt-werden-728137",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0400",
+  "datum": "2024-07-08",
+  "ungefaehr": false,
+  "medium": "Nebelspalter",
+  "titel": "Daniel Graf, Radikaldemokrat",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Bilaterale III",
+   "Direkte Demokratie"
+  ],
+  "link": "https://www.nebelspalter.ch/themen/2024/07/daniel-graf-radikaldemokrat",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0087",
   "datum": "2024-07-08",
   "ungefaehr": false,
@@ -1876,6 +2236,25 @@
   "abo": true,
   "geprueft": true,
   "status": "NZZ-Volltext mit Login gelesen (Recherche Finn), 20.10.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0439",
+  "datum": "2024-05-08",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "Nemo soll nicht binären Personen den Weg ebnen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte",
+   "Campaigning"
+  ],
+  "link": "https://www.tagesanzeiger.ch/esc-politik-nemo-soll-nicht-binaeren-personen-weg-ebnen-212289185331",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -2008,6 +2387,24 @@
   "abo": false,
   "geprueft": true,
   "status": "Referentenliste media.ccc.de, geprüft 18.10.2026",
+  "highlight": null
+ },
+ {
+  "id": "DG-0459",
+  "datum": "2024-02-29",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "13. AHV-Rente: Die Abstimmung dürfte knapp ausgehen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Abstimmungen"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/abstimmung-staendemehr-und-senioren-effekt-fuer-die-13-ahv-rente-wird-es-eng-ld.2585692",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name in den Schlagwörtern des Artikels, Text hinter Abo; von Daniel freigegeben 20.12.2026",
   "highlight": null
  },
  {
@@ -2161,6 +2558,25 @@
   "highlight": null
  },
  {
+  "id": "DG-0438",
+  "datum": "2023-08-26",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "Ist die Schweizer Verfassung gut genug? Eine Gruppe wünscht sich ein «Update»",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Bundesverfassung",
+   "Volksinitiative"
+  ],
+  "link": "https://www.tagesanzeiger.ch/kolumne-philipp-loser-ist-unsere-verfassung-gut-genug-988740334546",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0104",
   "datum": "2023-08-16",
   "ungefaehr": false,
@@ -2255,6 +2671,25 @@
   "highlight": null
  },
  {
+  "id": "DG-0458",
+  "datum": "2023-04-26",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Inklusionsinitiative: Susanne Vincenz und Amnesty sind dabei",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Inklusion",
+   "Volksinitiative"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/initiative-fuer-ein-selbstbestimmtes-leben-menschen-mit-behinderungen-fordern-mehr-rechte-unterstuetzt-werden-sie-dabei-von-dieser-fdp-politikerin-ld.2447151",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name in den Schlagwörtern des Artikels, Text hinter Abo; von Daniel freigegeben 20.12.2026",
+  "highlight": null
+ },
+ {
   "id": "DG-0306",
   "datum": "2023-03-05",
   "ungefaehr": false,
@@ -2328,6 +2763,25 @@
   "abo": false,
   "geprueft": true,
   "status": "Name im Artikeltext, automatisch geprüft 18.10.2026",
+  "highlight": null
+ },
+ {
+  "id": "DG-0437",
+  "datum": "2023-02-25",
+  "ungefaehr": false,
+  "medium": "SWI swissinfo",
+  "titel": "Aktivist fordert mehr Transparenz beim Unterschriftensammeln",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Direkte Demokratie",
+   "Volksinitiative"
+  ],
+  "link": "https://www.swissinfo.ch/ger/aktivist-fordert-mehr-transparenz-beim-unterschriftensammeln/48314900",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -2610,6 +3064,25 @@
   "highlight": null
  },
  {
+  "id": "DG-0399",
+  "datum": "2022-05-07",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Adressen sind die harte Währung der Politik – Aktivist Daniel Graf hat das System perfektioniert, und die Parteien eifern ihm nach",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Campaigning"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/wecollect-gruender-adressen-sind-die-harte-waehrung-der-politik-aktivist-daniel-graf-hat-das-system-perfektioniert-und-die-parteien-eifern-ihm-nach-ld.2286688",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0303",
   "datum": "2022-04-05",
   "ungefaehr": false,
@@ -2754,6 +3227,43 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0457",
+  "datum": "2021-12-29",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Sammler fallen aus: Scheitern drei Referenden wegen Omikron?",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/direkte-demokratie-unterschriftensammler-sind-in-quarantaene-oder-selbstisolation-kippt-omikron-drei-referenden-ld.2232317",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name in den Schlagwörtern des Artikels, Text hinter Abo; von Daniel freigegeben 20.12.2026",
+  "highlight": null
+ },
+ {
+  "id": "DG-0436",
+  "datum": "2021-11-17",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "Mikrosteuer fällt Corona zum Opfer – «totaler Frust» bei Initianten",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Volksinitiative",
+   "WeCollect"
+  ],
+  "link": "https://www.tagesanzeiger.ch/mikrosteuer-faellt-corona-zum-opfer-totaler-frust-bei-initianten-870699389611",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -2919,6 +3429,80 @@
   "highlight": null
  },
  {
+  "id": "DG-0435",
+  "datum": "2021-07-03",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Trotz Mediengesetz: Linke plant Initiative zur Zukunft der Medien",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Medien",
+   "Volksinitiative"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/direkte-demokratie-kampf-um-die-medien-die-linke-kontert-den-angriff-der-rechten-eine-initiative-soll-das-recht-auf-informiertheit-verankern-ld.2159767",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0453",
+  "datum": "2021-06-24",
+  "ungefaehr": false,
+  "medium": "SwissBanking",
+  "titel": "«Digitale Plattformen verschaffen der Zivilgesellschaft unter der Bundeshauskuppel eine stärkere Stimme»",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "Direkte Demokratie"
+  ],
+  "link": "https://www.swissbanking.ch/de/medien-politik/blogartikel/digitale-plattformen-verschaffen-der-zivilgesellschaft-unter-der-bundeshauskuppel-eine-staerkere-stimme",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0434",
+  "datum": "2021-03-26",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "«#NoLiestal war nur ein Vorgeschmack»",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Social Media"
+  ],
+  "link": "https://www.tagesanzeiger.ch/noliestal-war-nur-ein-vorgeschmack-158499663469",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0433",
+  "datum": "2021-03-19",
+  "ungefaehr": false,
+  "medium": "Bajour",
+  "titel": "Adieu Mitte",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Basel"
+  ],
+  "link": "https://bajour.ch/a/adieu-mitte",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0073",
   "datum": "2021-03-14",
   "ungefaehr": false,
@@ -3009,6 +3593,26 @@
   "abo": false,
   "geprueft": true,
   "status": "SRF-Archivbeschreibung nennt WeCollect; Personenbezug nicht vorausgesetzt",
+  "highlight": null
+ },
+ {
+  "id": "DG-0398",
+  "datum": "2021-03-07",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Daniel Graf hat die E-ID gebodigt – der Triumph des digitalen Direktdemokraten",
+  "format": "text",
+  "art": "Porträt",
+  "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum",
+   "Campaigning"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/abstimmungen-daniel-graf-hat-die-e-id-gebodigt-der-triumph-des-digitalen-direktdemokraten-ld.2110788",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -3234,6 +3838,26 @@
   "highlight": null
  },
  {
+  "id": "DG-0432",
+  "datum": "2021-01-28",
+  "ungefaehr": false,
+  "medium": "Luzerner Zeitung",
+  "titel": "Kampf um die E-ID: Die Befürworter schalten «Native Ads» auf «Blick.ch» – und die Gegner gehen vor den Presserat",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-ID",
+   "Medien",
+   "Abstimmungen"
+  ],
+  "link": "https://www.luzernerzeitung.ch/schweiz/abstimmung-kampf-um-die-e-id-die-befuerworter-schalten-native-ads-auf-blickch-und-die-gegner-gehen-vor-den-presserat-ld.2091605",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0158",
   "datum": "2021-01-28",
   "ungefaehr": false,
@@ -3305,6 +3929,25 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0431",
+  "datum": "2021-01-14",
+  "ungefaehr": false,
+  "medium": "SRF News",
+  "titel": "Das Für und Wider der elektronischen ID",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-ID",
+   "Abstimmungen"
+  ],
+  "link": "https://www.srf.ch/news/elektronische-identitaet/gegner-und-befuerworter-das-fuer-und-wider-der-elektronischen-id",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -3512,6 +4155,24 @@
   "highlight": null
  },
  {
+  "id": "DG-0430",
+  "datum": "2020-09-28",
+  "ungefaehr": false,
+  "medium": "Watson",
+  "titel": "Nach Ja zu Vaterschaftsurlaub: Elternzeit-Initiative in den Startlöchern",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
+  "link": "https://www.watson.ch/schweiz/kinder/639610905-nach-ja-zu-vaterschaftsurlaub-elternzeit-initiative-in-den-startloechern",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0297",
   "datum": "2020-09-27",
   "ungefaehr": false,
@@ -3695,6 +4356,43 @@
   "highlight": null
  },
  {
+  "id": "DG-0429",
+  "datum": "2020-05-23",
+  "ungefaehr": false,
+  "medium": "Luzerner Zeitung",
+  "titel": "Auch FDP-Ständerat Ruedi Noser plädiert für Stimmrechtsalter 16 – doch die bürgerliche Phalanx blockt",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Lobbying"
+  ],
+  "link": "https://www.luzernerzeitung.ch/schweiz/auch-fdp-standerat-ruedi-noser-pladiert-fur-stimmrechtsalter-16-doch-die-burgerliche-phalanx-blockt-ld.1222776",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0397",
+  "datum": "2020-05-22",
+  "ungefaehr": false,
+  "medium": "RTS",
+  "titel": "Appel pour développer la démocratie numérique suite à la crise",
+  "format": "audio",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "Volksinitiative"
+  ],
+  "link": "https://www.rts.ch/info/suisse/11343166-appel-pour-developper-la-democratie-numerique-suite-a-la-crise.html",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0102",
   "datum": "2020-05-04",
   "ungefaehr": false,
@@ -3822,6 +4520,24 @@
   "highlight": null
  },
  {
+  "id": "DG-0428",
+  "datum": "2020-03-30",
+  "ungefaehr": false,
+  "medium": "Watson",
+  "titel": "Coronavirus: Diese sieben Grundrechte hat der Bundesrat eingeschränkt",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Direkte Demokratie"
+  ],
+  "link": "https://www.watson.ch/schweiz/gesellschaft-politik/664080973-coronavirus-diese-sieben-grundrechte-hat-der-bundesrat-eingeschraenkt",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0351",
   "datum": "2020-03-08",
   "ungefaehr": false,
@@ -3914,6 +4630,25 @@
   "highlight": null
  },
  {
+  "id": "DG-0427",
+  "datum": "2020-01-16",
+  "ungefaehr": false,
+  "medium": "laRegione",
+  "titel": "L'identità elettronica dev'essere un affare di Stato",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
+  "link": "https://www.laregione.ch/svizzera/svizzera/1413886/l-identita-elettronica-dev-essere-un-affare-di-stato",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0333",
   "datum": "2020-01-16",
   "ungefaehr": false,
@@ -3949,6 +4684,25 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0426",
+  "datum": "2020-01-03",
+  "ungefaehr": false,
+  "medium": "bz Basel",
+  "titel": "Keine Initiative mehr ohne Prüfung: Regierung kontert Vorwürfe – auch wegen E-Collecting",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "Basel"
+  ],
+  "link": "https://www.bzbasel.ch/basel/basel-stadt/keine-initiative-mehr-ohne-prufung-regierung-kontert-vorwurfe-auch-wegen-e-collecting-ld.1403826",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -4082,6 +4836,25 @@
   "highlight": null
  },
  {
+  "id": "DG-0425",
+  "datum": "2019-11-20",
+  "ungefaehr": false,
+  "medium": "bz Basel",
+  "titel": "Nach dem Nein zu E-Voting in Basel: Regierung treibt jetzt die digitale Unterschriftensammlung voran",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "Basel"
+  ],
+  "link": "https://www.bzbasel.ch/basel/basel-stadt/nach-dem-nein-zu-e-voting-in-basel-regierung-treibt-jetzt-die-digitale-unterschriftensammlung-voran-ld.1397608",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0295",
   "datum": "2019-11-08",
   "ungefaehr": false,
@@ -4116,6 +4889,64 @@
   "abo": false,
   "geprueft": true,
   "status": "Heft-PDF Weltwoche 45/2019 im Volltext durchsucht, 20.10.2026",
+  "highlight": null
+ },
+ {
+  "id": "DG-0424",
+  "datum": "2019-10-11",
+  "ungefaehr": false,
+  "medium": "bz Basel",
+  "titel": "Vorbild USA: Wie Basler Parteien auf Facebook-Wahlkampf gehen – und wie viel sie dafür zahlen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Wahlen",
+   "Social Media",
+   "Basel"
+  ],
+  "link": "https://www.bzbasel.ch/basel/basel-stadt/vorbild-usa-wie-basler-parteien-auf-facebook-wahlkampf-gehen-und-wie-viel-sie-dafur-zahlen-ld.1390567",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0423",
+  "datum": "2019-10-08",
+  "ungefaehr": false,
+  "medium": "Tribune de Genève",
+  "titel": "Identité électronique: référendum en vue",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
+  "link": "https://www.tdg.ch/identite-electronique-referendum-en-vue-229170818749",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0422",
+  "datum": "2019-10-08",
+  "ungefaehr": false,
+  "medium": "SWI swissinfo",
+  "titel": "Breites Bündnis bekämpft vom Parlament beschlossenes E-ID-Gesetz",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-ID",
+   "Referendum"
+  ],
+  "link": "https://www.swissinfo.ch/ger/breites-buendnis-bekaempft-vom-parlament-beschlossenes-e-id-gesetz/45282528",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -4426,6 +5257,24 @@
   "highlight": null
  },
  {
+  "id": "DG-0396",
+  "datum": "2019-07-08",
+  "ungefaehr": false,
+  "medium": "Basler Zeitung",
+  "titel": "«Zu viel Macht» – Gründer gibt Initiativenplattform ab",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "WeCollect"
+  ],
+  "link": "https://www.bazonline.ch/zu-viel-macht-gruender-gibt-initiativenplattform-ab-166533074999",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0115",
   "datum": "2019-07-05",
   "ungefaehr": false,
@@ -4489,6 +5338,24 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0421",
+  "datum": "2019-06-22",
+  "ungefaehr": false,
+  "medium": "Blick",
+  "titel": "Jetzt kommt die Elternzeit-Initiative",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Volksinitiative"
+  ],
+  "link": "https://www.blick.ch/politik/jetzt-kommt-die-elternzeit-initiative/x39kxj7",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -4674,6 +5541,25 @@
   "highlight": null
  },
  {
+  "id": "DG-0420",
+  "datum": "2019-03-01",
+  "ungefaehr": false,
+  "medium": "24 heures",
+  "titel": "La gauche ne veut pas de franchises automatiques",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Referendum",
+   "WeCollect"
+  ],
+  "link": "https://www.24heures.ch/la-gauche-ne-veut-pas-de-franchises-automatiques-373874137869",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0144",
   "datum": "2019-03-01",
   "ungefaehr": false,
@@ -4728,6 +5614,25 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0395",
+  "datum": "2019-02-06",
+  "ungefaehr": false,
+  "medium": "St. Galler Tagblatt",
+  "titel": "Demokratisierung mit Schlagseite",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Volksinitiative"
+  ],
+  "link": "https://www.tagblatt.ch/schweiz/demokratisierung-mit-schlagseite-ld.1091377",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -4807,6 +5712,24 @@
   "highlight": null
  },
  {
+  "id": "DG-0419",
+  "datum": "2019-01-24",
+  "ungefaehr": false,
+  "medium": "Inside IT",
+  "titel": "Morgen steht die E-ID auf der Traktandenliste in Bern",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-ID"
+  ],
+  "link": "https://www.inside-it.ch/post/morgen-steht-die-e-id-auf-der-traktandenliste-in-bern-20190124",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0288",
   "datum": "2019-01-23",
   "ungefaehr": false,
@@ -4840,6 +5763,25 @@
   "abo": true,
   "geprueft": true,
   "status": "NZZ-Volltext mit Login gelesen (Recherche Finn), 20.10.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0418",
+  "datum": "2019-01-18",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "Initiativen lancieren per Mausklick",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "Digitale Demokratie"
+  ],
+  "link": "https://www.tagesanzeiger.ch/initiativen-lancieren-per-mausklick-690188539250",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -4918,6 +5860,26 @@
   "highlight": 3
  },
  {
+  "id": "DG-0417",
+  "datum": "2018-11-25",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Das klare Ja zu den Sozialdetektiven zeigt die Grenzen von Bürgerbewegungen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Abstimmungen",
+   "Campaigning",
+   "Referendum"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/das-klare-ja-zu-den-sozialdetektiven-zeigt-die-grenzen-von-buergerbewegungen-ld.1073135",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0111",
   "datum": "2018-11-25",
   "ungefaehr": false,
@@ -4974,6 +5936,44 @@
   "highlight": null
  },
  {
+  "id": "DG-0416",
+  "datum": "2018-11-07",
+  "ungefaehr": false,
+  "medium": "SRF Rundschau",
+  "titel": "Per Video überführt: Versicherer kämpfen für Observationen",
+  "format": "tv",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Referendum",
+   "Abstimmungen"
+  ],
+  "link": "https://www.srf.ch/news/schweiz/per-video-ueberfuehrt-versicherer-kaempfen-fuer-observationen",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0415",
+  "datum": "2018-10-16",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Abstimmung über Sozialdetektive: Umstrittener Blick ins Schlafzimmer",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Referendum",
+   "Abstimmungen"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/abstimmung-ueber-sozialdetektive-umstrittener-blick-ins-schlafzimmer-ld.1061780",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0047",
   "datum": "2018-10-14",
   "ungefaehr": false,
@@ -5008,6 +6008,25 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0394",
+  "datum": "2018-10-08",
+  "ungefaehr": false,
+  "medium": "Luzerner Zeitung",
+  "titel": "Daniel Graf – der Anreisser",
+  "format": "text",
+  "art": "Porträt",
+  "organisation": null,
+  "themen": [
+   "WeCollect",
+   "Campaigning"
+  ],
+  "link": "https://www.luzernerzeitung.ch/schweiz/der-anreisser-ld.1059803",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -5099,6 +6118,26 @@
   "highlight": null
  },
  {
+  "id": "DG-0393",
+  "datum": "2018-06-20",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "Die Crowd und ihr General",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Referendum",
+   "WeCollect",
+   "Campaigning"
+  ],
+  "link": "https://www.tagesanzeiger.ch/die-crowd-und-ihr-general-137865860564",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0285",
   "datum": "2018-06-05",
   "ungefaehr": false,
@@ -5132,6 +6171,24 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0414",
+  "datum": "2018-05-02",
+  "ungefaehr": false,
+  "medium": "Tribune de Genève",
+  "titel": "Récolte de signatures électroniques en vue?",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting"
+  ],
+  "link": "https://www.tdg.ch/recolte-de-signatures-electroniques-en-vue-277642101032",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -5187,6 +6244,43 @@
   "abo": true,
   "geprueft": true,
   "status": "NZZ-Volltext mit Login gelesen (Recherche Finn), 20.10.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0413",
+  "datum": "2018-04-04",
+  "ungefaehr": false,
+  "medium": "Watson",
+  "titel": "SP und Grüne unterstützen das Sozialdetektiv-Referendum nicht",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Referendum"
+  ],
+  "link": "https://www.watson.ch/schweiz/gruene/509502318-ein-referendum-bekaempft-die-sozialdetektive-doch-die-grossen-parteien-ziehen-nicht-mit",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0412",
+  "datum": "2018-04-04",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "Dieses Grüppchen nimmt es gegen alle bürgerlichen Parteien auf",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Referendum",
+   "WeCollect"
+  ],
+  "link": "https://www.tagesanzeiger.ch/dieses-grueppchen-nimmt-es-gegen-alle-buergerlichen-parteien-auf-205875584569",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -5317,6 +6411,26 @@
   "highlight": null
  },
  {
+  "id": "DG-0392",
+  "datum": "2018-01-28",
+  "ungefaehr": false,
+  "medium": "20 Minuten",
+  "titel": "«Die Nein-Kampagne war eine Panik-Reaktion»",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "themen": [
+   "SRG",
+   "Campaigning",
+   "Abstimmungen"
+  ],
+  "link": "https://www.20min.ch/story/die-nein-kampagne-war-eine-panik-reaktion-904362391890",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0101",
   "datum": "2017-11-21",
   "ungefaehr": false,
@@ -5333,6 +6447,24 @@
   "abo": false,
   "geprueft": true,
   "status": "Name im Artikeltext, automatisch geprüft 18.10.2026; Datum 21.11.2017 auf der Artikelseite gelesen 20.12.2026",
+  "highlight": null
+ },
+ {
+  "id": "DG-0450",
+  "datum": "2017-08-13",
+  "ungefaehr": false,
+  "medium": "SRF Tagesschau",
+  "titel": "Daniel Graf: «Den Befürwortern fehlt ein Kopf, der dagegen halten kann»",
+  "format": "tv",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Abstimmungen"
+  ],
+  "link": "https://www.srf.ch/play/tv/tagesschau/video/daniel-graf-den-befuerwortern-fehlt-ein-kopf-der-dagegen-halten-kann?id=d751138e-cf9c-4fd0-9a2a-23042f5c9fbe",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Titel; von Daniel bestätigt 20.12.2026",
   "highlight": null
  },
  {
@@ -5633,6 +6765,25 @@
   "highlight": null
  },
  {
+  "id": "DG-0391",
+  "datum": "2016-12-11",
+  "ungefaehr": false,
+  "medium": "Watson",
+  "titel": "«Es wäre völlig überzeichnet, in der Schweiz von Fake-News zu reden»",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "themen": [
+   "Campaigning",
+   "Social Media"
+  ],
+  "link": "https://www.watson.ch/schweiz/interview/465753989-es-waere-voellig-ueberzeichnet-in-der-schweiz-von-fake-news-zu-reden",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0192",
   "datum": "2016-09-20",
   "ungefaehr": false,
@@ -5667,6 +6818,26 @@
   "abo": false,
   "geprueft": true,
   "status": "PDF gelesen: Artikel von Christiane Imsand vom 29.07.2016 mit Zitaten von Daniel Graf; Zeitung im PDF nicht genannt",
+  "highlight": null
+ },
+ {
+  "id": "DG-0390",
+  "datum": "2016-06-16",
+  "ungefaehr": false,
+  "medium": "SWI swissinfo",
+  "titel": "Plus de signatures? Non, plus de démocratie numérique!",
+  "format": "text",
+  "art": "Eigener Text",
+  "organisation": null,
+  "themen": [
+   "Digitale Demokratie",
+   "WeCollect",
+   "Direkte Demokratie"
+  ],
+  "link": "https://www.swissinfo.ch/fre/archive-democratie/point-de-vue_plus-de-signatures-non-plus-de-d%C3%A9mocratie-num%C3%A9rique/42232114",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -6080,6 +7251,26 @@
   "highlight": null
  },
  {
+  "id": "DG-0452",
+  "datum": "2014-09-29",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Feinheit: Aus «Weitwoche» wurde «Weltwoche»",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Social Media",
+   "Klima & Umwelt",
+   "Campaigning"
+  ],
+  "link": "https://www.persoenlich.com/kategorie-werbung/aus-weitwoche-wurde-weltwoche-320501",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0267",
   "datum": "2014-08-07",
   "ungefaehr": false,
@@ -6137,6 +7328,24 @@
   "highlight": null
  },
  {
+  "id": "DG-0411",
+  "datum": "2014-04-05",
+  "ungefaehr": false,
+  "medium": "SRF",
+  "titel": "Aufregung im Netz – der Shitstorm ist die neue Wertedebatte",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Social Media"
+  ],
+  "link": "https://www.srf.ch/kultur/literatur/literatur-aufregung-im-netz-der-shitstorm-ist-die-neue-wertedebatte",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0023",
   "datum": "2014-04-02",
   "ungefaehr": false,
@@ -6152,6 +7361,44 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0389",
+  "datum": "2014-03-19",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Feinheit: Daniel Graf verlässt die Zürcher Agentur",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Campaigning"
+  ],
+  "link": "https://www.persoenlich.com/kategorie-werbung/daniel-graf-verlaesst-die-zuercher-agentur-314462",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0451",
+  "datum": "2014-01-21",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Feinheit: Markus Knauss spendiert ein Bier",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Social Media",
+   "Wahlen",
+   "Campaigning"
+  ],
+  "link": "https://www.persoenlich.com/kategorie-werbung/markus-knauss-spendiert-ein-bier-312701",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -6206,6 +7453,61 @@
   "abo": false,
   "geprueft": true,
   "status": "eigener Tweet 27.05.2013: Feinheit-Firmenporträt im Tages-Anzeiger; Kurzlink tagi.ch tot",
+  "highlight": null
+ },
+ {
+  "id": "DG-0388",
+  "datum": "2013-01-09",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Candystorm: Digitale Zärtlichkeiten",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "themen": [
+   "Social Media",
+   "Campaigning"
+  ],
+  "link": "https://www.persoenlich.com/digital/digitale-zaertlichkeiten-234169",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0387",
+  "datum": "2012-08-09",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Ziggy-Zaugg wirbt fürs Rauchen",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "themen": [
+   "Campaigning"
+  ],
+  "link": "https://www.persoenlich.com/kategorie-werbung/ziggy-zaugg-wirbt-fuers-rauchen-231396",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0386",
+  "datum": "2012-04-26",
+  "ungefaehr": false,
+  "medium": "persoenlich.com",
+  "titel": "Shitstorm: Neue Skala misst Sturmgefahr",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Social Media"
+  ],
+  "link": "https://www.persoenlich.com/digital/neue-skala-misst-sturmgefahr-229845",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -6284,6 +7586,24 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0410",
+  "datum": "2011-09-04",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Polizei setzt schon jeden Monat die Elektroschock-Pistole ein",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/polizei-setzt-schon-jeden-monat-die-elektroschock-pistole-ein-ld.1860688",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
@@ -6398,6 +7718,60 @@
   "highlight": null
  },
  {
+  "id": "DG-0385",
+  "datum": "2010-06-11",
+  "ungefaehr": false,
+  "medium": "Tages-Anzeiger",
+  "titel": "«Unterstützung durch die EU wird sehr wichtig sein»",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.tagesanzeiger.ch/unterstuetzung-durch-die-eu-wird-sehr-wichtig-sein-942200440671",
+  "abo": true,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0409",
+  "datum": "2010-06-10",
+  "ungefaehr": false,
+  "medium": "20 Minuten",
+  "titel": "Anwalt: «Er ist in guter Verfassung»",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.20min.ch/story/anwalt-er-ist-in-guter-verfassung-538678372912",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0408",
+  "datum": "2010-04-21",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Max Göldi immer noch immer in Zelle ohne Fenster",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/max-goldi-immer-noch-immer-in-zelle-ohne-fenster-ld.2013328",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0008",
   "datum": "2010-04-21",
   "ungefaehr": false,
@@ -6470,6 +7844,42 @@
   "highlight": null
  },
  {
+  "id": "DG-0407",
+  "datum": "2010-02-22",
+  "ungefaehr": false,
+  "medium": "SWI swissinfo",
+  "titel": "Libyen: Hamdani frei, Göldi im Gefängnis",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.swissinfo.ch/ger/politics/libyen-hamdani-frei-goeldi-im-gefaengnis/8342824",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0384",
+  "datum": "2010-02-22",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "«Ein libysches Gefängnis ist wie eine Black-Box»",
+  "format": "text",
+  "art": "Interview",
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.schweizheute.ch/schweiz/ein-libysches-gefangnis-ist-wie-eine-black-box-ld.2007986",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0006",
   "datum": "2010-02-04",
   "ungefaehr": false,
@@ -6508,6 +7918,42 @@
   "highlight": null
  },
  {
+  "id": "DG-0406",
+  "datum": "2010-01-09",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Bringt er die Libyen-Geiseln heim?",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/bringt-er-die-libyen-geiseln-heim-ld.2003317",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
+  "id": "DG-0405",
+  "datum": "2009-12-29",
+  "ungefaehr": false,
+  "medium": "SWI swissinfo",
+  "titel": "Libyen-Geiseln: Zitterpartie geht in die nächste Runde",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.swissinfo.ch/ger/politik/libyen-geiseln-zitterpartie-geht-in-die-naechste-runde/7987204",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
+  "highlight": null
+ },
+ {
   "id": "DG-0005",
   "datum": "2009-12-28",
   "ungefaehr": false,
@@ -6523,6 +7969,24 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0404",
+  "datum": "2009-10-27",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Geiselbefreiung dank Amnesty International?",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Menschenrechte"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/geiselbefreiung-dank-amnesty-international-ld.1994702",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
   "highlight": null
  },
  {
