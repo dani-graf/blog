@@ -41,15 +41,14 @@ function chrome(args) {
 
 try {
 	// 1. Standardkarte
-	// Porträt vor Hellblau, 7° geneigt (wie die Startseite): Die Schulter liegt rechts am Kartenrand x 1200 an,
-	// der Ausschnitt reicht darum bis zur rechten Bildkante. Massstab S = Kartenpixel je Bildpixel;
-	// Kopf ganz drin (≥ 40 px Luft über dem Haar), Gesicht ca. 233 px breit. Gewählt am 20.12.2026.
-	const S = Number(process.env.OG_S ?? 0.62);
-	const BREITE = Math.round(600 / S);
-	const PORTRAET = { quelle: 'src/assets/ueber-mich/daniel-graf-hellblau-schraeg.png', left: 1416 - BREITE, top: Math.round(105 - 42 / S), width: BREITE, height: Math.round(630 / S) };
+	// Porträt vor Hellblau, 7° geneigt wie auf der Startseite, aber NICHT am Rand angelehnt: Apps mit quadratischer
+	// Vorschau zeigen nur x 285–915, dort müssen beide Brillengläser drin sein. Gedreht wird darum die gerade Fassung
+	// (Ärmel ganz). S = Kartenpixel je Bildpixel, links/oben = Ausschnitt im gedrehten Bild.
+	const PORTRAET = { quelle: 'src/assets/ueber-mich/daniel-graf-hellblau.png', grad: 7, S: 0.65, links: 474, oben: 159 };
 	const portraet = join(tmp, 'portraet.png');
-	await sharp(join(ROOT, PORTRAET.quelle))
-		.extract({ left: PORTRAET.left, top: PORTRAET.top, width: PORTRAET.width, height: PORTRAET.height })
+	const gedreht = await sharp(join(ROOT, PORTRAET.quelle)).rotate(PORTRAET.grad, { background: '#a9d6f5' }).png().toBuffer();
+	await sharp(gedreht)
+		.extract({ left: PORTRAET.links, top: PORTRAET.oben, width: Math.round(600 / PORTRAET.S), height: Math.round(630 / PORTRAET.S) })
 		.resize(600, 630)
 		.png()
 		.toFile(portraet);
