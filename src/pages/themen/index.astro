@@ -88,6 +88,9 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				max-width: 100%;
 			}
 			.zeit select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+			.suche .anonym { margin: 0.35rem 0 0; font-size: 0.8rem; }
+			.suche .anonym[hidden] { display: none; }
+			.suche .anonym a { color: var(--muted); }
 			.suche .hinweis { margin: 0.5rem 0 0; }
 			.suche .hinweis[hidden] { display: none; }
 			/* «Von»/«Bis» stehen auf allen Breiten kompakt links (nicht über die ganze Breite verteilt) */
@@ -170,6 +173,7 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 			<form class="suche" id="suche" role="search" hidden>
 				<label for="q">Beiträge und Medienberichte durchsuchen</label>
 				<input id="q" type="search" autocomplete="off" placeholder="z. B. Unterschriften, Küng, NZZ" />
+				<p class="meta anonym" id="anonym"><a href="/datenschutz/#suche">Suchbegriffe werden anonym gezählt.</a></p>
 				<p class="meta hinweis" id="hinweis" hidden></p>
 			</form>
 			<details class="klappe" id="klappe">
@@ -223,6 +227,13 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 		<Footer />
 		<script>
 			const SEITE = 20;
+			// Anonyme Zählung des fertigen Suchbegriffs (siehe /datenschutz/#suche). Nicht bei «Do Not Track» / GPC.
+			const nichtZaehlen = navigator.doNotTrack === '1' || (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+			if (nichtZaehlen) document.getElementById('anonym')!.hidden = true;
+			const gemeldet = new Set<string>();
+			let getippt = false;
+			let meldeTimer: ReturnType<typeof setTimeout> | undefined;
+			let zuletzt: { q: string; b: number; m: number } | null = null;
 			const chipsEl = document.getElementById('chips') as HTMLUListElement;
 			const form = document.getElementById('suche') as HTMLFormElement;
 			const input = document.getElementById('q') as HTMLInputElement;
@@ -381,6 +392,21 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				return li;
 			}
 
+			const normiere = (t: string) => t.toLowerCase().replace(/\s+/g, ' ').trim();
+			function melden() {
+				clearTimeout(meldeTimer);
+				if (nichtZaehlen || !getippt || !zuletzt) return;
+				const q = normiere(input.value);
+				if (q.length < 3 || q.length > 60 || gemeldet.has(q) || zuletzt.q !== q) return;
+				gemeldet.add(q);
+				const daten = JSON.stringify({ q, b: Math.min(zuletzt.b, 9999), m: Math.min(zuletzt.m, 9999) });
+				try {
+					if (!navigator.sendBeacon('/api/suche', new Blob([daten], { type: 'text/plain' }))) throw 0;
+				} catch {
+					fetch('/api/suche', { method: 'POST', body: daten, keepalive: true }).catch(() => {});
+				}
+			}
+
 			function urlSchreiben(q: string) {
 				const p = new URLSearchParams();
 				if (gewaehlt.size) p.set('themen', [...gewaehlt].join(','));
@@ -461,6 +487,7 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				const zaehl = [treffer.length === 1 ? '1 Beitrag' : `${treffer.length} Beiträge`];
 				if (mitMedien) zaehl.push(mTreffer.length === 1 ? '1 Medienbericht' : `${mTreffer.length} Medienberichte`);
 				status.textContent = zaehl.join(', ');
+				zuletzt = { q: normiere(q), b: treffer.length, m: mTreffer.length };
 			}
 
 			mehrM.querySelector('button')!.addEventListener('click', () => {
@@ -482,8 +509,19 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				aktualisieren();
 				input.focus();
 			});
-			form.addEventListener('submit', (ev) => ev.preventDefault());
+			form.addEventListener('submit', (ev) => {
+				ev.preventDefault();
+				melden();
+			});
+			trefferBox.addEventListener('click', (ev) => {
+				if ((ev.target as HTMLElement).closest('a')) melden();
+			});
+			addEventListener('pagehide', melden);
+			document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && melden());
 			input.addEventListener('input', () => {
+				getippt = true;
+				clearTimeout(meldeTimer);
+				meldeTimer = setTimeout(melden, 2000);
 				sichtbar = SEITE;
 				sichtbarM = 10;
 				aktualisieren();

@@ -16,7 +16,16 @@ interface SendEmail {
 interface RateLimit {
 	limit(opts: { key: string }): Promise<{ success: boolean }>;
 }
+interface D1Stmt {
+	bind(...v: unknown[]): D1Stmt;
+	run(): Promise<unknown>;
+}
+interface D1 {
+	prepare(sql: string): D1Stmt;
+}
 interface Env {
+	SUCHE_DB?: D1;
+	SUCHE_RL?: RateLimit;
 	ASSETS: { fetch(req: Request): Promise<Response> };
 	EMAIL?: SendEmail;
 	KONTAKT_RL?: RateLimit;
@@ -147,10 +156,59 @@ async function kontakt(req: Request, env: Env): Promise<Response> {
 	return json(200, { ok: true });
 }
 
+// ---- Suchbegriffe anonym zählen (POST /api/suche) ----
+// Gespeichert werden nur Tag, Begriff, Trefferzahlen und Anzahl. Keine IP, keine Uhrzeit, kein User-Agent,
+// nichts davon wird geloggt (bewusst kein console.* in diesem Teil). Antwort immer 204.
+const SUCHE_MAX_NEU_PRO_TAG = 500;
+const ok204 = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+const zahl = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 9999 ? v : null);
+
+async function suche(req: Request, env: Env): Promise<Response> {
+	try {
+		if (req.method !== 'POST' || !env.SUCHE_DB) return ok204();
+		// Nur von der eigenen Seite
+		const host = new URL(req.url).host;
+		const origin = req.headers.get('origin');
+		const eigen = origin ? new URL(origin).host === host : req.headers.get('sec-fetch-site') === 'same-origin';
+		if (!eigen) return ok204();
+		if (Number(req.headers.get('content-length') || 0) > 1000) return ok204();
+		if (env.SUCHE_RL) {
+			const { success } = await env.SUCHE_RL.limit({ key: req.headers.get('cf-connecting-ip') || 'ohne-ip' });
+			if (!success) return ok204();
+		}
+		const text = await req.text();
+		if (text.length > 1000) return ok204();
+		const d = JSON.parse(text) as Record<string, unknown>;
+		if (typeof d.q !== 'string') return ok204();
+		const begriff = d.q.toLowerCase().replace(/\s+/g, ' ').trim();
+		const b = zahl(d.b);
+		const m = zahl(d.m);
+		if (begriff.length < 3 || begriff.length > 60 || b === null || m === null) return ok204();
+		// Verwerfen: E-Mail, Telefonnummer o. ä. (6+ Ziffern), Adresse, HTML
+		if (begriff.includes('@') || (begriff.match(/\d/g) || []).length >= 6 || /https?:|www\.|:\/\/|[<>]/.test(begriff)) return ok204();
+		const tag = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+		// Neue Begriffe nur bis zum Tagesdeckel; bekannte Begriffe zählen immer weiter.
+		await env.SUCHE_DB.prepare(
+			`INSERT INTO suche (tag, begriff, treffer_beitraege, treffer_medien, anzahl)
+			 SELECT ?1, ?2, ?3, ?4, 1
+			 WHERE EXISTS (SELECT 1 FROM suche WHERE tag = ?1 AND begriff = ?2)
+			    OR (SELECT COUNT(*) FROM suche WHERE tag = ?1) < ?5
+			 ON CONFLICT (tag, begriff) DO UPDATE SET anzahl = anzahl + 1,
+			   treffer_beitraege = excluded.treffer_beitraege, treffer_medien = excluded.treffer_medien`,
+		)
+			.bind(tag, begriff, b, m, SUCHE_MAX_NEU_PRO_TAG)
+			.run();
+	} catch {
+		// Fehler sind für Besuchende unsichtbar und werden nicht protokolliert.
+	}
+	return ok204();
+}
+
 export default {
 	async fetch(req: Request, env: Env): Promise<Response> {
 		const url = new URL(req.url);
 		if (url.pathname === '/api/kontakt' || url.pathname === '/api/kontakt/') return kontakt(req, env);
+		if (url.pathname === '/api/suche' || url.pathname === '/api/suche/') return suche(req, env);
 		if (url.pathname.startsWith('/api/')) return json(404, { ok: false, fehler: 'unbekannt' });
 		return env.ASSETS.fetch(req);
 	},
