@@ -516,8 +516,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 			trefferBox.addEventListener('click', (ev) => {
 				if ((ev.target as HTMLElement).closest('a')) melden();
 			});
-			addEventListener('pagehide', melden);
-			document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && melden());
 			input.addEventListener('input', () => {
 				getippt = true;
 				clearTimeout(meldeTimer);
