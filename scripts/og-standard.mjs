@@ -1,6 +1,6 @@
 // Erzeugt die Sharing-Bilder (og:image), reproduzierbar und nur mit lokalen Werkzeugen:
 //   1. src/assets/og-standard.jpg            Standardkarte (Design A6, Iris-Spec 02.11.2026)
-//   2. src/assets/ueber-mich/daniel-graf-hemd-quer.jpg   Querausschnitt für /about/ (aus daniel-graf-hemd-hellblau.png)
+//   2. src/assets/ueber-mich/daniel-graf-hemd-quer.jpg   Querausschnitt für /about/ (aus daniel-graf-hemd-gebuegelt.png)
 //
 // Aufruf (macOS): node scripts/og-standard.mjs
 // Braucht: Google Chrome (Pfad per CHROME überschreibbar), sharp (Projekt-Abhängigkeit),
@@ -77,7 +77,7 @@ try {
 	// 2. Querausschnitt für /about/: volle Breite, Höhe 1200:630, Kopf (Gesicht + Haare) mittig
 	const quelle = join(ROOT, 'src/assets/ueber-mich/daniel-graf-hemd.jpg');
 	// Gesichtserkennung am Foto, Ausschnitt aus der freigestellten Fassung vor Hellblau (gleiche Pixelgrösse, siehe scripts/portraet-hemd-hellblau.mjs)
-	const hellblau = join(ROOT, 'src/assets/ueber-mich/daniel-graf-hemd-hellblau.png');
+	const hellblau = join(ROOT, 'src/assets/ueber-mich/daniel-graf-hemd-gebuegelt.png');
 	const { width: w, height: h } = await sharp(quelle).metadata();
 	const info = JSON.parse(execFileSync('swift', [join(ROOT, 'scripts/gesichter.swift'), quelle], { encoding: 'utf8' }).trim());
 	const hoehe = Math.round((w * 630) / 1200);
