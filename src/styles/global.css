@@ -349,7 +349,7 @@ td {
 }
 .kachel-thema {
 	font-weight: 500;
-	font-size: 13px;
+	font-size: 0.8125rem;
 	line-height: 1.3;
 	overflow: hidden;
 	display: -webkit-box;
@@ -361,7 +361,7 @@ td {
 .skip-link {
 	position: absolute;
 	left: 1rem;
-	top: -4rem;
+	top: -8rem; /* bei grosser Schrift zweizeilig, darf oben nicht hervorschauen */
 	padding: 0.5rem 0.9rem;
 	background: var(--text);
 	color: var(--bg);
@@ -384,7 +384,7 @@ td {
 .kopf-marke {
 	/* gleiche Grösse und Box wie die Navigationslinks (HeaderLink), nur fetter */
 	font-weight: 700;
-	font-size: 16px;
+	font-size: 1rem;
 	padding-block: 12px;
 	border-bottom: 2px solid transparent;
 	text-decoration: none;
@@ -408,7 +408,7 @@ td {
 	flex-wrap: wrap;
 	gap: 0 24px;
 	font-weight: 500;
-	font-size: 16px;
+	font-size: 1rem;
 }
 /* Hamburger-Knopf: nur mit JavaScript und nur schmal sichtbar */
 .kopf-menue {
@@ -457,7 +457,8 @@ td {
 .kopf.offen .kopf-striche::after {
 	transform: translateY(-7px) rotate(-45deg);
 }
-@media (max-width: 720px) {
+/* zweite Schwelle: Menüknopf auch breiter, wenn die Browser-Schrift gross ist (bei 16 px ohne Wirkung) */
+@media (max-width: 720px), (max-width: 40em) {
 	.kopf {
 		--kopf-rand: 20px;
 	}
@@ -494,11 +495,18 @@ td {
 	}
 }
 
+/* grosse Schrift auf schmalem Schirm: Name und Menüknopf bleiben auf einer Zeile (bei 16 px nie aktiv) */
+@media (min-width: 320px) and (max-width: 17em) {
+	.kopf {
+		column-gap: 12px;
+	}
+}
+
 /* Profil-Links (LinkedIn · Instagram) */
 .sozial {
 	margin: 24px 0 0;
 	font-weight: 500;
-	font-size: 16px;
+	font-size: 1rem;
 }
 .sozial a {
 	display: inline-block;
@@ -540,7 +548,7 @@ td {
 	padding-block: 24px 48px;
 	border-top: 1px solid var(--line);
 	font-weight: 500;
-	font-size: 14px;
+	font-size: 0.875rem;
 }
 .fuss-raster {
 	display: grid;
@@ -576,7 +584,7 @@ td {
 	display: inline-block;
 }
 /* schmaler: untereinander (Titel, Links, Datenschutz) */
-@media (max-width: 960px) {
+@media (max-width: 960px), (max-width: 60em) {
 	.fuss-raster {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas: 'titel' 'nav' 'ds';

@@ -1,4 +1,10 @@
 /* Startseite (Design A6). Nur auf / geladen; Tokens aus global.css. */
+/*
+  Schrift in rem, damit sie mit der Browser-Schrift mitwächst.
+  - Titel: clamp(heutige px, vw, rem) = bei 16 px immer der px-Wert, bei grösserer Schrift höchstens so breit, dass lange Wörter ganz bleiben.
+  - Media Queries in em richten sich nach der Browser-Schrift. Die em-Schwellen liegen nie über der px-Schwelle daneben,
+    bei 16 px ändert sich darum nichts.
+*/
 
 main.start {
 	max-width: none;
@@ -22,7 +28,7 @@ main.start > *:not(.wrap) {
 .band h2 {
 	font-weight: 800;
 	font-variation-settings: var(--display-wdth);
-	font-size: 34px;
+	font-size: clamp(34px, 6vw, 2.125rem);
 	line-height: 1.1;
 	letter-spacing: -0.02em;
 	margin: 0 0 32px;
@@ -64,7 +70,7 @@ main.start > *:not(.wrap) {
 .intro-bild figcaption {
 	margin-top: 8px;
 	font-weight: 500;
-	font-size: 13px;
+	font-size: 0.8125rem;
 	color: var(--muted);
 }
 /* ab 1024 px grösseres Porträt: Text Spalten 1–7, Porträt 8–12 (rechts bündig mit der Inhaltskante) */
@@ -83,16 +89,17 @@ main.start > *:not(.wrap) {
 	margin: 0;
 	padding: 0;
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	/* vier Spalten; bei grosser Schrift weniger, sobald eine schmaler als 13.5rem würde */
+	grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
 	gap: 32px 24px;
 }
 /* «Woran ich dran bin»: ab 1024 vier Spalten, 600–1023 als 2×2, darunter eine Spalte */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 63.9375em) {
 	.projekte {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-@media (max-width: 599px) {
+@media (max-width: 599px), (max-width: 37.4375em) {
 	.projekte {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -103,13 +110,13 @@ main.start > *:not(.wrap) {
 	padding-top: 16px;
 }
 .projekte h3 {
-	font-size: 20px;
+	font-size: clamp(20px, 8.5vw, 1.25rem);
 	line-height: 1.2;
 	margin: 0 0 8px;
 }
 .teaser {
 	display: block;
-	font-size: 17px;
+	font-size: 1.0625rem;
 	line-height: 1.5;
 	color: var(--muted);
 	margin: 0 0 12px;
@@ -119,7 +126,7 @@ main.start > *:not(.wrap) {
 }
 .mehr-link {
 	font-weight: 500;
-	font-size: 15px;
+	font-size: 0.9375rem;
 	display: inline-block;
 	padding-block: 4px;
 }
@@ -183,13 +190,13 @@ main.start > *:not(.wrap) {
 .hl-titel-gross {
 	font-weight: 800;
 	font-variation-settings: var(--display-wdth);
-	font-size: 32px;
+	font-size: clamp(32px, 4vw, 2rem);
 	line-height: 1.15;
 	letter-spacing: -0.01em;
 }
 .hl-titel-klein {
 	font-weight: 700;
-	font-size: 20px;
+	font-size: 1.25rem;
 	line-height: 1.25;
 }
 
@@ -214,7 +221,7 @@ main.start > *:not(.wrap) {
 	align-items: flex-end;
 	height: 100%;
 	padding: 12px;
-	font-size: 28px;
+	font-size: clamp(28px, 1.75rem, 40px); /* Jahr muss in die 120er-Kachel passen */
 	color: var(--muted);
 }
 
@@ -237,8 +244,8 @@ main.start > *:not(.wrap) {
 		--kasten-pad: 20px;
 	}
 }
-/* ab 1024 px nebeneinander: Neueste in Spalten 1–6, Medienberichte in 7–12 (H2 auf gleicher Höhe) */
-@media (min-width: 1024px) {
+/* ab 1024 px (64em) nebeneinander: Neueste in Spalten 1–6, Medienberichte in 7–12 (H2 auf gleicher Höhe) */
+@media (min-width: 64em) {
 	.listen {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -248,6 +255,9 @@ main.start > *:not(.wrap) {
 	}
 	.listen > .abschnitt {
 		margin-top: 0;
+	}
+	.listen > .abschnitt > h2 {
+		font-size: clamp(34px, 2.125rem, 48px); /* «Medienberichte» muss in den halbbreiten Kasten passen */
 	}
 	.liste-neueste {
 		grid-column: 1 / 7;
@@ -272,7 +282,7 @@ main.start > *:not(.wrap) {
 .alle-link {
 	margin: 24px 0 0;
 	font-weight: 500;
-	font-size: 16px;
+	font-size: 1rem;
 }
 .alle-link a {
 	display: inline-block;
@@ -289,7 +299,7 @@ main.start > *:not(.wrap) {
 	gap: 0 0.6em;
 	margin: 2px 0 0;
 	font-weight: 500;
-	font-size: 13px;
+	font-size: 0.8125rem;
 	line-height: 1.5;
 }
 .hashtags a {
@@ -357,18 +367,18 @@ main.start > *:not(.wrap) {
 	background: var(--strip-bg);
 	color: var(--strip-text);
 	font-weight: 700;
-	font-size: 16px;
+	font-size: clamp(16px, 1rem, 20px); /* Initialen im festen 48-px-Quadrat */
 	letter-spacing: 0.02em;
 }
 .pl-titel {
 	max-width: 48rem;
 	font-weight: 700;
-	font-size: 20px;
+	font-size: 1.25rem;
 	line-height: 1.25;
 }
 .pl-desc {
 	max-width: 40rem;
-	font-size: 17px;
+	font-size: 1.0625rem;
 	line-height: 1.5;
 	color: var(--muted);
 }
@@ -378,7 +388,8 @@ main.start > *:not(.wrap) {
 	text-underline-offset: 0.15em;
 }
 
-@media (max-width: 760px) {
+/* zweite Schwelle: einspaltig auch auf breiteren Schirmen, wenn die Schrift gross ist (32 px: bis 1280 px) */
+@media (max-width: 760px), (max-width: 40em) {
 	main.start {
 		padding-bottom: 64px;
 	}
@@ -391,7 +402,7 @@ main.start > *:not(.wrap) {
 	}
 	.abschnitt > h2,
 	.band h2 {
-		font-size: 26px;
+		font-size: clamp(26px, 8.5vw, 1.625rem);
 		margin-bottom: 24px;
 	}
 	.intro {
@@ -403,21 +414,21 @@ main.start > *:not(.wrap) {
 		grid-column: 1 / -1;
 	}
 	.intro h1 {
-		font-size: 40px;
+		font-size: clamp(40px, 13.4vw, 2.5rem);
 		margin-bottom: 24px;
 	}
 	.lead {
-		font-size: 20px; /* mobil vorher 17 px (+18 %) */
+		font-size: clamp(20px, 10.3vw, 1.25rem);
 		line-height: 1.45;
 	}
 	.intro-bild img {
 		max-height: 70vh;
 	}
 	.intro-bild figcaption {
-		font-size: 14px;
+		font-size: 0.875rem;
 	}
 	.teaser {
-		font-size: 16px;
+		font-size: 1rem;
 	}
 	.hl {
 		grid-template-columns: minmax(0, 1fr);
@@ -441,11 +452,11 @@ main.start > *:not(.wrap) {
 		display: none;
 	}
 	.hl-titel-gross {
-		font-size: 24px;
+		font-size: clamp(24px, 9vw, 1.5rem);
 	}
 	.hl-titel-klein,
 	.pl-titel {
-		font-size: 18px;
+		font-size: clamp(18px, 8.5vw, 1.125rem);
 	}
 	.pliste a {
 		grid-template-columns: 88px minmax(0, 1fr);
@@ -453,7 +464,7 @@ main.start > *:not(.wrap) {
 		padding-block: 16px;
 	}
 	.pl-desc {
-		font-size: 16px;
+		font-size: 1rem;
 		/* mobil höchstens 3 Zeilen */
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
@@ -463,6 +474,29 @@ main.start > *:not(.wrap) {
 	}
 	.pliste-medien a {
 		grid-template-columns: 48px minmax(0, 1fr);
+	}
+}
+
+/* Grosse Schrift auf schmalem Schirm (z. B. 32 px bis 544 px Breite): Bild und Logo über statt neben dem Text,
+   Text ungekürzt, Wörter ab 18 Zeichen mit Trennstrich. min-width 320px: trifft bei 16 px nie zu (17em = 272 px). */
+@media (min-width: 320px) and (max-width: 17em) {
+	.pliste a,
+	.pliste-medien a {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 12px;
+	}
+	.pl-bild {
+		width: 184px;
+	}
+	.pl-desc {
+		display: block;
+		overflow: visible;
+	}
+	.lead,
+	.teaser,
+	.pl-desc {
+		hyphens: auto;
+		hyphenate-limit-chars: 18 5 5;
 	}
 }
 

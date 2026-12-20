@@ -164,6 +164,7 @@ function datumKurz(d: string | null) {
 			.medien-jahr[hidden] { display: none; }
 			.medien-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 			.medien-liste li {
+				position: relative; /* Bezug für den gedehnten Titel-Link */
 				margin: 0;
 				padding: 0.6rem 0;
 				border-bottom: 1px solid var(--line);
@@ -177,12 +178,17 @@ function datumKurz(d: string | null) {
 			.medien-liste .titel { display: block; line-height: 1.4; }
 			.medien-liste .titel a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 0.18em; }
 			.medien-liste .titel a:hover { color: var(--accent); text-decoration-color: currentColor; }
+			/* Ganze Zeile klickbar: Titel-Link über das li gedehnt; Fokusrahmen um die ganze Zeile */
+			.medien-liste .titel a::after { content: ''; position: absolute; inset: 0; }
+			.medien-liste .titel a:focus-visible { outline: none; }
+			.medien-liste .titel a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+			.medien-liste .datum abbr { position: relative; z-index: 1; } /* Hinweis «ungefähr» bleibt beim Darüberfahren lesbar */
 			/* Formatangaben als graue Metazeile (keine Etiketten-Kästchen) */
 			.medien-liste .zeile2 { display: block; margin-top: 0.15rem; }
 			.medien-liste .zeile2 .offen { color: var(--text); background: var(--mark); padding: 0 0.25rem; }
 			.medien-liste li.ungeprueft .titel a, .medien-liste li.ungeprueft .medium { color: var(--muted); }
 			.medien-liste li.ungeprueft { opacity: 0.8; }
-			.medien-liste .wayback { font-family: var(--sans); font-size: 0.85rem; }
+			.medien-liste .wayback { position: relative; z-index: 1; /* über dem gedehnten Link */ font-family: var(--sans); font-size: 0.85rem; }
 			@media (max-width: 30rem) {
 				.medien-liste li { grid-template-columns: minmax(0, 1fr); }
 				.medien-liste .datum { padding: 0; }

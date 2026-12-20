@@ -6,7 +6,7 @@ export const SITE_DESCRIPTION = 'Digital sind wir schon. Aber wie klappt jetzt d
 // Profile auf anderen Plattformen (Startseite, Über mich, Fuss). Reihenfolge = Anzeige.
 export const SOZIAL = [
 	{ name: 'LinkedIn', url: 'https://www.linkedin.com/in/grafdaniel/' },
-	{ name: 'Instagram', url: 'https://www.instagram.com/dani_graf/' },
+	{ name: 'Instagram', url: 'https://www.instagram.com/daniel_graf__/' },
 ];
 
 // Social-Media- und YouTube-Beiträge direkt sichtbar einbetten (true)
