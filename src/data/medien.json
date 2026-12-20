@@ -3512,25 +3512,6 @@
   "highlight": null
  },
  {
-  "id": "DG-0101",
-  "datum": "2020-11-17",
-  "ungefaehr": false,
-  "medium": "Aargauer Zeitung",
-  "titel": "Digitale Signatur: Was bei der Post möglich ist, gilt nicht für Initiativen",
-  "format": "text",
-  "art": null,
-  "organisation": null,
-  "themen": [
-   "E-Collecting",
-   "E-ID"
-  ],
-  "link": "https://www.aargauerzeitung.ch/schweiz/digitale-signatur-was-bei-der-post-moglich-ist-gilt-nicht-fur-initiativen-ld.1466441",
-  "abo": false,
-  "geprueft": true,
-  "status": "Name im Artikeltext, automatisch geprüft 18.10.2026",
-  "highlight": null
- },
- {
   "id": "DG-0297",
   "datum": "2020-09-27",
   "ungefaehr": false,
@@ -3714,6 +3695,24 @@
   "highlight": null
  },
  {
+  "id": "DG-0102",
+  "datum": "2020-05-04",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Die Demokratie soll endlich digital werden",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "Digitale Demokratie"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/coronakrise-deckte-zwei-grosse-versaumnisse-der-schweiz-auf-aktivisten-kampfen-fur-modernere-demokratie-ld.1217384",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext, automatisch geprüft 18.10.2026; Link aktualisiert; Datum 04.05.2020 auf der Artikelseite gelesen 20.12.2026",
+  "highlight": null
+ },
+ {
   "id": "DG-0063",
   "datum": "2020-05-04",
   "ungefaehr": false,
@@ -3732,26 +3731,8 @@
   "highlight": null
  },
  {
-  "id": "DG-0102",
-  "datum": "2020-05-03",
-  "ungefaehr": false,
-  "medium": "Aargauer Zeitung",
-  "titel": "Die Demokratie soll endlich digital werden",
-  "format": "text",
-  "art": null,
-  "organisation": null,
-  "themen": [
-   "Digitale Demokratie"
-  ],
-  "link": "https://www.aargauerzeitung.ch/schweiz/coronakrise-deckte-zwei-grosse-versaumnisse-der-schweiz-auf-aktivisten-kampfen-fur-modernere-demokratie-ld.1217384",
-  "abo": false,
-  "geprueft": true,
-  "status": "Name im Artikeltext, automatisch geprüft 18.10.2026; Link aktualisiert",
-  "highlight": null
- },
- {
   "id": "DG-0062",
-  "datum": "2020-05-03",
+  "datum": "2020-05-04",
   "ungefaehr": false,
   "medium": "Aargauer Zeitung",
   "titel": "Wie kann die Schweizer Demokratie digitaler werden? Zehn Vorschläge von Buchautor Daniel Graf",
@@ -3764,7 +3745,7 @@
   "link": "https://www.aargauerzeitung.ch/schweiz/wie-kann-die-schweizer-demokratie-digitaler-werden-zehn-vorschlage-von-buch-autor-daniel-graf-ld.1217385",
   "abo": false,
   "geprueft": true,
-  "status": "Name im Artikeltext, automatisch geprüft 18.10.2026; Link aktualisiert",
+  "status": "Name im Artikeltext, automatisch geprüft 18.10.2026; Link aktualisiert; Datum 04.05.2020 auf der Artikelseite gelesen 20.12.2026",
   "highlight": null
  },
  {
@@ -5333,6 +5314,25 @@
   "abo": false,
   "geprueft": true,
   "status": "vor 18.10.2026 geprüft",
+  "highlight": null
+ },
+ {
+  "id": "DG-0101",
+  "datum": "2017-11-21",
+  "ungefaehr": false,
+  "medium": "Aargauer Zeitung",
+  "titel": "Digitale Signatur: Was bei der Post möglich ist, gilt nicht für Initiativen",
+  "format": "text",
+  "art": null,
+  "organisation": null,
+  "themen": [
+   "E-Collecting",
+   "E-ID"
+  ],
+  "link": "https://www.aargauerzeitung.ch/schweiz/digitale-signatur-was-bei-der-post-moglich-ist-gilt-nicht-fur-initiativen-ld.1466441",
+  "abo": false,
+  "geprueft": true,
+  "status": "Name im Artikeltext, automatisch geprüft 18.10.2026; Datum 21.11.2017 auf der Artikelseite gelesen 20.12.2026",
   "highlight": null
  },
  {
