@@ -276,6 +276,18 @@ for (let i = 0; i < N; i++) {
 	}
 }
 for (let i = 0; i < N; i++) if (luecke[i]) { const g = luecke[i] / 255; for (let c = 0; c < 3; c++) aus[3 * i + c] = Math.round((1 - g) * aus[3 * i + c] + g * BLAU[c]); }
+
+// Aufräumen: (1) kaum sichtbarer Schleier um das Haar → reines Hellblau, einzelne Haare (grössere Abweichung) bleiben.
+// (2) Rest der grauen Wand neben dem rechten Ärmel, wo er den Bildrand berührt → Hellblau (das Hemd ist rot, die Wand blaugrau).
+for (let i = 0; i < N; i++) {
+	const x = i % W, y = (i / W) | 0, p = 3 * i;
+	let k = 0;
+	if (y < 780) {
+		const ab = Math.max(...BLAU.map((v, c) => Math.abs(aus[p + c] - v)));
+		k = Math.min(1, Math.max(0, (20 - ab) / 10));
+	} else if (x >= W - 14 && y > 1560 && y < 1800) k = Math.min(1, Math.max(0, (aus[p + 2] - aus[p] - 12) / 6));
+	if (k > 0) for (let c = 0; c < 3; c++) aus[p + c] = Math.round((1 - k) * aus[p + c] + k * BLAU[c]);
+}
 if (alphaPfad) await sharp(Buffer.from(alpha.map((a) => a * 255)), { raw: { width: W, height: H, channels: 1 } }).png().toFile(alphaPfad);
 
 await sharp(aus, { raw: { width: W, height: H, channels: 3 } }).png({ compressionLevel: 9 }).toFile(ZIEL);
