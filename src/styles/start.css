@@ -40,7 +40,7 @@ main.start > *:not(.wrap) {
 	align-items: start;
 }
 .intro-text {
-	grid-column: 1 / span 8; /* breiter, damit der grosse Lead 55–70 Zeichen pro Zeile hat */
+	grid-column: 1 / span 7; /* Text Spalten 1–7, Porträt 8–12: auch auf dem Tablet (761–1023 px) */
 }
 .intro h1 {
 	font-size: clamp(2.5rem, 4.4vw, 3.375rem); /* max. 54 px */
@@ -55,7 +55,7 @@ main.start > *:not(.wrap) {
 	max-width: 34em;
 }
 .intro-bild {
-	grid-column: 10 / span 3;
+	grid-column: 8 / span 5;
 	margin: 0;
 }
 .intro-bild img {
@@ -73,16 +73,6 @@ main.start > *:not(.wrap) {
 	font-size: 0.8125rem;
 	color: var(--muted);
 }
-/* ab 1024 px grösseres Porträt: Text Spalten 1–7, Porträt 8–12 (rechts bündig mit der Inhaltskante) */
-@media (min-width: 1024px) {
-	.intro-text {
-		grid-column: 1 / span 7;
-	}
-	.intro-bild {
-		grid-column: 8 / span 5;
-	}
-}
-
 /* Woran ich arbeite */
 .projekte {
 	list-style: none;
