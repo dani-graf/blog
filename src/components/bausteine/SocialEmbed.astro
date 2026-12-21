@@ -18,7 +18,7 @@ interface Props {
 }
 const { plattform, url, embed, titel, text, bild, hoehe = 560, breite = 540 } = Astro.props;
 const direkt = EINBETTUNG_DIREKT && embed;
-const breitbild = plattform === 'YouTube';
+const breitbild = plattform === 'YouTube' || plattform === 'media.ccc.de';
 
 let vorschau: ImageMetadata | undefined;
 if (bild) {

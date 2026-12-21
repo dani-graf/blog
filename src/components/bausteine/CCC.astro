@@ -1,0 +1,22 @@
+---
+// <CCC slug="dgwk2026-…" titel="…" />  – Video von media.ccc.de (z. B. Winterkongress); Slug aus der Adresse nach /v/.
+import SocialEmbed from './SocialEmbed.astro';
+
+interface Props {
+	slug: string;
+	titel?: string;
+	text?: string;
+	bild?: string;
+}
+const { slug, ...rest } = Astro.props;
+if (!/^[\w-]{6,120}$/.test(slug)) throw new Error(`<CCC slug="${slug}">: ungültiger Slug`);
+---
+
+<SocialEmbed
+	plattform="media.ccc.de"
+	url={`https://media.ccc.de/v/${slug}`}
+	embed={`https://media.ccc.de/v/${slug}/oembed`}
+	hoehe={360}
+	breite={640}
+	{...rest}
+/>

@@ -6,3 +6,4 @@ export { default as Instagram } from './Instagram.astro';
 export { default as LinkedIn } from './LinkedIn.astro';
 export { default as YouTube } from './YouTube.astro';
 export { default as Spotify } from './Spotify.astro';
+export { default as CCC } from './CCC.astro';
