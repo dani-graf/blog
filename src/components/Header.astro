@@ -1,6 +1,7 @@
 ---
 // Kopf (Design A6): auf der Inhaltsbox (.wrap, wie der Startseiten-Inhalt): Name (+ Rakete, nur Deko)
 // bündig mit dem Titel links, letzter Menüpunkt bündig mit dem rechten Rand (Porträt auf der Startseite).
+// Suche: auf Desktop nur als Lupe (Text bleibt für Screenreader), im Hamburger-Menü als Wort.
 // Mobil (≤ 720 px) Hamburger-Menü; ohne JavaScript bleibt die Navigation sichtbar. Styles in global.css (.kopf).
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
@@ -16,7 +17,11 @@ import HeaderLink from './HeaderLink.astro';
 		<HeaderLink href="/blog">Blog</HeaderLink>
 		<HeaderLink href="/medien">Medien</HeaderLink>
 		<HeaderLink href="/about">Über mich</HeaderLink>
-		<HeaderLink href="/suche">Suche</HeaderLink>
+		<HeaderLink href="/suche" class="kopf-suche" title="Suche"
+			><svg class="kopf-lupe" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"
+				><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.4" y1="15.4" x2="21" y2="21"></line></svg
+			><span class="kopf-suche-text">Suche</span></HeaderLink
+		>
 		<HeaderLink href="/kontakt">Kontakt</HeaderLink>
 	</nav>
 </header>

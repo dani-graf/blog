@@ -410,6 +410,23 @@ td {
 	font-weight: 500;
 	font-size: 1rem;
 }
+/* Suche im Menü: auf Desktop als Lupe, Wort nur für Screenreader */
+.kopf-suche {
+	display: inline-flex;
+	align-items: center;
+}
+.kopf-lupe {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+.kopf-suche-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
 /* Hamburger-Knopf: nur mit JavaScript und nur schmal sichtbar */
 .kopf-menue {
 	display: none;
@@ -479,6 +496,16 @@ td {
 	}
 	.kopf.js-menue.offen nav {
 		display: flex;
+	}
+	.kopf.js-menue .kopf-lupe {
+		display: none;
+	}
+	.kopf.js-menue .kopf-suche-text {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
 	}
 	.kopf.js-menue nav a {
 		display: flex;
