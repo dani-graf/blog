@@ -170,11 +170,10 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 			if (stapel) {
 				const TAKT = 500;
 				const MAX = 30; // so viele Bilder liegen höchstens aufeinander (der Haufen wächst bis dahin)
-				const NEUE = 60; // danach nur noch bereits geladene Bilder wiederverwenden (spart Daten)
+				const NEUE = 300; // so viele verschiedene Bilder (je ca. 5 KB, also gut 2,5 Minuten lang), danach kommen dieselben in neuer Reihenfolge wieder
 				const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 				const fenster = () => (window as unknown as { tweetFenster?: { oeffne: (id: string, j: number) => void; dlg: HTMLDialogElement } }).tweetFenster;
 				let bilder: [string, number][] = [];
-				const geladen: [string, number][] = [];
 				let sichtbar = true;
 				let ueber = false;
 				let z = 1;
@@ -230,12 +229,26 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 					img.decode().then(zeigen, () => {});
 				}
 
+				// Ohne Wiederholung: eine gemischte Auswahl wird der Reihe nach abgelegt, erst danach neu gemischt.
+				// Beim Neumischen kommt die zuletzt gezeigte Hälfte nach hinten: Ein Bild kehrt frühestens nach 150 anderen wieder (gut 1 Minute).
+				let reihe: [string, number][] = [];
+				let pos = 0;
+				function mischen<T>(l: T[]) {
+					for (let i = l.length - 1; i > 0; i--) {
+						const j = Math.floor(Math.random() * (i + 1));
+						[l[i], l[j]] = [l[j], l[i]];
+					}
+					return l;
+				}
 				function naechstes() {
-					if (!bilder.length) return;
-					const neu = geladen.length < NEUE;
-					const wahl = neu ? bilder[Math.floor(Math.random() * bilder.length)] : geladen[Math.floor(Math.random() * geladen.length)];
-					if (neu) geladen.push(wahl);
-					karte(wahl, true);
+					if (!reihe.length) return;
+					if (pos >= reihe.length) {
+						const zuletzt = new Set(reihe.slice(-Math.floor(reihe.length / 2)).map((b) => b[0]));
+						mischen(reihe);
+						reihe.sort((a, b) => +zuletzt.has(a[0]) - +zuletzt.has(b[0]));
+						pos = 0;
+					}
+					karte(reihe[pos++], true);
 				}
 
 				function takt() {
@@ -254,9 +267,10 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 						.then((r) => r.json())
 						.then((l: [string, number][]) => {
 							bilder = l;
+							reihe = mischen(bilder.slice()).slice(0, NEUE);
 							stapel.hidden = false;
 							if (ruhig) {
-								for (let i = 0; i < 6; i++) karte(bilder[Math.floor(Math.random() * bilder.length)], false);
+								for (let i = 0; i < 6; i++) karte(reihe[pos++], false);
 								return;
 							}
 							naechstes();
