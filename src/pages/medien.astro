@@ -15,8 +15,8 @@ type Eintrag = (typeof alle)[number];
 const vorschau = import.meta.env.DEV || process.env.MEDIEN_VORSCHAU === '1';
 const eintraege = alle.filter((e) => e.geprueft || vorschau || MEDIEN_UNGEPRUEFTE_ZEIGEN);
 
-// Auswahl (Highlight-Karten) oben auf der Seite; vorerst ausgeblendet.
-const AUSWAHL_ZEIGEN = false;
+// Auswahl (Highlight-Karten) oben auf der Seite.
+const AUSWAHL_ZEIGEN = true;
 
 const highlights = eintraege
 	.filter((e) => e.highlight)
