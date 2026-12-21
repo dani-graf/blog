@@ -882,63 +882,6 @@
   "highlight": null
  },
  {
-  "id": "DG-0231",
-  "datum": "2026-03-08",
-  "ungefaehr": false,
-  "medium": "Rendez-vous am Chuchitisch (Podcast)",
-  "titel": "«Nein, aber was jetzt?» Ein Aus- und Rückblick von Teufeln und allzu guten KI-Bots",
-  "format": "podcast",
-  "art": "Gesprächsrunde",
-  "organisation": "Stiftung für direkte Demokratie",
-  "themen": [
-   "Campaigning",
-   "SRG",
-   "KI"
-  ],
-  "link": "https://open.spotify.com/episode/4hcLN5gYY3fED7uvIpozdv",
-  "abo": false,
-  "geprueft": true,
-  "status": "19.10.2026 geprüft (Spotify, Captivate-Feed)",
-  "highlight": null
- },
- {
-  "id": "DG-0277",
-  "datum": "2026-02-25",
-  "ungefaehr": false,
-  "medium": "Stiftung für direkte Demokratie",
-  "titel": "Follow the Money! Gülsha erklärt ihr Nein zur Halbierungs-Initiative",
-  "format": "video",
-  "art": null,
-  "organisation": "Stiftung für direkte Demokratie",
-  "themen": [
-   "SRG",
-   "Abstimmungen"
-  ],
-  "link": "https://www.youtube.com/watch?v=-KozZTcjU7E",
-  "abo": false,
-  "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
-  "highlight": null
- },
- {
-  "id": "DG-0225",
-  "datum": "2026-02-21",
-  "ungefaehr": false,
-  "medium": "Winterkongress Digitale Gesellschaft",
-  "titel": "Direkte Demokratie digital: Vertrauen, Machtfragen, Teilhabe",
-  "format": "video",
-  "art": "Vortrag",
-  "organisation": null,
-  "themen": [
-   "Digitale Demokratie"
-  ],
-  "link": "https://media.ccc.de/v/dgwk2026-56524-direkte-demokratie-digita",
-  "abo": false,
-  "geprueft": true,
-  "status": "Referentenliste media.ccc.de, geprüft 18.10.2026",
-  "highlight": null
- },
- {
   "id": "DG-0366",
   "datum": "2026-02-10",
   "ungefaehr": false,
@@ -1109,38 +1052,6 @@
   "abo": false,
   "geprueft": true,
   "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
-  "highlight": null
- },
- {
-  "id": "DG-0246",
-  "datum": "2025-11-21",
-  "ungefaehr": false,
-  "medium": "Initiative Offene Gesellschaft",
-  "titel": "Panel Mut zur Hoffnung – Wie aus Zuversicht demokratische Kraft wird - Teil 2",
-  "format": "video",
-  "art": "Vortrag",
-  "organisation": null,
-  "themen": [],
-  "link": "https://www.youtube.com/watch?v=V4g2YvMMqDs",
-  "abo": false,
-  "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
-  "highlight": null
- },
- {
-  "id": "DG-0245",
-  "datum": "2025-11-21",
-  "ungefaehr": false,
-  "medium": "Initiative Offene Gesellschaft",
-  "titel": "Panel Mut zur Hoffnung – Wie aus Zuversicht demokratische Kraft wird - Teil 1",
-  "format": "video",
-  "art": "Vortrag",
-  "organisation": null,
-  "themen": [],
-  "link": "https://www.youtube.com/watch?v=1eYHtrd427o",
-  "abo": false,
-  "geprueft": true,
-  "status": "laut Daniel 19.10.2026 (Checkliste); YouTube-Metadaten 19.10.2026",
   "highlight": null
  },
  {

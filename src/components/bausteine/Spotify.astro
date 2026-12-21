@@ -1,0 +1,22 @@
+---
+// <Spotify episode="EPISODE-ID" titel="…" />  – Podcast-Folge, lädt erst nach Klick.
+import SocialEmbed from './SocialEmbed.astro';
+
+interface Props {
+	episode: string;
+	titel?: string;
+	text?: string;
+	bild?: string;
+}
+const { episode, ...rest } = Astro.props;
+if (!/^[A-Za-z0-9]{22}$/.test(episode)) throw new Error(`<Spotify episode="${episode}">: ungültige Episoden-ID`);
+---
+
+<SocialEmbed
+	plattform="Spotify"
+	url={`https://open.spotify.com/episode/${episode}`}
+	embed={`https://open.spotify.com/embed/episode/${episode}`}
+	hoehe={232}
+	breite={640}
+	{...rest}
+/>

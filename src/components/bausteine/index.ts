@@ -5,3 +5,4 @@ export { default as Video } from './Video.astro';
 export { default as Instagram } from './Instagram.astro';
 export { default as LinkedIn } from './LinkedIn.astro';
 export { default as YouTube } from './YouTube.astro';
+export { default as Spotify } from './Spotify.astro';
