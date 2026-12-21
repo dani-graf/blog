@@ -74,7 +74,7 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 								<li>
 									<h3>{p.name}</h3>
 									<p class="teaser">{p.kurz}</p>
-									{p.themaAnzahl > 0 && <a class="mehr-link" href={`/themen/${p.themaSlug}/`} aria-label={`Mehr zu ${p.name}`}>Mehr</a>}
+									{p.themaAnzahl > 0 && <a class="mehr-link" href={`/suche/${p.themaSlug}/`} aria-label={`Mehr zu ${p.name}`}>Mehr</a>}
 								</li>
 							))}
 						</ul>

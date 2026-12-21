@@ -1,5 +1,5 @@
 {
-	"_hinweis": "Von Daniel bestätigt am 01.11.2026 (Auswahl, Reihenfolge, Rollen). Kurztexte («kurz») von Clara mit Daniels Input. «thema»: Link «Beiträge zum Thema». «themen»: bis 5 Themen-Slugs (wie /themen/<slug>/) als Hashtags unter dem Projekt; nur bestehende Themen werden angezeigt.",
+	"_hinweis": "Von Daniel bestätigt am 01.11.2026 (Auswahl, Reihenfolge, Rollen). Kurztexte («kurz») von Clara mit Daniels Input. «thema»: Link «Beiträge zum Thema». «themen»: bis 5 Themen-Slugs (wie /suche/<slug>/) als Hashtags unter dem Projekt; nur bestehende Themen werden angezeigt.",
 	"projekte": [
 		{
 			"id": "e-collecting",

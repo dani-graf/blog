@@ -1,0 +1,761 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { getThemen, themaSlug } from '../../lib/posts';
+import medienListe from '../../data/medien.json';
+import twitterIndex from '../../../public/twitter/index.json';
+
+const themen = await getThemen();
+// Zahl hinter dem Thema: Beiträge und (geprüfte) Medienberichte zusammen, wie die Trefferliste.
+const medienProThema = new Map<string, number>();
+for (const e of medienListe) if (e.geprueft) for (const t of e.themen) medienProThema.set(themaSlug(t), (medienProThema.get(themaSlug(t)) ?? 0) + 1);
+const aktuellesJahr = new Date().getFullYear();
+// Blog ab 2012; Medienberichte können älter sein (gleiche Jahre wie /medien/).
+const ersteJahre = medienListe.filter((e) => e.geprueft && e.datum).map((e) => +e.datum!.slice(0, 4));
+const startJahr = Math.min(2012, +twitterIndex.von, ...ersteJahre);
+// Twitter-Archiv (public/twitter/, erzeugt mit scripts/twitter-archiv.py) reicht weiter zurück
+const twitterJahre = `${twitterIndex.von}–${twitterIndex.bis}`;
+const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => startJahr + i);
+---
+
+<!doctype html>
+<html lang="de-CH">
+	<head>
+		<BaseHead title="Suche – Daniel Graf" description="Beiträge, Medienberichte und das Twitter-Archiv durchsuchen, nach Themen geordnet." />
+		<style is:global>
+			.suche { margin: 1.25rem 0 1rem; font-family: var(--sans); }
+			.suche[hidden] { display: none; }
+			.suche label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--muted); margin-bottom: 0.25rem; }
+			.suche input {
+				box-sizing: border-box;
+				width: 100%;
+				font: inherit;
+				font-size: 1rem;
+				color: var(--text);
+				background: var(--bg);
+				border: 1px solid var(--muted);
+				border-radius: 4px;
+				padding: 0.45rem 0.7rem;
+				min-height: 2.75rem;
+			}
+			.suche input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+			.zeit { display: flex; gap: 0.75rem 1rem; margin-top: 0.25rem; }
+			.zeit[hidden] { display: none; }
+			/* Aufklappbarer Filterblock (natives details/summary), standardmässig zu */
+			.klappe { margin: 0.5rem 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--sans); }
+			.klappe > summary {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				min-height: 44px;
+				padding: 10px 2px;
+				box-sizing: border-box;
+				font-size: 1rem;
+				font-weight: 500;
+				line-height: 1.4;
+				color: var(--text);
+				cursor: pointer;
+				list-style: none;
+			}
+			.klappe > summary::-webkit-details-marker { display: none; }
+			.klappe > summary::marker { content: ''; }
+			.klappe > summary:hover .klappe-text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+			.klappe > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+			#klappe-auswahl { font-weight: 400; color: var(--muted); }
+			.klappe-zeichen { position: relative; flex: none; width: 14px; height: 14px; }
+			.klappe-zeichen::before, .klappe-zeichen::after {
+				content: '';
+				position: absolute;
+				left: 0;
+				top: 50%;
+				width: 14px;
+				height: 1.5px;
+				background: var(--text);
+				transition: transform 0.15s;
+			}
+			.klappe-zeichen::after { transform: rotate(90deg); }
+			.klappe[open] .klappe-zeichen::after { transform: rotate(0deg); }
+			@media (prefers-reduced-motion: reduce) { .klappe-zeichen::before, .klappe-zeichen::after { transition: none; } }
+			.klappe .zeit { padding-bottom: 0.5rem; }
+			.klappe .themen { margin-top: 0.25rem; }
+			.zeit label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+			.zeit .feld { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+			.zeit select {
+				font: inherit;
+				font-size: 1rem;
+				color: var(--text);
+				background: var(--bg);
+				border: 1px solid var(--muted);
+				border-radius: 4px;
+				padding: 0.45rem 0.6rem;
+				min-height: 2.5rem;
+				max-width: 100%;
+			}
+			.zeit select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+			.suche .hinweis { margin: 0.5rem 0 0; }
+			.suche .hinweis[hidden] { display: none; }
+			/* «Von»/«Bis» stehen auf allen Breiten kompakt links (nicht über die ganze Breite verteilt) */
+			.zeit { justify-content: flex-start; }
+			.zeit select { min-width: 7rem; }
+			/* Themen als Register (Design A6): 3 Spalten, mobil 1; Text mit grauer Zahl, keine Pills.
+			   Mit JS werden die Links zu Umschaltern; aktiv = 2-px-Unterstrich in Tinte. */
+			.themen { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--line); }
+			.themen li { margin: 0; border-bottom: 1px solid var(--line); }
+			.themen a, .themen button {
+				display: flex;
+				align-items: baseline;
+				gap: 0.4rem;
+				width: 100%;
+				min-height: 44px;
+				padding: 10px 0;
+				box-sizing: border-box;
+				border: 0;
+				font-family: var(--sans);
+				font-size: 1rem;
+				font-weight: 500;
+				line-height: 1.4;
+				text-align: left;
+				text-decoration: none;
+				color: var(--text);
+				background: transparent;
+				cursor: pointer;
+			}
+			.themen a:hover .name, .themen button:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+			.themen button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+			.themen button[aria-pressed='true'] .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+			.themen li[hidden] { display: none; }
+			.themen .anzahl { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+			@media (max-width: 760px) { .themen { grid-template-columns: minmax(0, 1fr); } }
+			.leiste { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 1.5rem 0 0.75rem; }
+			.leiste[hidden] { display: none; }
+			.leiste h2 { margin: 0; font-size: 1.15rem; }
+			.leiste .meta { margin: 0; font-variant-numeric: tabular-nums; }
+			.leiste button, .mehr button {
+				font: inherit;
+				font-family: var(--sans);
+				font-size: 0.95rem;
+				min-height: 2.5rem;
+				padding: 0.35rem 0.9rem;
+				color: var(--accent-strong);
+				background: transparent;
+				border: 1px solid var(--text);
+				border-radius: 0;
+				cursor: pointer;
+			}
+			.leiste button:hover, .mehr button:hover { background: var(--mark); }
+			.leiste button:focus-visible, .mehr button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+			.leiste button[hidden], .mehr[hidden] { display: none; }
+			.mehr { margin: 1.5rem 0 0.5rem; text-align: center; }
+			/* Eine Trefferliste für Beiträge und Medienberichte: links Vorschaubild oder Logo, rechts Datum, Quelle, Titel */
+			.tliste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+			.tliste li { margin: 0; border-bottom: 1px solid var(--line); }
+			.tliste .zeile { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 1rem; align-items: center; padding: 0.75rem 0; color: var(--text); text-decoration: none; }
+			.tliste a.zeile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+			.tliste .bild { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; }
+			.tliste .bild .foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+			.tliste .bild.medium { background: #fff; border: 1px solid var(--line); }
+			.tliste .bild .logo { display: block; width: 36px; height: 36px; object-fit: contain; }
+			.tliste .bild .kuerzel { font-weight: 700; font-size: 1.125rem; color: var(--muted); }
+			.tliste .text { display: block; min-width: 0; }
+			.tliste .meta { display: block; }
+			.tliste .titel { display: block; margin-top: 0.15rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+			.tliste a.zeile:hover .titel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+			@media (max-width: 760px) {
+				.tliste .zeile { grid-template-columns: 72px minmax(0, 1fr); gap: 0 0.75rem; align-items: start; }
+				.tliste .titel { font-size: 1.0625rem; }
+				.tliste .bild .logo { width: 30px; height: 30px; }
+			}
+			.keine { margin: 1rem 0; color: var(--muted); }
+			.leer { margin: 1rem 0 0; color: var(--muted); font-family: var(--sans); }
+			.leer[hidden] { display: none; }
+			@media (max-width: 30rem) { .leiste h2 { flex-basis: 100%; } }
+			/* Rechte Spalte mit Zufallsbildern aus dem Twitter-Archiv; unter 1024 px steht sie unter der Suche */
+			.raster { display: grid; grid-template-columns: minmax(0, 52rem) 15.5rem; gap: 0 3.5rem; align-items: start; }
+			.raster > .links { min-width: 0; }
+			@media (max-width: 1023px) { .raster { grid-template-columns: minmax(0, 1fr); } .zufall { margin-top: 2.5rem; } }
+			.zufall { font-family: var(--sans); }
+			.zufall[hidden] { display: none; }
+			.zufall h2 { margin: 0.35rem 0 0.25rem; font-size: 1rem; }
+			.zufall .meta { margin: 0 0 0.75rem; }
+			.zufall ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, 3.5rem); gap: 0.5rem; }
+			.zufall li { margin: 0; }
+			.zufall button.mini { display: block; width: 3.5rem; height: 3.5rem; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--line); cursor: pointer; }
+			.zufall button.mini img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.15s; }
+			.zufall button.mini:hover img { transform: scale(1.08); }
+			.zufall button.mini:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+			.zufall .andere { margin-top: 0.75rem; font: inherit; font-size: 0.9rem; padding: 0.25rem 0; color: var(--accent-strong); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+			@media (prefers-reduced-motion: reduce) { .zufall button.mini img { transition: none; } }
+			/* Checkboxen unter dem Suchfeld */
+			.quellen { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.6rem 0 0; padding: 0; border: 0; }
+			.quellen legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+			.suche .quellen label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin: 0; font-size: 1rem; font-weight: 500; color: var(--text); cursor: pointer; }
+			.quellen input[type='checkbox'] { width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--text); cursor: pointer; }
+			.quellen .jahre { font-weight: 400; color: var(--muted); }
+			/* Tweets in der Trefferliste: Mini-Bild oder X-Kachel, Text normal statt fett */
+			.tliste button.zeile { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+			.tliste button.zeile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+			.tliste button.zeile:hover .titel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+			.tliste .titel.tweet { font-size: 1rem; font-weight: 400; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+			.tliste .bild.x { background: var(--text); color: var(--bg); border-radius: 2px; }
+			.tliste .bild.x .kuerzel { color: var(--bg); font-size: 1.5rem; font-weight: 400; }
+			.tliste .bild .foto.quadrat { object-position: 50% 50%; }
+			/* Tweet-Fenster */
+			dialog.tweet { box-sizing: border-box; width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: var(--bg); box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
+			dialog.tweet::backdrop { background: rgb(0 0 0 / 0.55); }
+			dialog.tweet .innen { padding: 1rem 1.25rem 1.25rem; font-family: var(--sans); }
+			dialog.tweet .tkopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+			dialog.tweet .tkopf .meta { flex: 1 1 auto; min-width: 0; margin: 0; }
+			dialog.tweet .zu { flex: none; width: 44px; height: 44px; margin: -0.5rem -0.75rem -0.5rem 0; font-size: 1.6rem; line-height: 1; color: var(--text); background: none; border: 0; cursor: pointer; }
+			dialog.tweet .zu:focus-visible, dialog.tweet a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+			dialog.tweet img { display: block; max-width: 100%; max-height: 55dvh; margin: 0 auto 1rem; border-radius: 4px; }
+			dialog.tweet .text { margin: 0; font-size: 1.0625rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+			dialog.tweet .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin: 1rem 0 0; font-size: 0.9rem; }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main id="inhalt" class="breit">
+			<div class="raster">
+			<div class="links">
+			<h1>Suche</h1>
+			<p class="meta">{themen.length} Themen</p>
+			<form class="suche" id="suche" role="search" hidden>
+				<label for="q">Beiträge, Medienberichte und Tweets durchsuchen</label>
+				<input id="q" type="search" autocomplete="off" placeholder="z. B. Unterschriften, Küng, NZZ" />
+				<fieldset class="quellen">
+					<legend>Twitter-Archiv einbeziehen</legend>
+					<label><input type="checkbox" id="c-twitter" /> Twitter-Archiv <span class="jahre">({twitterJahre})</span></label>
+					<label><input type="checkbox" id="c-bilder" /> Images</label>
+					<label><input type="checkbox" id="c-links" /> Links</label>
+				</fieldset>
+				<p class="meta hinweis" id="hinweis" hidden></p>
+			</form>
+			<details class="klappe" id="klappe">
+			<summary><span class="klappe-text">Nach Jahr und Thema filtern<span id="klappe-auswahl"></span></span><span class="klappe-zeichen" aria-hidden="true"></span></summary>
+			<div class="zeit" id="zeit" hidden>
+				<div class="feld">
+					<label for="f-von">Von</label>
+					<select id="f-von"><option value="">Jahr</option>{jahre.map((j) => <option value={j}>{j}</option>)}</select>
+				</div>
+				<div class="feld">
+					<label for="f-bis">Bis</label>
+					<select id="f-bis"><option value="">Jahr</option>{[...jahre].reverse().map((j) => <option value={j}>{j}</option>)}</select>
+				</div>
+			</div>
+			<ul class="themen" id="chips" aria-label="Themen">
+				{
+					themen.map((t) => (
+						<li data-name={t.name}>
+							<a href={`/suche/${t.slug}/`} data-slug={t.slug}>
+								<span class="name">{t.name}</span> <span class="anzahl">{t.posts.length + (medienProThema.get(t.slug) ?? 0)}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			</details>
+			<div class="leiste" id="leiste" hidden>
+				<h2 id="liste-titel">Neueste Beiträge</h2>
+				<p class="meta" id="status" role="status" aria-live="polite"></p>
+				<button type="button" id="reset" hidden>Auswahl zurücksetzen</button>
+			</div>
+			<div id="standard">
+				<p class="leer" id="leer-hinweis" hidden>Such nach einem Begriff oder wähle ein Thema.</p>
+			</div>
+			<div id="treffer" hidden>
+				<ul class="tliste" id="liste-treffer"></ul>
+				<p class="mehr" id="mehr" hidden><button type="button">Mehr anzeigen</button></p>
+				<p class="keine" id="keine" hidden>Nichts gefunden. Weniger Themen oder andere Suchbegriffe probieren.</p>
+			</div>
+			</div>
+			<aside class="zufall" id="zufall" aria-labelledby="zufall-titel" hidden>
+				<h2 id="zufall-titel">Aus dem Twitter-Archiv</h2>
+				<p class="meta">20 zufällige aus {twitterIndex.bilder.toLocaleString('de-CH')} Tweets mit Bild</p>
+				<ul id="zufall-liste"></ul>
+				<button type="button" class="andere" id="zufall-andere">Andere Bilder</button>
+			</aside>
+			</div>
+			<dialog class="tweet" id="tweet" aria-labelledby="tweet-datum">
+				<div class="innen">
+					<div class="tkopf"><p class="meta" id="tweet-datum"></p><button type="button" class="zu" id="tweet-zu" aria-label="Schliessen">×</button></div>
+					<img id="tweet-bild" alt="" hidden />
+					<p class="text" id="tweet-text"></p>
+					<p class="fuss"><span class="meta" id="tweet-mehr"></span><a id="tweet-link" href="#">Auf X ansehen ↗</a></p>
+				</div>
+			</dialog>
+		</main>
+		<Footer />
+		<script>
+			const SEITE = 20;
+			// Anonyme Zählung des fertigen Suchbegriffs (siehe /datenschutz/#suche). Nicht bei «Do Not Track» / GPC.
+			const nichtZaehlen = navigator.doNotTrack === '1' || (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+			const gemeldet = new Set<string>();
+			let getippt = false;
+			let meldeTimer: ReturnType<typeof setTimeout> | undefined;
+			let zuletzt: { q: string; b: number; m: number } | null = null;
+			const chipsEl = document.getElementById('chips') as HTMLUListElement;
+			const form = document.getElementById('suche') as HTMLFormElement;
+			const input = document.getElementById('q') as HTMLInputElement;
+			const selVon = document.getElementById('f-von') as HTMLSelectElement;
+			const selBis = document.getElementById('f-bis') as HTMLSelectElement;
+			const hinweis = document.getElementById('hinweis') as HTMLElement;
+			const zeit = document.getElementById('zeit') as HTMLElement;
+			const auswahlEl = document.getElementById('klappe-auswahl') as HTMLElement;
+			const leiste = document.getElementById('leiste') as HTMLElement;
+			const titel = document.getElementById('liste-titel') as HTMLElement;
+			const status = document.getElementById('status') as HTMLElement;
+			const reset = document.getElementById('reset') as HTMLButtonElement;
+			const standard = document.getElementById('standard') as HTMLElement;
+			const trefferBox = document.getElementById('treffer') as HTMLElement;
+			const liste = document.getElementById('liste-treffer') as HTMLUListElement;
+			const leer = document.getElementById('leer-hinweis') as HTMLElement;
+			const keine = document.getElementById('keine') as HTMLElement;
+			const mehr = document.getElementById('mehr') as HTMLElement;
+			const cTwitter = document.getElementById('c-twitter') as HTMLInputElement;
+			const cBilder = document.getElementById('c-bilder') as HTMLInputElement;
+			const cLinks = document.getElementById('c-links') as HTMLInputElement;
+			const dlg = document.getElementById('tweet') as HTMLDialogElement;
+			const KONTO = 'dani_graf';
+			type Tweet = { i: string; d: string; t: string; r?: string; p?: number; l?: number; h?: string };
+			// Tweets liegen pro Jahr in /twitter/<jahr>.json und werden erst bei Bedarf geladen.
+			const tweetJahre = new Map<string, Promise<Tweet[]>>();
+			let twitterJahrListe: string[] = [];
+			const ladeTwitterIndex = fetch('/twitter/index.json')
+				.then((r) => r.json())
+				.then((x: { jahre: Record<string, number> }) => (twitterJahrListe = Object.keys(x.jahre)))
+				.catch(() => []);
+			function ladeJahr(j: string) {
+				let pr = tweetJahre.get(j);
+				if (!pr) {
+					pr = fetch(`/twitter/${j}.json`)
+						.then((r) => r.json())
+						.then((l: Tweet[]) => {
+							l.forEach((t) => (t.h = falte(t.t + (t.r ? ' @' + t.r : ''))));
+							return l;
+						});
+					pr.catch(() => tweetJahre.delete(j));
+					tweetJahre.set(j, pr);
+				}
+				return pr;
+			}
+			let tweets: Tweet[] | null = null;
+			let tweetsLaden: Promise<void> | null = null;
+			function ladeTweets() {
+				tweetsLaden ??= ladeTwitterIndex
+					.then((jahre) => Promise.all(jahre.map(ladeJahr)))
+					.then((alle) => {
+						tweets = alle.flat().sort((a, b) => b.d.localeCompare(a.d) || b.i.length - a.i.length || b.i.localeCompare(a.i));
+					})
+					.catch(() => {
+						tweetsLaden = null;
+					});
+				return tweetsLaden;
+			}
+
+			type Eintrag = { i: string; t: string; d: string; g: string[]; b: string; x: string; v?: string; f?: string; k?: number; h: string };
+			type Medium = { d: string; z: string; m: string; t: string; f: string; a: string; l: string; o: string; g: string[]; h: string };
+			let medien: Medium[] | null = null;
+			let ladenM: Promise<void> | null = null;
+			let index: Eintrag[] | null = null;
+			let laden: Promise<void> | null = null;
+			let sichtbar = SEITE;
+			const gewaehlt = new Set<string>();
+			const namen = new Map<string, string>();
+
+			// «ä» -> «a», «ue» -> «u» usw.: Index und Suchwort werden gleich vereinfacht,
+			// so findet «Küng» auch «kueng» und «kung».
+			const falte = (s: string) =>
+				s
+					.toLowerCase()
+					.replace(/ß/g, 'ss')
+					.normalize('NFD')
+					.replace(/[̀-ͯ]/g, '')
+					.replace(/(a|o|u)e/g, '$1');
+
+			// Chips: Links werden zu Schaltflächen (ohne JS bleiben es normale Themen-Links).
+			const chips: { li: HTMLLIElement; btn: HTMLButtonElement; slug: string; name: string }[] = [];
+			chipsEl.querySelectorAll<HTMLLIElement>('li').forEach((li) => {
+				const a = li.querySelector('a') as HTMLAnchorElement;
+				const slug = a.dataset.slug as string;
+				const name = li.dataset.name as string;
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.setAttribute('aria-pressed', 'false');
+				btn.innerHTML = a.innerHTML;
+				btn.addEventListener('click', () => {
+					if (gewaehlt.has(slug)) gewaehlt.delete(slug);
+					else gewaehlt.add(slug);
+					sichtbar = SEITE;
+					aktualisieren();
+				});
+				a.replaceWith(btn);
+				namen.set(slug, name);
+				chips.push({ li, btn, slug, name: falte(name) });
+			});
+
+			function ladeIndex() {
+				laden ??= fetch('/suche/suche.json')
+					.then((r) => r.json())
+					.then((daten: Eintrag[]) => {
+						daten.forEach((e) => {
+							e.h = falte([e.t, e.b, e.g.map((s) => namen.get(s) ?? '').join(' '), e.x].join(' '));
+						});
+						index = daten;
+					})
+					.catch(() => {
+						laden = null;
+					});
+				return laden;
+			}
+
+			function ladeMedien() {
+				ladenM ??= fetch('/suche/medien.json')
+					.then((r) => r.json())
+					.then((daten: Medium[]) => {
+						daten.forEach((e) => {
+							e.h = falte([e.t, e.m, e.f, e.a, e.g.map((s) => namen.get(s) ?? '').join(' ')].join(' '));
+						});
+						medien = daten;
+					})
+					.catch(() => {
+						ladenM = null;
+					});
+				return ladenM;
+			}
+
+			const MONATE = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
+			const datumLang = (d: string) => `${+d.slice(8, 10)}. ${MONATE[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+
+			function bildElement(src: string, klasse: string) {
+				const img = document.createElement('img');
+				img.className = klasse;
+				img.alt = '';
+				img.loading = 'lazy';
+				img.decoding = 'async';
+				img.src = src;
+				return img;
+			}
+
+			// Tweet als Zeile: Mini-Bild (oder X-Kachel), Datum, Text; Klick öffnet das Tweet-Fenster.
+			function tweetZeile(e: Tweet) {
+				const li = document.createElement('li');
+				const box = document.createElement('button');
+				box.type = 'button';
+				box.className = 'zeile';
+				box.addEventListener('click', () => zeigeTweet(e));
+				const bild = document.createElement('span');
+				bild.className = 'bild';
+				bild.setAttribute('aria-hidden', 'true');
+				if (e.p) bild.append(bildElement(`/twitter/m/${e.i}.webp`, 'foto quadrat'));
+				else {
+					bild.classList.add('x');
+					const k = document.createElement('span');
+					k.className = 'kuerzel';
+					k.textContent = '𝕏';
+					bild.append(k);
+				}
+				const text = document.createElement('span');
+				text.className = 'text';
+				const meta = document.createElement('span');
+				meta.className = 'meta';
+				meta.textContent = [datumLang(e.d), e.r ? `Antwort an @${e.r}` : 'Tweet'].join(' · ');
+				const t = document.createElement('span');
+				t.className = 'titel tweet';
+				t.textContent = e.t;
+				text.append(meta, t);
+				box.append(bild, text);
+				li.append(box);
+				return li;
+			}
+
+			// Text mit klickbaren Adressen (ohne innerHTML, damit nichts aus dem Archiv als HTML läuft)
+			function textMitLinks(ziel: HTMLElement, s: string) {
+				ziel.replaceChildren();
+				let rest = 0;
+				for (const m of s.matchAll(/https?:\/\/[^\s<>"]+[^\s<>".,;:!?)»”']/g)) {
+					ziel.append(s.slice(rest, m.index));
+					const a = document.createElement('a');
+					a.href = m[0];
+					a.rel = 'nofollow noopener';
+					const kurz = m[0].replace(/^https?:\/\/(www\.)?/, '');
+					a.textContent = kurz.length > 42 ? kurz.slice(0, 40) + '…' : kurz;
+					ziel.append(a);
+					rest = (m.index ?? 0) + m[0].length;
+				}
+				ziel.append(s.slice(rest));
+			}
+
+			const tweetBild = document.getElementById('tweet-bild') as HTMLImageElement;
+			function zeigeTweet(e: Tweet) {
+				(document.getElementById('tweet-datum') as HTMLElement).textContent = [datumLang(e.d), e.r ? `Antwort an @${e.r}` : 'Tweet von @' + KONTO].join(' · ');
+				tweetBild.hidden = !e.p;
+				if (e.p) tweetBild.src = `/twitter/b/${e.i}.webp`;
+				else tweetBild.removeAttribute('src');
+				textMitLinks(document.getElementById('tweet-text') as HTMLElement, e.t);
+				(document.getElementById('tweet-mehr') as HTMLElement).textContent = e.p && e.p > 1 ? `${e.p - 1} weitere${e.p > 2 ? '' : 's'} Bild auf X` : '';
+				(document.getElementById('tweet-link') as HTMLAnchorElement).href = `https://x.com/${KONTO}/status/${e.i}`;
+				if (!dlg.open) dlg.showModal();
+			}
+			document.getElementById('tweet-zu')!.addEventListener('click', () => dlg.close());
+			// Klick auf den dunklen Hintergrund schliesst das Fenster
+			dlg.addEventListener('click', (ev) => {
+				if (ev.target === dlg) dlg.close();
+			});
+
+			// Gleiche Zeile für beide Arten: Beiträge zeigen ihr Vorschaubild, Medienberichte das Logo des Mediums.
+			function zeile(e: Eintrag | Medium | Tweet): HTMLLIElement {
+				if (!('t' in e && ('g' in e))) return tweetZeile(e as Tweet);
+				const li = document.createElement('li');
+				const medium = 'm' in e;
+				e = e as Eintrag | Medium;
+				const adresse = medium ? e.l : `/blog/${e.i}/`;
+				const box = document.createElement(adresse ? 'a' : 'div');
+				box.className = 'zeile';
+				if (adresse) (box as HTMLAnchorElement).href = adresse;
+				const bild = document.createElement('span');
+				bild.className = 'bild';
+				bild.setAttribute('aria-hidden', 'true');
+				if (medium) {
+					bild.classList.add('medium');
+					if (e.o) bild.append(bildElement(e.o, 'logo'));
+					else {
+						const k = document.createElement('span');
+						k.className = 'kuerzel';
+						k.textContent = e.m.slice(0, 1).toUpperCase();
+						bild.append(k);
+					}
+				} else if (e.v) {
+					const foto = bildElement(e.v, 'foto');
+					foto.style.objectPosition = e.f ?? '50% 0%';
+					bild.append(foto);
+				} else bild.classList.add('kachel', `kachel-${e.k ?? 0}`);
+				const text = document.createElement('span');
+				text.className = 'text';
+				const meta = document.createElement('span');
+				meta.className = 'meta';
+				meta.textContent = (medium ? [e.z, e.m, e.a || (e.f === 'Text' ? '' : e.f)] : [datumLang(e.d), 'Blog']).filter(Boolean).join(' · ');
+				const t = document.createElement('span');
+				t.className = 'titel';
+				t.textContent = e.t;
+				text.append(meta, t);
+				box.append(bild, text);
+				li.append(box);
+				return li;
+			}
+
+			const normiere = (t: string) => t.toLowerCase().replace(/\s+/g, ' ').trim();
+			function melden() {
+				clearTimeout(meldeTimer);
+				if (nichtZaehlen || !getippt || !zuletzt) return;
+				const q = normiere(input.value);
+				if (q.length < 3 || q.length > 60 || gemeldet.has(q) || zuletzt.q !== q) return;
+				gemeldet.add(q);
+				const daten = JSON.stringify({ q, b: Math.min(zuletzt.b, 9999), m: Math.min(zuletzt.m, 9999) });
+				try {
+					if (!navigator.sendBeacon('/api/suche', new Blob([daten], { type: 'text/plain' }))) throw 0;
+				} catch {
+					fetch('/api/suche', { method: 'POST', body: daten, keepalive: true }).catch(() => {});
+				}
+			}
+
+			function urlSchreiben(q: string) {
+				const p = new URLSearchParams();
+				if (gewaehlt.size) p.set('themen', [...gewaehlt].join(','));
+				if (selVon.value) p.set('von', selVon.value);
+				if (selBis.value) p.set('bis', selBis.value);
+				if (q.trim()) p.set('q', q.trim());
+				if (cTwitter.checked) p.set('twitter', '1');
+				if (cBilder.checked) p.set('bilder', '1');
+				if (cLinks.checked) p.set('links', '1');
+				const s = p.toString().replace(/%2C/g, ',');
+				history.replaceState(null, '', location.pathname + (s ? `?${s}` : ''));
+			}
+
+			function aktualisieren(mitHinweis = true) {
+				const q = input.value;
+				let von = parseInt(selVon.value, 10) || 0;
+				let bis = parseInt(selBis.value, 10) || 0;
+				hinweis.hidden = true;
+				if (von && bis && von > bis) {
+					[von, bis] = [bis, von];
+					selVon.value = String(von);
+					selBis.value = String(bis);
+					if (mitHinweis) {
+						hinweis.textContent = 'Von und Bis waren vertauscht und wurden getauscht.';
+						hinweis.hidden = false;
+					}
+				}
+				const qf = falte(q).trim();
+				const worte = qf.split(/\s+/).filter(Boolean);
+
+				// Chips: Auswahl bleibt sichtbar, übrige werden nach dem Suchtext gefiltert.
+				chips.forEach((c) => {
+					const an = gewaehlt.has(c.slug);
+					c.btn.setAttribute('aria-pressed', String(an));
+					c.li.hidden = !an && qf !== '' && !c.name.includes(qf);
+				});
+				urlSchreiben(q);
+
+				// Auswahl in der Zeile des Filterblocks (auch zugeklappt sichtbar)
+				const teile = [...gewaehlt].map((s) => namen.get(s) ?? s);
+				if (von || bis) teile.push(von && bis ? (von === bis ? `${von}` : `${von}–${bis}`) : von ? `ab ${von}` : `bis ${bis}`);
+				auswahlEl.textContent = teile.length ? ` · ${teile.join(', ')}` : '';
+
+				const mitTweets = cTwitter.checked;
+				const aktiv = gewaehlt.size > 0 || worte.length > 0 || von > 0 || bis > 0 || mitTweets;
+				reset.hidden = !aktiv;
+				standard.hidden = aktiv;
+				leer.hidden = aktiv;
+				leiste.hidden = !aktiv;
+				trefferBox.hidden = !aktiv;
+				if (!aktiv) {
+					status.textContent = '';
+					return;
+				}
+				titel.textContent = 'Treffer';
+				if (!index || !medien || (mitTweets && !tweets)) {
+					status.textContent = mitTweets && !tweets ? 'Lade Twitter-Archiv …' : 'Lade Beiträge …';
+					Promise.all([ladeIndex(), ladeMedien(), mitTweets ? ladeTweets() : null]).then(() => {
+						if (index && medien && (!mitTweets || tweets)) aktualisieren();
+						else status.textContent = 'Die Daten konnten nicht geladen werden. Bitte die Seite neu laden.';
+					});
+					return;
+				}
+				// Themen: UND (ein Beitrag muss alle gewählten Themen haben); Suchwörter: ebenfalls UND.
+				const imJahr = (d: string) => (!von || +d.slice(0, 4) >= von) && (!bis || +d.slice(0, 4) <= bis);
+				const passt = (e: Eintrag | Medium) =>
+					[...gewaehlt].every((s) => e.g.includes(s)) && worte.every((w) => e.h.includes(w)) && imJahr(e.d);
+				// Nur Twitter angekreuzt (ohne Suchwort und Thema): das Archiv durchblättern, ohne Beiträge und Medien.
+				const nurTweets = mitTweets && !worte.length && !gewaehlt.size;
+				const treffer = nurTweets ? [] : index.filter(passt);
+				const mTreffer = nurTweets ? [] : medien.filter(passt);
+				// Tweets haben keine Themen: Ist ein Thema gewählt, bleiben sie draussen.
+				const tTreffer = mitTweets && tweets && !gewaehlt.size
+					? tweets.filter((e) => (!cBilder.checked || e.p) && (!cLinks.checked || e.l) && imJahr(e.d) && worte.every((w) => e.h!.includes(w)))
+					: [];
+				// Eine Liste, neueste zuerst; Medienberichte ohne Datum stehen am Schluss.
+				const alle = [...treffer, ...mTreffer, ...tTreffer].sort((a, b) => b.d.localeCompare(a.d));
+				liste.replaceChildren(...alle.slice(0, sichtbar).map(zeile));
+				liste.hidden = alle.length === 0;
+				mehr.hidden = alle.length <= sichtbar;
+				keine.hidden = alle.length > 0;
+				const zaehl = [treffer.length === 1 ? '1 Beitrag' : `${treffer.length} Beiträge`];
+				zaehl.push(mTreffer.length === 1 ? '1 Medienbericht' : `${mTreffer.length} Medienberichte`);
+				if (nurTweets) zaehl.length = 0;
+				if (mitTweets) zaehl.push(tTreffer.length === 1 ? '1 Tweet' : `${tTreffer.length.toLocaleString('de-CH')} Tweets`);
+				status.textContent = zaehl.join(', ') + (mitTweets && gewaehlt.size ? ' (Tweets haben keine Themen)' : '');
+				zuletzt = { q: normiere(q), b: treffer.length, m: mTreffer.length };
+			}
+
+			mehr.querySelector('button')!.addEventListener('click', () => {
+				sichtbar += SEITE;
+				aktualisieren();
+			});
+			reset.addEventListener('click', () => {
+				gewaehlt.clear();
+				input.value = '';
+				selVon.value = '';
+				selBis.value = '';
+				cTwitter.checked = cBilder.checked = cLinks.checked = false;
+				hinweis.hidden = true;
+				sichtbar = SEITE;
+				aktualisieren();
+				input.focus();
+			});
+			form.addEventListener('submit', (ev) => {
+				ev.preventDefault();
+				melden();
+			});
+			trefferBox.addEventListener('click', (ev) => {
+				if ((ev.target as HTMLElement).closest('a')) melden();
+			});
+			input.addEventListener('input', () => {
+				getippt = true;
+				clearTimeout(meldeTimer);
+				meldeTimer = setTimeout(melden, 2000);
+				sichtbar = SEITE;
+				aktualisieren();
+			});
+			// Index erst laden, wenn jemand die Suche benutzt (spart Daten auf der Startansicht).
+			[selVon, selBis].forEach((el) =>
+				el.addEventListener('change', () => {
+					sichtbar = SEITE;
+					aktualisieren();
+				}),
+			);
+			input.addEventListener('focus', () => void Promise.all([ladeIndex(), ladeMedien()]), { once: true });
+			chipsEl.addEventListener('pointerover', () => void Promise.all([ladeIndex(), ladeMedien()]), { once: true });
+
+			// Images und Links schliessen das Twitter-Archiv ein; ohne Archiv gelten sie nicht.
+			cTwitter.addEventListener('change', () => {
+				if (!cTwitter.checked) cBilder.checked = cLinks.checked = false;
+				sichtbar = SEITE;
+				aktualisieren();
+			});
+			[cBilder, cLinks].forEach((c) =>
+				c.addEventListener('change', () => {
+					if (c.checked) cTwitter.checked = true;
+					sichtbar = SEITE;
+					aktualisieren();
+				}),
+			);
+
+			// Rechte Spalte: 20 zufällige Mini-Bilder; Klick lädt das Jahr nach und öffnet den Tweet.
+			const zufall = document.getElementById('zufall') as HTMLElement;
+			const zufallListe = document.getElementById('zufall-liste') as HTMLUListElement;
+			let bilder: [string, number][] = [];
+			function zufallZeigen() {
+				const wahl = new Set<number>();
+				while (wahl.size < Math.min(20, bilder.length)) wahl.add(Math.floor(Math.random() * bilder.length));
+				zufallListe.replaceChildren(
+					...[...wahl].map((n) => {
+						const [id, jahr] = bilder[n];
+						const li = document.createElement('li');
+						const b = document.createElement('button');
+						b.type = 'button';
+						b.className = 'mini';
+						b.setAttribute('aria-label', `Tweet mit Bild aus ${jahr} öffnen`);
+						b.append(bildElement(`/twitter/m/${id}.webp`, ''));
+						b.addEventListener('click', async () => {
+							const t = (await ladeJahr(String(jahr)).catch(() => [])).find((x) => x.i === id);
+							if (t) zeigeTweet(t);
+						});
+						li.append(b);
+						return li;
+					}),
+				);
+				zufall.hidden = false;
+			}
+			fetch('/twitter/bilder.json')
+				.then((r) => r.json())
+				.then((l: [string, number][]) => {
+					bilder = l;
+					zufallZeigen();
+				})
+				.catch(() => {});
+			document.getElementById('zufall-andere')!.addEventListener('click', zufallZeigen);
+
+			form.hidden = false;
+			zeit.hidden = false;
+			cTwitter.checked = params0('twitter') || params0('bilder') || params0('links');
+			cBilder.checked = params0('bilder');
+			cLinks.checked = params0('links');
+			function params0(k: string) {
+				return new URLSearchParams(location.search).get(k) === '1';
+			}
+			const params = new URLSearchParams(location.search);
+			(params.get('themen') ?? '')
+				.split(',')
+				.filter((s) => namen.has(s))
+				.forEach((s) => gewaehlt.add(s));
+			input.value = params.get('q') ?? '';
+			const jahrOk = (sel: HTMLSelectElement, v: string | null) =>
+				[...sel.options].some((o) => o.value === v) ? (v as string) : '';
+			selVon.value = jahrOk(selVon, params.get('von'));
+			selBis.value = jahrOk(selBis, params.get('bis'));
+			aktualisieren();
+		</script>
+	</body>
+</html>

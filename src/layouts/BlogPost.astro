@@ -130,7 +130,7 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 					<nav class="tags" aria-label="Themen dieses Beitrags">
 						<span class="label">Themen: </span>
 						{tags.map((t) => (
-							<a href={`/themen/${themaSlug(t)}/`}>{t}</a>
+							<a href={`/suche/${themaSlug(t)}/`}>{t}</a>
 						))}
 					</nav>
 				)}
@@ -150,8 +150,8 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 				var text = '← Zurück';
 				if (/^\/blog\/?$/.test(pfad)) text = '← Zurück zur Übersicht';
 				else if (pfad === '/') text = '← Zurück zur Startseite';
-				else if (/^\/themen\/?$/.test(pfad)) text = '← Zurück zu den Themen';
-				else if (/^\/themen\/[^/]+\/?$/.test(pfad)) {
+				else if (/^\/suche\/?$/.test(pfad)) text = '← Zurück zur Suche';
+				else if (/^\/suche\/[^/]+\/?$/.test(pfad)) {
 					var t = document.querySelector('.tags a[href="' + (pfad.slice(-1) === '/' ? pfad : pfad + '/') + '"]');
 					text = t ? '← Zurück zu ‹' + t.textContent + '›' : '← Zurück zum Thema';
 				}
