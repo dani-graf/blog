@@ -168,8 +168,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				.tliste .bild .logo { width: 30px; height: 30px; }
 			}
 			.keine { margin: 1rem 0; color: var(--muted); }
-			.leer { margin: 1rem 0 0; color: var(--muted); font-family: var(--sans); }
-			.leer[hidden] { display: none; }
 			@media (max-width: 30rem) { .leiste h2 { flex-basis: 100%; } }
 			/* Rechte Spalte mit Zufallsbildern aus dem Twitter-Archiv; unter 1024 px steht sie unter der Suche */
 			.raster { display: grid; grid-template-columns: minmax(0, 52rem) 15.5rem; gap: 0 3.5rem; align-items: start; }
@@ -266,7 +264,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				<button type="button" id="reset" hidden>Auswahl zurücksetzen</button>
 			</div>
 			<div id="standard">
-				<p class="leer" id="leer-hinweis" hidden>Such nach einem Begriff oder wähle ein Thema.</p>
 			</div>
 			<div id="treffer" hidden>
 				<ul class="tliste" id="liste-treffer"></ul>
@@ -315,7 +312,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 			const standard = document.getElementById('standard') as HTMLElement;
 			const trefferBox = document.getElementById('treffer') as HTMLElement;
 			const liste = document.getElementById('liste-treffer') as HTMLUListElement;
-			const leer = document.getElementById('leer-hinweis') as HTMLElement;
 			const keine = document.getElementById('keine') as HTMLElement;
 			const mehr = document.getElementById('mehr') as HTMLElement;
 			const cTwitter = document.getElementById('c-twitter') as HTMLInputElement;
@@ -612,7 +608,6 @@ const jahre = Array.from({ length: aktuellesJahr - startJahr + 1 }, (_, i) => st
 				const aktiv = gewaehlt.size > 0 || worte.length > 0 || von > 0 || bis > 0 || mitTweets;
 				reset.hidden = !aktiv;
 				standard.hidden = aktiv;
-				leer.hidden = aktiv;
 				leiste.hidden = !aktiv;
 				trefferBox.hidden = !aktiv;
 				if (!aktiv) {
