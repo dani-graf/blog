@@ -95,6 +95,26 @@
   "highlight": null
  },
  {
+  "id": "DG-0462",
+  "datum": "2026-12-14",
+  "ungefaehr": false,
+  "medium": "20 Minuten",
+  "titel": "«Zu viele Unterschriften ungültig»: Stiftung fordert Stopp",
+  "format": "text",
+  "art": null,
+  "organisation": "Stiftung für direkte Demokratie",
+  "themen": [
+   "Jede Unterschrift zählt",
+   "Inklusion",
+   "Unterschriften-Bschiss"
+  ],
+  "link": "https://www.20min.ch/story/ungueltige-unterschriften-stiftung-reicht-petition-gegen-bundeskanzlei-ein-103685314",
+  "abo": false,
+  "geprueft": true,
+  "status": "21.12.2026 geprüft (Petition der Stiftung; zitiert Sophie Fürst)",
+  "highlight": 8
+ },
+ {
   "id": "DG-0379",
   "datum": "2026-11-20",
   "ungefaehr": false,
@@ -222,7 +242,7 @@
   "abo": false,
   "geprueft": true,
   "status": "Autor laut Seitendaten, geprüft 18.10.2026",
-  "highlight": null
+  "highlight": 9
  },
  {
   "id": "DG-0461",
@@ -317,7 +337,7 @@
   "abo": false,
   "geprueft": true,
   "status": "Organisation im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
-  "highlight": null
+  "highlight": 10
  },
  {
   "id": "DG-0276",
@@ -750,7 +770,7 @@
   "abo": false,
   "geprueft": true,
   "status": "Medienseite Bevölkerungsrat; Name nicht im Seitentext",
-  "highlight": null
+  "highlight": 11
  },
  {
   "id": "DG-0216",
@@ -1014,7 +1034,7 @@
   "abo": false,
   "geprueft": true,
   "status": "Name im Artikeltext geprüft 20.12.2026; von Daniel freigegeben",
-  "highlight": null
+  "highlight": 12
  },
  {
   "id": "DG-0363",
