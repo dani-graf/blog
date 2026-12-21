@@ -5,6 +5,7 @@ import Header from '../../components/Header.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/posts';
 import { SITE_DESCRIPTION } from '../../consts';
+import SucheIcon from '../../components/SucheIcon.astro';
 
 const posts = await getPosts();
 ---
@@ -47,8 +48,7 @@ const posts = await getPosts();
 	<body>
 		<Header />
 		<main id="inhalt">
-			<h1>Blog</h1>
-			<p class="meta"><a href="/suche/">Themen und Beiträge durchsuchen</a></p>
+			<h1>Blog <SucheIcon label="Blog durchsuchen" /></h1>
 			<div id="liste"><PostList posts={posts} nachJahr /></div>
 			<div class="mehr" id="f-mehr" hidden>
 				<button type="button" id="f-mehr-btn">Mehr anzeigen</button>

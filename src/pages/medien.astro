@@ -10,6 +10,7 @@ import alle from '../data/medien.json';
 import { logoFuer } from '../lib/medienlogo';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import SucheIcon from '../components/SucheIcon.astro';
 
 // Screenshots der verlinkten Seiten (1280×720) für die Auswahl: src/assets/medien/<ID>.png; ohne Bild bleibt die Kachel.
 const screenshots = import.meta.glob<{ default: ImageMetadata }>('../assets/medien/*.png', { eager: true });
@@ -300,7 +301,7 @@ function datumKurz(d: string | null) {
 				)
 			}
 
-			{AUSWAHL_ZEIGEN && <h2 id="alle-titel">Alle Beiträge</h2>}
+			{AUSWAHL_ZEIGEN && <h2 id="alle-titel">Alle Beiträge <SucheIcon label="Medienbeiträge durchsuchen" /></h2>}
 			<JahresUebersicht jahre={uebersicht} abJahr={2016} prefix="j-" serien={FORMATE.map((f) => ({ key: f, label: FORMAT[f] }))} />
 			<div class="filter" id="filter" hidden>
 				<button type="button" data-format="" aria-pressed="true">Alle <span class="anzahl">{eintraege.length}</span></button>

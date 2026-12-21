@@ -1,0 +1,30 @@
+---
+// Schwarz-weisse Lupe, wächst mit der Schriftgrösse der Überschrift, verlinkt auf die Suche (/suche/). Farbe folgt dem Text (currentColor).
+interface Props { label?: string }
+const { label = 'Suche' } = Astro.props;
+---
+
+<a class="suche-icon" href="/suche/" aria-label={label} title={label}>
+	<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+		<circle cx="10.5" cy="10.5" r="6.5"></circle>
+		<line x1="15.4" y1="15.4" x2="21" y2="21"></line>
+	</svg>
+</a>
+
+<style>
+	.suche-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: max(2.5rem, 1.1em);
+		height: max(2.5rem, 1.1em);
+		color: var(--text);
+		border-radius: 50%;
+		text-decoration: none;
+		vertical-align: middle;
+		margin-left: 0.2em;
+	}
+	.suche-icon svg { width: max(1.5rem, 0.72em); height: max(1.5rem, 0.72em); }
+	.suche-icon:hover { background: var(--mark, #eee); }
+	.suche-icon:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
