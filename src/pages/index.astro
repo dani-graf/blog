@@ -6,6 +6,7 @@ import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import TweetFenster from '../components/TweetFenster.astro';
 import MedienLogo from '../components/MedienLogo.astro';
 import Sozial from '../components/Sozial.astro';
 import Titelbild from '../components/Titelbild.astro';
@@ -41,7 +42,11 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 					<Sozial />
 				</div>
 				<figure class="intro-bild">
-					<Image src={portrait} alt={portraitAlt} widths={[360, 540, 800, 1000]} sizes="(max-width: 760px) 100vw, 40vw" loading="eager" fetchpriority="high" />
+					<div class="intro-foto">
+						<Image src={portrait} alt={portraitAlt} widths={[360, 540, 800, 1000]} sizes="(max-width: 760px) 100vw, 40vw" loading="eager" fetchpriority="high" />
+						{/* Bilderstapel aus dem Twitter-Archiv: alle 0,5 s ein neues Bild oben links, Klick öffnet den Tweet */}
+						<div class="stapel" id="stapel" role="group" aria-label="Zufällige Bilder aus dem Twitter-Archiv" hidden></div>
+					</div>
 					<figcaption>Foto: Katharina Schillinger</figcaption>
 				</figure>
 			</section>
@@ -155,6 +160,86 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 			</section>
 			</div>
 		</main>
+		<TweetFenster />
 		<Footer />
+		<script>
+			// Bilderstapel im Porträt: alle 0,5 s ein zufälliges Bild aus dem Twitter-Archiv oben drauf.
+			// Pausiert, wenn die Seite nicht sichtbar ist, die Maus darauf liegt oder ein Tweet offen ist.
+			// Bei «weniger Bewegung» bleibt ein ruhiger Stapel ohne Wechsel stehen.
+			const stapel = document.getElementById('stapel') as HTMLElement | null;
+			if (stapel) {
+				const TAKT = 500;
+				const MAX = 12; // so viele Bilder liegen höchstens aufeinander
+				const NEUE = 60; // danach nur noch bereits geladene Bilder wiederverwenden (spart Daten)
+				const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+				const fenster = () => (window as unknown as { tweetFenster?: { oeffne: (id: string, j: number) => void; dlg: HTMLDialogElement } }).tweetFenster;
+				let bilder: [string, number][] = [];
+				const geladen: [string, number][] = [];
+				let sichtbar = true;
+				let ueber = false;
+				let z = 1;
+
+				function karte([id, jahr]: [string, number], animiert: boolean) {
+					const b = document.createElement('button');
+					b.type = 'button';
+					b.className = 'karte';
+					b.setAttribute('aria-label', `Tweet mit Bild aus ${jahr} öffnen`);
+					b.style.left = `${Math.random() * 44}%`;
+					b.style.top = `${2 + Math.random() * 38}%`;
+					b.style.setProperty('--dreh', `${(Math.random() * 28 - 14).toFixed(1)}deg`);
+					b.style.zIndex = String(z++);
+					const img = document.createElement('img');
+					img.alt = '';
+					img.decoding = 'async';
+					img.src = `/twitter/m/${id}.webp`;
+					b.append(img);
+					b.addEventListener('click', () => fenster()?.oeffne(id, jahr));
+					const zeigen = () => {
+						if (animiert) b.classList.add('neu');
+						stapel!.append(b);
+						const alle = stapel!.querySelectorAll('.karte');
+						if (alle.length > MAX) alle[0].remove();
+					};
+					img.decode().then(zeigen, () => {});
+				}
+
+				function naechstes() {
+					if (!bilder.length) return;
+					const neu = geladen.length < NEUE;
+					const wahl = neu ? bilder[Math.floor(Math.random() * bilder.length)] : geladen[Math.floor(Math.random() * geladen.length)];
+					if (neu) geladen.push(wahl);
+					karte(wahl, true);
+				}
+
+				function takt() {
+					const offen = fenster()?.dlg.open;
+					if (sichtbar && !ueber && !offen && !document.hidden) naechstes();
+				}
+
+				new IntersectionObserver((e) => (sichtbar = e[0].isIntersecting)).observe(stapel);
+				stapel.addEventListener('pointerenter', () => (ueber = true));
+				stapel.addEventListener('pointerleave', () => (ueber = false));
+				stapel.addEventListener('focusin', () => (ueber = true));
+				stapel.addEventListener('focusout', () => (ueber = false));
+
+				const start = () =>
+					fetch('/twitter/bilder.json')
+						.then((r) => r.json())
+						.then((l: [string, number][]) => {
+							bilder = l;
+							stapel.hidden = false;
+							if (ruhig) {
+								for (let i = 0; i < 6; i++) karte(bilder[Math.floor(Math.random() * bilder.length)], false);
+								return;
+							}
+							naechstes();
+							setInterval(takt, TAKT);
+						})
+						.catch(() => {});
+				// Erst nach dem Laden der Seite, damit das Porträt selbst nicht warten muss
+				if (document.readyState === 'complete') start();
+				else addEventListener('load', start, { once: true });
+			}
+		</script>
 	</body>
 </html>

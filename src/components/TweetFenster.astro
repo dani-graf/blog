@@ -1,0 +1,87 @@
+---
+// Fenster für einen Tweet aus dem Twitter-Archiv (public/twitter/, siehe scripts/twitter-archiv.py).
+// Genutzt auf /suche/ und auf der Startseite (Bilderstapel im Porträt).
+// Öffnen per Skript: window.tweetFenster.zeige(tweet) oder window.tweetFenster.oeffne(id, jahr).
+---
+
+<dialog class="tweet" id="tweet" aria-labelledby="tweet-datum">
+	<div class="innen">
+		<div class="tkopf"><p class="meta" id="tweet-datum"></p><button type="button" class="zu" id="tweet-zu" aria-label="Schliessen">×</button></div>
+		<img id="tweet-bild" alt="" hidden />
+		<p class="text" id="tweet-text"></p>
+		<p class="fuss"><span class="meta" id="tweet-mehr"></span><a id="tweet-link" href="#">Auf X ansehen ↗</a></p>
+	</div>
+</dialog>
+
+<style is:global>
+	dialog.tweet { box-sizing: border-box; width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: var(--bg); box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
+	dialog.tweet::backdrop { background: rgb(0 0 0 / 0.55); }
+	dialog.tweet .innen { padding: 1rem 1.25rem 1.25rem; font-family: var(--sans); }
+	dialog.tweet .tkopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+	dialog.tweet .tkopf .meta { flex: 1 1 auto; min-width: 0; margin: 0; }
+	dialog.tweet .zu { flex: none; width: 44px; height: 44px; margin: -0.5rem -0.75rem -0.5rem 0; font-size: 1.6rem; line-height: 1; color: var(--text); background: none; border: 0; cursor: pointer; }
+	dialog.tweet .zu:focus-visible, dialog.tweet a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+	dialog.tweet img { display: block; max-width: 100%; max-height: 55dvh; margin: 0 auto 1rem; border-radius: 4px; }
+	dialog.tweet .text { margin: 0; font-size: 1.0625rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+	dialog.tweet .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin: 1rem 0 0; font-size: 0.9rem; }
+</style>
+
+<script>
+	type Tweet = { i: string; d: string; t: string; r?: string; p?: number; l?: number };
+	const KONTO = 'dani_graf';
+	const MONATE = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
+	const datumLang = (d: string) => `${+d.slice(8, 10)}. ${MONATE[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+	const dlg = document.getElementById('tweet') as HTMLDialogElement;
+	const bild = document.getElementById('tweet-bild') as HTMLImageElement;
+
+	// Text mit klickbaren Adressen (ohne innerHTML, damit nichts aus dem Archiv als HTML läuft)
+	function textMitLinks(ziel: HTMLElement, s: string) {
+		ziel.replaceChildren();
+		let rest = 0;
+		for (const m of s.matchAll(/https?:\/\/[^\s<>"]+[^\s<>".,;:!?)»”']/g)) {
+			ziel.append(s.slice(rest, m.index));
+			const a = document.createElement('a');
+			a.href = m[0];
+			a.rel = 'nofollow noopener';
+			const kurz = m[0].replace(/^https?:\/\/(www\.)?/, '');
+			a.textContent = kurz.length > 42 ? kurz.slice(0, 40) + '…' : kurz;
+			ziel.append(a);
+			rest = (m.index ?? 0) + m[0].length;
+		}
+		ziel.append(s.slice(rest));
+	}
+
+	function zeige(e: Tweet) {
+		(document.getElementById('tweet-datum') as HTMLElement).textContent = [datumLang(e.d), e.r ? `Antwort an @${e.r}` : 'Tweet von @' + KONTO].join(' · ');
+		bild.hidden = !e.p;
+		if (e.p) bild.src = `/twitter/b/${e.i}.webp`;
+		else bild.removeAttribute('src');
+		textMitLinks(document.getElementById('tweet-text') as HTMLElement, e.t);
+		(document.getElementById('tweet-mehr') as HTMLElement).textContent = e.p && e.p > 1 ? `${e.p - 1} weitere${e.p > 2 ? '' : 's'} Bild auf X` : '';
+		(document.getElementById('tweet-link') as HTMLAnchorElement).href = `https://x.com/${KONTO}/status/${e.i}`;
+		if (!dlg.open) dlg.showModal();
+	}
+
+	// Jahresdateien nur einmal laden
+	const jahre = new Map<string, Promise<Tweet[]>>();
+	function ladeJahr(j: string) {
+		let pr = jahre.get(j);
+		if (!pr) {
+			pr = fetch(`/twitter/${j}.json`).then((r) => r.json());
+			pr.catch(() => jahre.delete(j));
+			jahre.set(j, pr);
+		}
+		return pr;
+	}
+	async function oeffne(id: string, jahr: number | string) {
+		const t = (await ladeJahr(String(jahr)).catch(() => [] as Tweet[])).find((x) => x.i === id);
+		if (t) zeige(t);
+	}
+
+	document.getElementById('tweet-zu')!.addEventListener('click', () => dlg.close());
+	// Klick auf den dunklen Hintergrund schliesst das Fenster
+	dlg.addEventListener('click', (ev) => {
+		if (ev.target === dlg) dlg.close();
+	});
+	(window as unknown as { tweetFenster: unknown }).tweetFenster = { zeige, oeffne, dlg };
+</script>
