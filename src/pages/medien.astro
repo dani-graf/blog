@@ -97,7 +97,7 @@ function datumKurz(d: string | null) {
 				margin: 0 0 1.5rem;
 			}
 			/* Auswahl als Slider: horizontal wischen, Pfeile auf grösseren Bildschirmen */
-			.slider { position: relative; margin: 1.25rem 0 0; }
+			main > .slider { position: relative; margin: 1.25rem 0 0; max-width: none; }
 			.highlights {
 				list-style: none;
 				margin: 0;
@@ -280,6 +280,20 @@ function datumKurz(d: string | null) {
 					liste.addEventListener('scroll', pruefen, { passive: true });
 					window.addEventListener('resize', pruefen);
 					pruefen();
+
+					// Alle 5 Sekunden eine Karte weiter, nach der letzten zurück an den Anfang; Pause bei Maus oder Fokus.
+					let pause = false;
+					const slider = liste.parentElement!;
+					slider.addEventListener('mouseenter', () => (pause = true));
+					slider.addEventListener('mouseleave', () => (pause = false));
+					slider.addEventListener('focusin', () => (pause = true));
+					slider.addEventListener('focusout', () => (pause = false));
+					setInterval(() => {
+						if (pause || document.hidden) return;
+						const amEnde = liste.scrollLeft + liste.clientWidth >= liste.scrollWidth - 5;
+						if (amEnde) liste.scrollTo({ left: 0 });
+						else liste.scrollBy({ left: schritt() });
+					}, 5000);
 				}
 			</script>
 					</>
