@@ -184,8 +184,10 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 					b.type = 'button';
 					b.className = 'karte';
 					b.setAttribute('aria-label', `Tweet mit Bild aus ${jahr} öffnen`);
-					b.style.left = `${Math.random() * 44}%`;
-					b.style.top = `${2 + Math.random() * 38}%`;
+					// Je weiter unten, desto weiter links: so bleiben Schulter und Arme frei
+					const oben = 2 + Math.random() * 62;
+					b.style.top = `${oben}%`;
+					b.style.left = `${Math.random() * (oben < 30 ? 44 : oben < 48 ? 30 : 16)}%`;
 					b.style.setProperty('--dreh', `${(Math.random() * 28 - 14).toFixed(1)}deg`);
 					b.style.zIndex = String(z++);
 					const img = document.createElement('img');

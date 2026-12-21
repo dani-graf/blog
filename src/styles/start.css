@@ -75,7 +75,7 @@ main.start > *:not(.wrap) {
 	position: absolute;
 	inset: 0 auto auto 0;
 	width: 58%;
-	height: 52%;
+	height: 72%;
 	pointer-events: none;
 }
 .stapel[hidden] {
