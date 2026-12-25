@@ -50,6 +50,7 @@ import HeaderLink from './HeaderLink.astro';
 <script is:inline>
 	// Kleiner Spass: Die Rakete neben dem Namen fliegt schräg nach rechts oben weg. Nur beim ersten Laden
 	// eines Besuchs (sessionStorage) und bei jedem Neuladen, nicht beim Klicken durch die Seiten.
+	// Nach dem Flug steht sie wieder da, sobald nach unten gescrollt wird (ohne Animation).
 	(() => {
 		const rakete = document.querySelector('.kopf-rakete');
 		if (!rakete || !rakete.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -67,12 +68,22 @@ import HeaderLink from './HeaderLink.astro';
 			} catch {}
 			// 1 s warten, langsam abheben, dann stark beschleunigen; die Nase dreht sich früh in die Flugrichtung
 			const delay = 1000;
-			rakete.animate({ rotate: ['0deg', '24deg'] }, { duration: 1200, delay, easing: 'ease-in-out', fill: 'forwards' });
+			const drehung = rakete.animate({ rotate: ['0deg', '24deg'] }, { duration: 1200, delay, easing: 'ease-in-out', fill: 'forwards' });
 			const flug = rakete.animate(
 				{ translate: ['0 0', '60vw -120px'] },
 				{ duration: 3000, delay, easing: 'cubic-bezier(0.7, 0, 0.9, 0.35)' },
 			);
-			flug.onfinish = () => (rakete.style.visibility = 'hidden');
+			const zurueck = () => {
+				if (window.scrollY <= 0) return;
+				removeEventListener('scroll', zurueck);
+				drehung.cancel();
+				rakete.style.visibility = '';
+			};
+			flug.onfinish = () => {
+				rakete.style.visibility = 'hidden';
+				addEventListener('scroll', zurueck, { passive: true });
+				zurueck();
+			};
 		};
 		document.addEventListener('visibilitychange', start);
 		start();
