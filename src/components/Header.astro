@@ -65,16 +65,12 @@ import HeaderLink from './HeaderLink.astro';
 			try {
 				sessionStorage.setItem('rakete', '1');
 			} catch {}
+			// 1 s warten, langsam abheben, dann stark beschleunigen; die Nase dreht sich früh in die Flugrichtung
+			const delay = 1000;
+			rakete.animate({ rotate: ['0deg', '24deg'] }, { duration: 1200, delay, easing: 'ease-in-out', fill: 'forwards' });
 			const flug = rakete.animate(
-				[
-					{ transform: 'none', easing: 'ease-in-out' },
-					{ transform: 'translate(-3px, 3px) rotate(6deg)', offset: 0.12 },
-					{ transform: 'translate(-2px, 4px) rotate(14deg)', offset: 0.18 },
-					{ transform: 'translate(-4px, 3px) rotate(10deg)', offset: 0.24 },
-					{ transform: 'translate(-4px, 4px) rotate(18deg)', offset: 0.32, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
-					{ transform: 'translate(60vw, -120px) rotate(24deg)' },
-				],
-				{ duration: 2200, delay: 700 },
+				{ translate: ['0 0', '60vw -120px'] },
+				{ duration: 3000, delay, easing: 'cubic-bezier(0.7, 0, 0.9, 0.35)' },
 			);
 			flug.onfinish = () => (rakete.style.visibility = 'hidden');
 		};
