@@ -46,3 +46,39 @@ import HeaderLink from './HeaderLink.astro';
 		});
 	})();
 </script>
+
+<script is:inline>
+	// Kleiner Spass: Die Rakete neben dem Namen fliegt schräg nach rechts oben weg. Nur beim ersten Laden
+	// eines Besuchs (sessionStorage) und bei jedem Neuladen, nicht beim Klicken durch die Seiten.
+	(() => {
+		const rakete = document.querySelector('.kopf-rakete');
+		if (!rakete || !rakete.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const [aufruf] = performance.getEntriesByType('navigation');
+		let schonGeflogen = false;
+		try {
+			schonGeflogen = sessionStorage.getItem('rakete') === '1';
+		} catch {}
+		if (schonGeflogen && !(aufruf && aufruf.type === 'reload')) return;
+		const start = () => {
+			if (document.visibilityState !== 'visible') return;
+			document.removeEventListener('visibilitychange', start);
+			try {
+				sessionStorage.setItem('rakete', '1');
+			} catch {}
+			const flug = rakete.animate(
+				[
+					{ transform: 'none', easing: 'ease-in-out' },
+					{ transform: 'translate(-3px, 3px) rotate(6deg)', offset: 0.12 },
+					{ transform: 'translate(-2px, 4px) rotate(14deg)', offset: 0.18 },
+					{ transform: 'translate(-4px, 3px) rotate(10deg)', offset: 0.24 },
+					{ transform: 'translate(-4px, 4px) rotate(18deg)', offset: 0.32, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
+					{ transform: 'translate(60vw, -120px) rotate(24deg)' },
+				],
+				{ duration: 2200, delay: 700 },
+			);
+			flug.onfinish = () => (rakete.style.visibility = 'hidden');
+		};
+		document.addEventListener('visibilitychange', start);
+		start();
+	})();
+</script>
