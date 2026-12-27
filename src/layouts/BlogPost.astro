@@ -14,7 +14,7 @@ import { type seitenspalte, type verwandtePosts, themaSlug } from '../lib/posts'
 
 type Props = CollectionEntry<'blog'>['data'] & { verwandte?: ReturnType<typeof verwandtePosts>; spalte?: ReturnType<typeof seitenspalte>; umfang?: { kaesten: 1 | 2 | 3; sichtbar: 2 | 3 } };
 
-const { title, description, pubDate, updatedDate, heroImage, vorschau, vorschauAlt, tags, projekt, verwandte, spalte, umfang = { kaesten: 3, sichtbar: 3 } } = Astro.props;
+const { title, titelEn, description, pubDate, updatedDate, heroImage, vorschau, vorschauAlt, tags, projekt, verwandte, spalte, umfang = { kaesten: 3, sichtbar: 3 } } = Astro.props;
 const { f, i } = farbe({ projekt, tags });
 
 // Reihenfolge: Text, Box «Auch interessant für dich», Themen, Quellenhinweis (steht im Inhalt, siehe lib/quellenhinweis.mjs).
@@ -77,6 +77,13 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 				line-height: 1.05;
 				hyphens: auto;
 				hyphenate-limit-chars: 12 5 5;
+			}
+			.title .titel-en {
+				margin: 0.75rem 0 0;
+				color: var(--i);
+				font-size: 1.5rem;
+				line-height: 1.25;
+				font-weight: 700;
 			}
 			.title .lead {
 				margin: 1.25rem 0 0;
@@ -235,6 +242,7 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 								)}
 							</p>
 							<h1>{title}</h1>
+							{titelEn && <p class="titel-en" lang="en">{titelEn}</p>}
 							<p class="lead">{description}</p>
 						</header>
 						{kopfbild && <div class="kopfbild" set:html={kopfbild} />}
