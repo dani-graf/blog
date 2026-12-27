@@ -89,14 +89,16 @@ const posts = await getPosts();
 					gruppen.forEach(function (g) {
 						g.hidden = !g.querySelector('li:not([hidden])');
 						// Einzelne kleine Karte in einer Reihe: volle Breite, damit keine Lücke bleibt.
+						// Grosse und hochformatige/quadratische Karten füllen ihre Reihe allein.
+						var volleReihe = function (li) { return li.classList.contains('gross') || li.classList.contains('hoch'); };
 						var sichtbar = Array.prototype.slice.call(g.querySelectorAll('li:not([hidden])'));
 						var lauf = 0;
 						sichtbar.forEach(function (li, n) {
 							li.classList.remove('allein');
-							if (li.classList.contains('gross')) return;
+							if (volleReihe(li)) return;
 							lauf++;
 							var naechste = sichtbar[n + 1];
-							if (!naechste || naechste.classList.contains('gross')) {
+							if (!naechste || volleReihe(naechste)) {
 								li.classList.toggle('allein', lauf % 2 === 1);
 								lauf = 0;
 							}
