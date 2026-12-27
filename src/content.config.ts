@@ -27,6 +27,13 @@ const blog = defineCollection({
 			// Highlight auf der Startseite: Rang (1 = zuerst). Die drei mit kleinstem Rang erscheinen
 			// unter «Ausgewählte Texte». Ohne Feld kein Highlight.
 			highlight: z.number().int().positive().optional(),
+			// Grosses Projekt, zu dem der Beitrag gehört: bestimmt die Farbe (src/lib/farben.ts).
+			// Ohne Feld richtet sich die Farbe nach dem ersten Thema.
+			projekt: z
+				.enum(['e-id', 'unterschriften', 'break-the-code', 'buch', 'vaterschaftsurlaub', 'corona-hilfe', 'versicherungsspione', 'gripen', 'snowden'])
+				.optional(),
+			// Grosse Karte in der Blogübersicht: Auftakt, Resultat oder Gesamtüberblick eines grossen Vorhabens.
+			gross: z.boolean().default(false),
 			// Entwurf: wird nicht gebaut und taucht in keiner Liste, im RSS und in der Sitemap nicht auf.
 			draft: z.boolean().default(false),
 		}),

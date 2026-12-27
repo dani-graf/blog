@@ -2,7 +2,7 @@
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import PostList from '../../components/PostList.astro';
+import BlogKarten from '../../components/BlogKarten.astro';
 import { getPosts } from '../../lib/posts';
 import { SITE_DESCRIPTION } from '../../consts';
 import SucheIcon from '../../components/SucheIcon.astro';
@@ -42,14 +42,15 @@ const posts = await getPosts();
 			}
 			.mehr button:hover { background: var(--mark); }
 			.mehr button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-			.jahr-gruppe[hidden], .post-list li[hidden] { display: none; }
+			.jahr-gruppe[hidden] { display: none; }
+			main.blog > * { max-width: none; }
 		</style>
 	</head>
 	<body>
 		<Header />
-		<main id="inhalt">
+		<main id="inhalt" class="blog">
 			<h1>Blog <SucheIcon label="Blog durchsuchen" /></h1>
-			<div id="liste"><PostList posts={posts} nachJahr /></div>
+			<div id="liste"><BlogKarten posts={posts} /></div>
 			<div class="mehr" id="f-mehr" hidden>
 				<button type="button" id="f-mehr-btn">Mehr anzeigen</button>
 				<div id="f-sentinel" aria-hidden="true"></div>
@@ -87,6 +88,19 @@ const posts = await getPosts();
 					});
 					gruppen.forEach(function (g) {
 						g.hidden = !g.querySelector('li:not([hidden])');
+						// Einzelne kleine Karte in einer Reihe: volle Breite, damit keine Lücke bleibt.
+						var sichtbar = Array.prototype.slice.call(g.querySelectorAll('li:not([hidden])'));
+						var lauf = 0;
+						sichtbar.forEach(function (li, n) {
+							li.classList.remove('allein');
+							if (li.classList.contains('gross')) return;
+							lauf++;
+							var naechste = sichtbar[n + 1];
+							if (!naechste || naechste.classList.contains('gross')) {
+								li.classList.toggle('allein', lauf % 2 === 1);
+								lauf = 0;
+							}
+						});
 					});
 					var treffer = items.filter(passt).length;
 					var rest = treffer - gezeigt;

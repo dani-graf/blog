@@ -7,14 +7,23 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import MehrZumThema from '../components/MehrZumThema.astro';
 import { trenneQuellenhinweis } from '../lib/quellenhinweis.mjs';
+import { farbe } from '../lib/farben';
+import { teileKopfbild } from '../lib/kopfbild.mjs';
 import { type verwandtePosts, themaSlug } from '../lib/posts';
 
 type Props = CollectionEntry<'blog'>['data'] & { verwandte?: ReturnType<typeof verwandtePosts> };
 
-const { title, description, pubDate, updatedDate, heroImage, vorschau, vorschauAlt, tags, verwandte } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, vorschau, vorschauAlt, tags, projekt, verwandte } = Astro.props;
+const { f, i } = farbe({ projekt, tags });
 
 // Reihenfolge: Text, Box «Auch interessant für dich», Themen, Quellenhinweis (steht im Inhalt, siehe lib/quellenhinweis.mjs).
-const [text, quelle] = trenneQuellenhinweis(await Astro.slots.render('default'));
+const [inhalt, quelle] = trenneQuellenhinweis(await Astro.slots.render('default'));
+// Kopfbild: das Bild, mit dem der Text beginnt (wandert samt Legende nach oben), sonst heroImage,
+// sonst das Vorschaubild, falls es im Text nicht ohnehin vorkommt.
+const vorschauStamm = vorschau?.src.split('/').pop()!.split('.')[0];
+const [kopfbild, text] = teileKopfbild(inhalt, vorschauStamm);
+const ersatz = kopfbild ? undefined : (heroImage ?? (vorschau && !text.includes(`/${vorschauStamm}.`) ? vorschau : undefined));
+const mitBild = !!(kopfbild || ersatz);
 const hatBox = !!verwandte && verwandte.posts.length > 0;
 ---
 
@@ -22,25 +31,85 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 	<head>
 		<BaseHead title={title} description={description} image={vorschau ?? heroImage} imageAlt={vorschauAlt} />
 		<style>
-			/* Artikel (Design A6): Titel breit, Lesetext schmal (40rem), Archivo. */
-			article {
-				max-width: 52rem;
+			/* Beitragskopf in der Farbe des Projekts bzw. Themas (lib/farben.ts), Text darunter wie gehabt. */
+			main.beitrag {
+				max-width: none;
+				padding: 0;
 			}
-			.hero-image img {
-				display: block;
-				width: 100%;
-				max-width: var(--measure);
-				height: auto;
-				margin: 0 0 2rem;
+			main.beitrag > * {
+				max-width: none;
 			}
-			.title {
-				margin-bottom: 2.5rem;
+			.buehne {
+				background: var(--f);
+				color: var(--i);
+				padding-block: 20px 48px;
+			}
+			.buehne .wrap > * {
+				color: var(--i);
+			}
+			.buehne .zurueck a {
+				color: var(--i);
+				text-decoration-color: currentColor;
+			}
+			.buehne a:focus-visible {
+				outline-color: var(--i);
+			}
+			.b-raster {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				gap: 32px;
+				align-items: center;
 			}
 			.title .meta {
 				margin: 0 0 1rem;
+				color: var(--i);
+				font-weight: 700;
 			}
 			.title h1 {
 				margin: 0;
+				color: var(--i);
+				font-size: clamp(2.125rem, 5vw, 4rem);
+				line-height: 1.05;
+				hyphens: auto;
+				hyphenate-limit-chars: 12 5 5;
+			}
+			.title .lead {
+				margin: 1.25rem 0 0;
+				max-width: var(--measure);
+				font-size: 1.25rem;
+				line-height: 1.45;
+				font-weight: 500;
+			}
+			.kopfbild :global(figure) {
+				margin: 0;
+			}
+			.kopfbild :global(img) {
+				display: block;
+				width: auto;
+				height: auto;
+				max-width: 100%;
+				max-height: 36rem;
+				margin: 0 auto;
+			}
+			.kopfbild :global(figcaption),
+			.kopfbild :global(figcaption a),
+			.kopfbild :global(figcaption span) {
+				color: var(--i);
+			}
+			@media (min-width: 900px) {
+				.buehne.mit-bild .b-raster {
+					grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+					gap: 48px;
+				}
+				.buehne.mit-bild .title h1 {
+					font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+				}
+			}
+			.lesen {
+				padding-block: 48px 96px;
+			}
+			article {
+				max-width: 52rem;
 			}
 			.updated {
 				display: block;
@@ -109,21 +178,35 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 
 	<body>
 		<Header />
-		<main id="inhalt">
-			<p class="zurueck oben"><a href="/blog/" data-zurueck>← Alle Beiträge</a></p>
-			<article>
-				{heroImage && <div class="hero-image"><Image width={1020} height={510} src={heroImage} alt="" /></div>}
-				<header class="title">
-					<p class="meta">
-						<FormattedDate date={pubDate} />
-						{updatedDate && (
-							<span class="updated">
-								Zuletzt aktualisiert am <FormattedDate date={updatedDate} />
-							</span>
+		<main id="inhalt" class="beitrag">
+			<section class:list={['buehne', { 'mit-bild': mitBild }]} style={`--f:${f};--i:${i}`}>
+				<div class="wrap">
+					<p class="zurueck oben"><a href="/blog/" data-zurueck>← Alle Beiträge</a></p>
+					<div class="b-raster">
+						<header class="title">
+							<p class="meta">
+								<FormattedDate date={pubDate} />
+								{tags.length > 0 && ` · ${tags.join(' · ')}`}
+								{updatedDate && (
+									<span class="updated">
+										Zuletzt aktualisiert am <FormattedDate date={updatedDate} />
+									</span>
+								)}
+							</p>
+							<h1>{title}</h1>
+							<p class="lead">{description}</p>
+						</header>
+						{kopfbild && <div class="kopfbild" set:html={kopfbild} />}
+						{ersatz && (
+							<div class="kopfbild">
+								<Image src={ersatz} alt={ersatz === vorschau ? (vorschauAlt ?? '') : ''} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 580px" loading="eager" />
+							</div>
 						)}
-					</p>
-					<h1>{title}</h1>
-				</header>
+					</div>
+				</div>
+			</section>
+			<div class="wrap lesen">
+			<article>
 				<div class="prose"><Fragment set:html={text} /></div>
 				{hatBox && <MehrZumThema posts={verwandte!.posts} />}
 				{tags.length > 0 && (
@@ -137,6 +220,7 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 				{quelle && <div class="prose quelle"><Fragment set:html={quelle} /></div>}
 			</article>
 			<p class="zurueck unten"><a href="/blog/" data-zurueck>← Alle Beiträge</a></p>
+			</div>
 		</main>
 		<Footer />
 		<script is:inline>

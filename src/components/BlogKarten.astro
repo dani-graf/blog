@@ -1,0 +1,224 @@
+---
+// Blogübersicht: farbige Karten, streng nach Datum, mit Jahres-Zwischentiteln.
+// «gross: true» im Beitrag = volle Breite; alle anderen klein (zwei pro Reihe). Bilder werden nie beschnitten.
+import { Image } from 'astro:assets';
+import FormattedDate from './FormattedDate.astro';
+import { farbe } from '../lib/farben';
+import { type Post, themaSlug, vorschauBild } from '../lib/posts';
+
+interface Props {
+	posts: Post[];
+}
+const { posts } = Astro.props;
+
+const gruppen: { jahr: number; items: { post: Post; i: number; allein: boolean }[] }[] = [];
+posts.forEach((post, i) => {
+	const jahr = post.data.pubDate.getFullYear();
+	let g = gruppen[gruppen.length - 1];
+	if (!g || g.jahr !== jahr) gruppen.push((g = { jahr, items: [] }));
+	g.items.push({ post, i, allein: false });
+});
+// Kleine Karte ohne Nachbarin (vor einer grossen oder am Jahresende): volle Breite, damit keine Lücke bleibt.
+// Das Script auf der Seite rechnet das nach Filter und «Mehr anzeigen» neu.
+for (const g of gruppen) {
+	let lauf = 0;
+	g.items.forEach((x, n) => {
+		if (x.post.data.gross) return;
+		lauf++;
+		const naechste = g.items[n + 1];
+		if (!naechste || naechste.post.data.gross) {
+			x.allein = lauf % 2 === 1;
+			lauf = 0;
+		}
+	});
+}
+---
+
+{
+	gruppen.map((g) => (
+		<section class="jahr-gruppe" data-jahr-gruppe={g.jahr} aria-labelledby={`jahr-${g.jahr}`}>
+			<h2 class="jahr-titel" id={`jahr-${g.jahr}`}>{g.jahr}</h2>
+			<ul class="bk">
+				{g.items.map(({ post, i, allein }) => {
+					const bild = vorschauBild(post);
+					const { f, i: tinte } = farbe(post.data);
+					const gross = post.data.gross;
+					return (
+						<li
+							class:list={[{ gross, allein, ohne: !bild }]}
+							data-jahr={g.jahr}
+							data-themen={post.data.tags.map(themaSlug).join(' ')}
+						>
+							<a href={`/blog/${post.id}/`} style={`--f:${f};--i:${tinte}`}>
+								{bild && (
+									<span class="bk-bild" aria-hidden="true">
+										<Image
+											src={bild.src}
+											alt=""
+											widths={gross ? [480, 800, 1200] : [240, 480, 800]}
+											sizes={gross ? '(max-width: 760px) 100vw, 680px' : '(max-width: 760px) 38vw, 580px'}
+											loading={i < 2 ? 'eager' : 'lazy'}
+											decoding="async"
+										/>
+									</span>
+								)}
+								<span class="bk-text">
+									<span class="bk-meta">
+										<FormattedDate date={post.data.pubDate} />
+										{post.data.tags[0] && ` · ${post.data.tags[0]}`}
+									</span>
+									<span class="bk-titel">{post.data.title}</span>
+									<span class="bk-desc">{post.data.description}</span>
+								</span>
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+		</section>
+	))
+}
+
+<style>
+	.bk {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+	}
+	li {
+		margin: 0;
+		min-width: 0;
+	}
+	li[hidden] {
+		display: none;
+	}
+	li.gross,
+	li.allein {
+		grid-column: 1 / -1;
+	}
+	a {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		background: var(--f);
+		color: var(--i);
+		text-decoration: none;
+	}
+	a:hover {
+		color: var(--i);
+	}
+	a:hover .bk-titel,
+	a:focus-visible .bk-titel {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.15em;
+	}
+	a:focus-visible {
+		outline: 3px solid var(--text);
+		outline-offset: 3px;
+	}
+	.bk-bild {
+		display: block;
+		padding: 16px 16px 0;
+	}
+	/* feste Fläche, Bild ganz sichtbar (contain): nichts wird abgeschnitten */
+	.bk-bild :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: contain;
+	}
+	.bk-text {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 16px 20px 24px;
+		min-width: 0;
+	}
+	.bk-meta {
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+	.bk-titel {
+		font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+		font-weight: 800;
+		font-variation-settings: var(--display-wdth);
+		line-height: 1.12;
+		letter-spacing: -0.015em;
+		hyphens: auto;
+		hyphenate-limit-chars: 12 5 5;
+	}
+	.bk-desc {
+		font-size: 1rem;
+		line-height: 1.45;
+	}
+
+	.gross .bk-titel {
+		font-size: clamp(1.875rem, 4.2vw, 3rem);
+		line-height: 1.05;
+	}
+	.gross .bk-desc {
+		font-size: 1.125rem;
+	}
+	.gross.ohne .bk-text {
+		padding-block: clamp(32px, 6vw, 72px);
+		padding-inline: clamp(20px, 4vw, 48px);
+	}
+
+	@media (min-width: 761px) {
+		.gross:not(.ohne) a {
+			display: grid;
+			grid-template-columns: 7fr 5fr;
+			align-items: center;
+		}
+		.gross:not(.ohne) .bk-bild {
+			padding: 24px 0 24px 24px;
+		}
+		.gross .bk-text {
+			padding-inline: 32px;
+		}
+		.allein:not(.ohne) a {
+			flex-direction: row;
+			align-items: center;
+		}
+		.allein .bk-bild {
+			flex: none;
+			width: 34%;
+			padding: 16px 0 16px 16px;
+		}
+	}
+	@media (max-width: 760px) {
+		.bk {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 16px;
+		}
+		li:not(.gross) a {
+			flex-direction: row;
+			align-items: center;
+		}
+		li:not(.gross) .bk-bild {
+			flex: none;
+			width: 38%;
+			padding: 12px 0 12px 12px;
+		}
+		li:not(.gross) .bk-text {
+			flex: 1;
+			padding: 12px 14px;
+			gap: 4px;
+		}
+		li:not(.gross) .bk-titel {
+			font-size: 1.125rem;
+			line-height: 1.2;
+		}
+		li:not(.gross) .bk-desc {
+			display: none;
+		}
+		li:not(.gross) .bk-meta {
+			font-size: 0.8125rem;
+		}
+	}
+</style>
