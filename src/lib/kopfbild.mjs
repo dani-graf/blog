@@ -3,12 +3,16 @@
 
 const START = /^(?:\s|<!--[\s\S]*?-->|<style\b[\s\S]*?<\/style>)*/;
 const FIGUR = /^<figure class="bild"[^>]*>[\s\S]*?<\/figure>/;
+const VIDEO = /^<figure class="video"[^>]*>[\s\S]*?<\/figure>/;
 const MARKDOWN_BILD = /^<p[^>]*>\s*(<img\b[^>]*>)\s*<\/p>/;
 
 /** `stamm` = Dateiname des Vorschaubilds ohne Endung: steht es kurz nach dem Anfang, wandert es ebenfalls nach oben. */
 export function teileKopfbild(html, stamm) {
 	const vorne = html.match(START)[0];
 	const rest = html.slice(vorne.length);
+	// Beginnt der Text mit einem Clip, ist der Clip das Visual.
+	const clip = rest.match(VIDEO);
+	if (clip) return [clip[0], vorne + rest.slice(clip[0].length)];
 	const figur = rest.match(FIGUR);
 	const md = figur ? null : rest.match(MARKDOWN_BILD);
 	const treffer = figur ?? md;

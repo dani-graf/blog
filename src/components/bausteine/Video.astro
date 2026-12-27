@@ -8,13 +8,15 @@ interface Props {
 	quelle?: string;
 	/** Kurzbeschreibung für Screenreader (optional) */
 	beschreibung?: string;
+	/** startet stumm in Schleife; nur für kurze Clips */
+	auto?: boolean;
 }
-const { src, poster, legende, quelle, beschreibung } = Astro.props;
+const { src, poster, legende, quelle, beschreibung, auto } = Astro.props;
 const typ = src.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4';
 ---
 
 <figure class="video">
-	<video controls preload="metadata" playsinline poster={poster} aria-label={beschreibung ?? legende}>
+	<video controls preload="metadata" autoplay={auto} muted={auto} loop={auto} data-auto={auto} playsinline poster={poster} aria-label={beschreibung ?? legende}>
 		<source src={src} type={typ} />
 		<p>Dein Browser kann dieses Video nicht abspielen. <a href={src}>Video herunterladen</a>.</p>
 	</video>
@@ -56,3 +58,10 @@ const typ = src.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4';
 		margin-top: 0.15rem;
 	}
 </style>
+
+{auto && (
+	<script is:inline>
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+			document.querySelectorAll('video[data-auto]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+	</script>
+)}

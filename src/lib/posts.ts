@@ -100,3 +100,19 @@ export function verwandtePosts(aktuell: Post, alle: Post[], anzahl = 3): { posts
 	nimm(andere);
 	return { posts: gewaehlt, haupt: haupt && hauptAnzahl > 0 ? haupt : undefined };
 }
+
+/**
+ * Rechte Spalte am Desktop: «gleich» = Beiträge mit dem Hauptthema, «weitere» = nach Zahl
+ * gemeinsamer Themen (dann neuste). Kein Beitrag steht doppelt. `alle` ist neueste-zuerst.
+ */
+export function seitenspalte(aktuell: Post, alle: Post[]): { thema?: string; gleich: Post[]; weitere: Post[] } {
+	const tags = aktuell.data.tags;
+	const andere = alle.filter((p) => p.id !== aktuell.id);
+	const gleich = tags[0] ? andere.filter((p) => p.data.tags.includes(tags[0])).slice(0, 4) : [];
+	const gemeinsam = (p: Post) => p.data.tags.filter((t) => tags.includes(t)).length;
+	const weitere = andere
+		.filter((p) => !gleich.includes(p))
+		.sort((a, b) => gemeinsam(b) - gemeinsam(a))
+		.slice(0, 3);
+	return { thema: gleich.length ? tags[0] : undefined, gleich, weitere };
+}

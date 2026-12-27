@@ -9,11 +9,11 @@ import MehrZumThema from '../components/MehrZumThema.astro';
 import { trenneQuellenhinweis } from '../lib/quellenhinweis.mjs';
 import { farbe } from '../lib/farben';
 import { teileKopfbild } from '../lib/kopfbild.mjs';
-import { type verwandtePosts, themaSlug } from '../lib/posts';
+import { type seitenspalte, type verwandtePosts, themaSlug } from '../lib/posts';
 
-type Props = CollectionEntry<'blog'>['data'] & { verwandte?: ReturnType<typeof verwandtePosts> };
+type Props = CollectionEntry<'blog'>['data'] & { verwandte?: ReturnType<typeof verwandtePosts>; spalte?: ReturnType<typeof seitenspalte> };
 
-const { title, description, pubDate, updatedDate, heroImage, vorschau, vorschauAlt, tags, projekt, verwandte } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, vorschau, vorschauAlt, tags, projekt, verwandte, spalte } = Astro.props;
 const { f, i } = farbe({ projekt, tags });
 
 // Reihenfolge: Text, Box «Auch interessant für dich», Themen, Quellenhinweis (steht im Inhalt, siehe lib/quellenhinweis.mjs).
@@ -24,6 +24,7 @@ const vorschauStamm = vorschau?.src.split('/').pop()!.split('.')[0];
 const [kopfbild, text] = teileKopfbild(inhalt, vorschauStamm);
 const ersatz = kopfbild ? undefined : (heroImage ?? (vorschau && !text.includes(`/${vorschauStamm}.`) ? vorschau : undefined));
 const mitBild = !!(kopfbild || ersatz);
+const hatSpalte = !!spalte && (spalte.gleich.length > 0 || spalte.weitere.length > 0);
 const hatBox = !!verwandte && verwandte.posts.length > 0;
 ---
 
@@ -105,8 +106,44 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 					font-size: clamp(2.25rem, 3.8vw, 3.5rem);
 				}
 			}
+			.kopfbild :global(.video) {
+				max-width: 100%;
+			}
+			.kopfbild :global(video) {
+				width: auto;
+				max-width: 100%;
+				height: auto;
+				max-height: 36rem;
+				margin: 0 auto;
+			}
 			.lesen {
 				padding-block: 48px 96px;
+			}
+			.seite {
+				display: none;
+			}
+			/* Am breiten Bildschirm stehen die Lesetipps rechts neben dem Text statt darunter. */
+			@media (min-width: 1100px) {
+				.lesen.mit-spalte {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr) 22rem;
+					column-gap: 3rem;
+					align-content: start;
+				}
+				.mit-spalte > article {
+					grid-column: 1;
+				}
+				.mit-spalte > .zurueck {
+					grid-column: 1;
+				}
+				.mit-spalte .seite {
+					display: block;
+					grid-column: 2;
+					grid-row: 1 / span 2;
+				}
+				.mit-spalte article > :global(.mehr) {
+					display: none;
+				}
 			}
 			article {
 				max-width: 52rem;
@@ -205,7 +242,7 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 					</div>
 				</div>
 			</section>
-			<div class="wrap lesen">
+			<div class:list={['wrap', 'lesen', { 'mit-spalte': hatSpalte }]}>
 			<article>
 				<div class="prose"><Fragment set:html={text} /></div>
 				{hatBox && <MehrZumThema posts={verwandte!.posts} />}
@@ -219,6 +256,12 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 				)}
 				{quelle && <div class="prose quelle"><Fragment set:html={quelle} /></div>}
 			</article>
+			{hatSpalte && (
+				<aside class="seite">
+					{spalte!.gleich.length > 0 && <MehrZumThema schmal titel={`Mehr zu ‹${spalte!.thema}›`} posts={spalte!.gleich} />}
+					{spalte!.weitere.length > 0 && <MehrZumThema schmal posts={spalte!.weitere} />}
+				</aside>
+			)}
 			<p class="zurueck unten"><a href="/blog/" data-zurueck>← Alle Beiträge</a></p>
 			</div>
 		</main>
