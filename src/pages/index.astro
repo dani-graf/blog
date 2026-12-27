@@ -7,6 +7,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import TweetFenster from '../components/TweetFenster.astro';
+import { readFileSync } from 'node:fs';
 import MedienLogo from '../components/MedienLogo.astro';
 import Sozial from '../components/Sozial.astro';
 import Titelbild from '../components/Titelbild.astro';
@@ -23,6 +24,8 @@ const portraitAlt = 'Daniel Graf mit Brille und schwarzem T-Shirt, die Arme vers
 // Aktion Kundgebung Bern (befristet): spätere Builds lassen sie weg, das Skript blendet sie im bereits gebauten Stand aus
 const AKTION_ENDE = '2026-11-21T23:59:00+01:00';
 const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
+// Zahl für die Bildzeile der Collage, beim Build aus dem Twitter-Archiv gezählt.
+const anzahlBilder: number = JSON.parse(readFileSync('public/twitter/bilder.json', 'utf8')).length;
 ---
 
 <!doctype html>
@@ -47,7 +50,7 @@ const aktionAktiv = Date.now() < Date.parse(AKTION_ENDE);
 						{/* Bilderstapel aus dem Twitter-Archiv: alle 0,5 s ein neues Bild oben links, Klick öffnet den Tweet */}
 						<div class="stapel" id="stapel" role="group" aria-label="Zufällige Bilder aus dem Twitter-Archiv" hidden></div>
 					</div>
-					<figcaption>Foto: Katharina Schillinger</figcaption>
+					<figcaption>Foto: <a href="https://www.katharina-schillinger.com/">Katharina Schillinger</a> · Collage: {anzahlBilder.toLocaleString('de-CH').replace("'", '’')} Bilder aus dem Twitter-Archiv</figcaption>
 				</figure>
 			</section>
 
