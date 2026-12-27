@@ -1,7 +1,7 @@
 ---
 // Blogübersicht: farbige Karten, streng nach Datum, mit Jahres-Zwischentiteln.
-// «gross: true» im Beitrag = volle Breite; alle anderen klein (zwei pro Reihe). Bilder werden nie beschnitten.
-// Hochformat und Quadrat («hoch») stehen bündig neben dem Text statt mit Farbrändern in einer Querformat-Fläche.
+// Ab 761px: Kachelraster mit 3 Spalten (bis 960px: 2), «gross: true» = 2 Spalten, Bild füllt die Bildfläche
+// (Ausschnitt: «vorschauFokus», sonst Mitte oben). Bis 760px: grosse Karten voll, kleine als Zeile, nichts beschnitten.
 import { Image } from 'astro:assets';
 import FormattedDate from './FormattedDate.astro';
 import { farbe } from '../lib/farben';
@@ -16,28 +16,40 @@ const istHoch = (post: Post) => {
 	const b = vorschauBild(post);
 	return !!b && b.src.width / b.src.height < 1.25;
 };
-// Volle Reihe: grosse Karten und kleine mit Hochformat/Quadrat.
-const volleReihe = (post: Post) => post.data.gross || istHoch(post);
 
-const gruppen: { jahr: number; items: { post: Post; i: number; allein: boolean }[] }[] = [];
+const gruppen: { jahr: number; items: { post: Post; i: number; s2: number; s3: number }[] }[] = [];
 posts.forEach((post, i) => {
 	const jahr = post.data.pubDate.getFullYear();
 	let g = gruppen[gruppen.length - 1];
 	if (!g || g.jahr !== jahr) gruppen.push((g = { jahr, items: [] }));
-	g.items.push({ post, i, allein: false });
+	g.items.push({ post, i, s2: 1, s3: 1 });
 });
-// Kleine Karte ohne Nachbarin (vor einer grossen oder am Jahresende): volle Breite, damit keine Lücke bleibt.
-// Das Script auf der Seite rechnet das nach Filter und «Mehr anzeigen» neu.
-for (const g of gruppen) {
-	let lauf = 0;
-	g.items.forEach((x, n) => {
-		if (volleReihe(x.post)) return;
-		lauf++;
-		const naechste = g.items[n + 1];
-		if (!naechste || volleReihe(naechste.post)) {
-			x.allein = lauf % 2 === 1;
-			lauf = 0;
+
+// Breite je Kachel: streng nach Datum. Passt die nächste nicht mehr in die Zeile oder endet das Jahr,
+// wird die vorherige bzw. letzte breiter, so bleibt nie eine Lücke.
+// Dasselbe rechnet das Script auf der Seite nach Filter und «Mehr anzeigen» neu.
+const breiten = (gross: boolean[], spalten: number) => {
+	const w: number[] = [];
+	let belegt = 0;
+	gross.forEach((g) => {
+		const b = g ? 2 : 1;
+		if (belegt + b > spalten) {
+			w[w.length - 1] += spalten - belegt;
+			belegt = 0;
 		}
+		w.push(b);
+		belegt = (belegt + b) % spalten;
+	});
+	if (belegt) w[w.length - 1] += spalten - belegt;
+	return w;
+};
+for (const g of gruppen) {
+	const gross = g.items.map((x) => x.post.data.gross);
+	const s2 = breiten(gross, 2);
+	const s3 = breiten(gross, 3);
+	g.items.forEach((x, n) => {
+		x.s2 = s2[n];
+		x.s3 = s3[n];
 	});
 }
 ---
@@ -47,25 +59,32 @@ for (const g of gruppen) {
 		<section class="jahr-gruppe" data-jahr-gruppe={g.jahr} aria-labelledby={`jahr-${g.jahr}`}>
 			<h2 class="jahr-titel" id={`jahr-${g.jahr}`}>{g.jahr}</h2>
 			<ul class="bk">
-				{g.items.map(({ post, i, allein }) => {
+				{g.items.map(({ post, i, s2, s3 }) => {
 					const bild = vorschauBild(post);
 					const { f, i: tinte } = farbe(post.data);
 					const gross = post.data.gross;
+					const hoch = istHoch(post);
+					// Desktop: die Bildfläche wird gefüllt, breite Bilder brauchen darum mehr Pixel als die Kachel breit ist.
+					const px = bild ? Math.round(Math.max(gross ? 720 : 360, (gross ? 420 : 280) * (bild.src.width / bild.src.height))) : 0;
 					return (
 						<li
-							class:list={[{ gross, allein, hoch: istHoch(post), ohne: !bild }]}
+							class:list={[{ gross, hoch, breit: !!bild && bild.src.width / bild.src.height > 1.6, ohne: !bild }]}
+							data-s2={s2}
+							data-s3={s3}
 							data-jahr={g.jahr}
 							data-themen={post.data.tags.map(themaSlug).join(' ')}
 						>
-							<a href={`/blog/${post.id}/`} style={`--f:${f};--i:${tinte}`}>
+							<a
+								href={`/blog/${post.id}/`}
+								style={`--f:${f};--i:${tinte}${bild?.fokus ? `;--fokus:${bild.fokus}` : ''}`}
+							>
 								{bild && (
 									<span class="bk-bild" aria-hidden="true">
 										<Image
 											src={bild.src}
 											alt=""
-											widths={gross ? [480, 800, 1200] : [240, 480, 800]}
-											sizes={gross ? '(max-width: 760px) 100vw, 680px' : istHoch(post) ? '(max-width: 760px) 38vw, 375px' : '(max-width: 760px) 38vw, 580px'}
-											style={istHoch(post) && bild.fokus ? `object-position:${bild.fokus}` : undefined}
+											widths={gross ? [480, 800, 1200, 1600] : [240, 480, 800, 1200]}
+											sizes={`(max-width: 760px) ${gross ? '100vw' : '38vw'}, ${px}px`}
 											loading={i < 2 ? 'eager' : 'lazy'}
 											decoding="async"
 										/>
@@ -94,7 +113,7 @@ for (const g of gruppen) {
 		margin: 0;
 		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 24px;
 	}
 	li {
@@ -103,11 +122,6 @@ for (const g of gruppen) {
 	}
 	li[hidden] {
 		display: none;
-	}
-	li.gross,
-	li.hoch,
-	li.allein {
-		grid-column: 1 / -1;
 	}
 	a {
 		display: flex;
@@ -132,15 +146,10 @@ for (const g of gruppen) {
 	}
 	.bk-bild {
 		display: block;
-		padding: 16px 16px 0;
 	}
-	/* feste Fläche, Bild ganz sichtbar (contain): nichts wird abgeschnitten */
 	.bk-bild :global(img) {
 		display: block;
 		width: 100%;
-		height: auto;
-		aspect-ratio: 3 / 2;
-		object-fit: contain;
 	}
 	.bk-text {
 		display: flex;
@@ -167,38 +176,187 @@ for (const g of gruppen) {
 		line-height: 1.45;
 	}
 
-	.gross .bk-titel {
-		font-size: clamp(1.875rem, 4.2vw, 3rem);
-		line-height: 1.05;
+	/* ---------- Desktop: Kachelraster ---------- */
+	@media (min-width: 761px) {
+		li[data-s3='2'] {
+			grid-column: span 2;
+		}
+		li[data-s3='3'] {
+			grid-column: 1 / -1;
+		}
+		/* Bildfläche: Grundform 4:3. In höheren Zeilen wächst sie mit, aber nur so weit, dass nicht zu viel
+		   wegfällt (breite Bilder gar nicht); den Rest füllt die Farbfläche unter dem Text. */
+		li {
+			container-type: inline-size;
+		}
+		.bk-text {
+			flex: 1 0 auto;
+		}
+		.bk-bild {
+			position: relative;
+			flex: 1 0 auto;
+			width: 100%;
+			aspect-ratio: 4 / 3;
+			max-height: 80cqw;
+			overflow: hidden;
+		}
+		li.breit .bk-bild {
+			max-height: 75cqw;
+		}
+		li.hoch .bk-bild {
+			max-height: 110cqw;
+		}
+		.bk-bild :global(img) {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+			object-fit: cover;
+			object-position: var(--fokus, 50% 0%);
+		}
+		.bk-titel {
+			font-size: 1.375rem;
+			line-height: 1.18;
+		}
+		.bk-desc {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 4;
+			line-clamp: 4;
+			overflow: hidden;
+		}
+		.ohne .bk-text {
+			flex: 1;
+			justify-content: flex-end;
+			min-height: 16rem;
+		}
+
+		/* ohne Bild: grösserer Titel, damit die Fläche nicht leer wirkt */
+		li.ohne[data-s3='1'] .bk-titel {
+			font-size: 1.875rem;
+			line-height: 1.1;
+		}
+
+		/* zwei Spalten */
+		li[data-s3='2'] .bk-bild {
+			aspect-ratio: 16 / 9;
+		}
+		li[data-s3='2'] .bk-text {
+			padding: 20px 28px 28px;
+		}
+		.gross .bk-titel {
+			font-size: clamp(1.75rem, 3vw, 2.25rem);
+			line-height: 1.08;
+		}
+		.gross .bk-desc {
+			font-size: 1.125rem;
+		}
 	}
-	.gross .bk-desc {
-		font-size: 1.125rem;
-	}
-	.gross.ohne .bk-text {
-		padding-block: clamp(32px, 6vw, 72px);
-		padding-inline: clamp(20px, 4vw, 48px);
+	@media (min-width: 961px) {
+		/* Hochformat/Quadrat über zwei Spalten: Bild links, sonst würde zu viel weggeschnitten */
+		li.hoch[data-s3='2'] a {
+			flex-direction: row;
+		}
+		li.hoch[data-s3='2'] .bk-bild {
+			flex: 0 0 50%;
+			width: 50%;
+			min-height: 100%;
+			aspect-ratio: 4 / 5;
+		}
+		li.hoch[data-s3='2'] .bk-text {
+			flex: 1;
+			justify-content: center;
+			padding: 24px 28px;
+		}
+
+		/* ganze Zeile: Bild links, Text rechts */
+		li[data-s3='3'] a {
+			flex-direction: row;
+		}
+		li[data-s3='3'] .bk-bild {
+			flex: 0 0 58%;
+			width: 58%;
+			aspect-ratio: 16 / 10;
+		}
+		li.hoch[data-s3='3'] .bk-bild {
+			flex-basis: 40%;
+			width: 40%;
+			aspect-ratio: 1;
+		}
+		li[data-s3='3'] .bk-text {
+			flex: 1;
+			justify-content: center;
+			padding: 32px 40px;
+		}
+		li[data-s3='3'] .bk-titel {
+			font-size: clamp(1.75rem, 3vw, 2.25rem);
+			line-height: 1.08;
+		}
+		li[data-s3='3'] .bk-desc {
+			font-size: 1.125rem;
+		}
+		li[data-s3='3'].ohne .bk-text {
+			padding-block: 56px;
+		}
 	}
 
-	@media (min-width: 761px) {
-		.gross:not(.ohne) a {
-			display: grid;
-			grid-template-columns: 7fr 5fr;
-			align-items: center;
+	/* schmaler Desktop / Tablet: zwei Spalten */
+	@media (min-width: 761px) and (max-width: 960px) {
+		.bk {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.gross:not(.ohne) .bk-bild {
-			padding: 24px 0 24px 24px;
+		li[data-s3] {
+			grid-column: span 1;
 		}
-		.gross .bk-text {
-			padding-inline: 32px;
+		li[data-s2='2'] {
+			grid-column: 1 / -1;
 		}
-		.allein:not(.ohne) a {
+		/* die 3-Spalten-Formen zurücksetzen */
+		li[data-s3='2'] .bk-bild {
+			aspect-ratio: 4 / 3;
+		}
+		li[data-s3='2'] .bk-text {
+			padding: 16px 20px 24px;
+		}
+		li[data-s2='2'] a {
 			flex-direction: row;
-			align-items: center;
 		}
-		.allein .bk-bild {
-			flex: none;
-			width: 34%;
-			padding: 16px 0 16px 16px;
+		li[data-s2='2'] .bk-bild {
+			flex: 0 0 55%;
+			width: 55%;
+			aspect-ratio: 4 / 3;
+		}
+		li.hoch[data-s2='2'] .bk-bild {
+			flex-basis: 45%;
+			width: 45%;
+			aspect-ratio: 4 / 5;
+		}
+		li[data-s2='2'] .bk-text {
+			flex: 1;
+			justify-content: center;
+			padding: 20px 24px;
+		}
+	}
+
+	/* ---------- Mobile (bis 760px) ---------- */
+	@media (max-width: 760px) {
+		.bk-bild {
+			padding: 16px 16px 0;
+		}
+		.bk-bild :global(img) {
+			height: auto;
+			aspect-ratio: 3 / 2;
+			object-fit: contain;
+		}
+		.gross .bk-titel {
+			font-size: clamp(1.875rem, 4.2vw, 3rem);
+			line-height: 1.05;
+		}
+		.gross .bk-desc {
+			font-size: 1.125rem;
+		}
+		.gross.ohne .bk-text {
+			padding-block: clamp(32px, 6vw, 72px);
+			padding-inline: clamp(20px, 4vw, 48px);
 		}
 	}
 	@media (max-width: 760px) {
@@ -232,43 +390,13 @@ for (const g of gruppen) {
 		}
 	}
 
-	/* Hochformat und Quadrat: Bild in seiner Form, bündig am Kartenrand */
-	@media (min-width: 761px) {
-		li.hoch a {
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-		}
-		li.hoch .bk-bild {
-			flex: none;
-			width: auto;
-			padding: 0;
-		}
-		li.hoch .bk-bild :global(img) {
-			width: auto;
-			height: 18rem;
-			aspect-ratio: auto;
-		}
-		li.gross.hoch:not(.ohne) a {
-			display: flex;
-		}
-		li.gross.hoch:not(.ohne) .bk-bild {
-			padding: 0;
-		}
-		li.gross.hoch .bk-bild :global(img) {
-			height: 32rem;
-		}
-		li.hoch .bk-text {
-			flex: 1;
-			padding-inline: 32px;
-		}
-	}
 	@media (max-width: 760px) {
 		li.hoch .bk-bild {
 			padding: 0;
 		}
 		li.hoch .bk-bild :global(img) {
 			aspect-ratio: auto;
+			object-position: var(--fokus, 50% 50%);
 		}
 		/* sehr hohe Bilder höchstens 4:5; der Ausschnitt (vorschauFokus) enthält die Köpfe */
 		li.gross.hoch .bk-bild :global(img) {

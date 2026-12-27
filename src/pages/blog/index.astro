@@ -44,6 +44,8 @@ const posts = await getPosts();
 			.mehr button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 			.jahr-gruppe[hidden] { display: none; }
 			main.blog > * { max-width: none; }
+			/* Kachelraster: Inhalt höchstens 1100px, mittig */
+			@media (min-width: 761px) { main.blog { max-width: calc(1100px + 2 * var(--gutter)); } }
 		</style>
 	</head>
 	<body>
@@ -78,6 +80,19 @@ const posts = await getPosts();
 					return (!filter.von || jahr >= Number(filter.von)) && (!filter.bis || jahr <= Number(filter.bis));
 				}
 				function passt(li) { return themaOk(li) && jahrOk(Number(li.getAttribute('data-jahr'))); }
+				// Breite je Kachel (data-s2 / data-s3), gleiche Regel wie in BlogKarten.astro: streng nach Datum,
+				// «gross» = 2 Spalten; wo die Zeile nicht aufgeht, wird die vorherige bzw. letzte Kachel breiter.
+				function breiten(lis, spalten) {
+					var w = [], belegt = 0;
+					lis.forEach(function (li) {
+						var b = li.classList.contains('gross') ? 2 : 1;
+						if (belegt + b > spalten) { w[w.length - 1] += spalten - belegt; belegt = 0; }
+						w.push(b);
+						belegt = (belegt + b) % spalten;
+					});
+					if (belegt) w[w.length - 1] += spalten - belegt;
+					lis.forEach(function (li, n) { li.setAttribute('data-s' + spalten, w[n]); });
+				}
 				function zeichnen(fokusAb) {
 					var gezeigt = 0, ersterNeu = null;
 					items.forEach(function (li) {
@@ -87,22 +102,10 @@ const posts = await getPosts();
 						if (an) gezeigt++;
 					});
 					gruppen.forEach(function (g) {
-						g.hidden = !g.querySelector('li:not([hidden])');
-						// Einzelne kleine Karte in einer Reihe: volle Breite, damit keine Lücke bleibt.
-						// Grosse und hochformatige/quadratische Karten füllen ihre Reihe allein.
-						var volleReihe = function (li) { return li.classList.contains('gross') || li.classList.contains('hoch'); };
 						var sichtbar = Array.prototype.slice.call(g.querySelectorAll('li:not([hidden])'));
-						var lauf = 0;
-						sichtbar.forEach(function (li, n) {
-							li.classList.remove('allein');
-							if (volleReihe(li)) return;
-							lauf++;
-							var naechste = sichtbar[n + 1];
-							if (!naechste || volleReihe(naechste)) {
-								li.classList.toggle('allein', lauf % 2 === 1);
-								lauf = 0;
-							}
-						});
+						g.hidden = !sichtbar.length;
+						breiten(sichtbar, 2);
+						breiten(sichtbar, 3);
 					});
 					var treffer = items.filter(passt).length;
 					var rest = treffer - gezeigt;
