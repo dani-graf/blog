@@ -6,14 +6,15 @@ import MedienLogo from './MedienLogo.astro';
 interface Props {
 	tags: string[];
 	datum: Date;
+	sichtbar?: number;
 }
-const { tags, datum } = Astro.props;
+const { tags, datum, sichtbar = 3 } = Astro.props;
 const gemeinsam = (m: { themen?: string[] }) => (m.themen ?? []).filter((t) => tags.includes(t)).length;
 const abstand = (m: { datum: string | null }) => (m.datum ? Math.abs(Date.parse(m.datum) - datum.valueOf()) : Infinity);
 const treffer = alle
 	.filter((m) => m.geprueft && m.link && gemeinsam(m) > 0)
 	.sort((a, b) => gemeinsam(b) - gemeinsam(a) || abstand(a) - abstand(b))
-	.slice(0, 4);
+	.slice(0, 9);
 const kurzDatum = (d: string | null) => (d ? d.split('-').reverse().join('.') : '');
 ---
 
@@ -22,8 +23,8 @@ const kurzDatum = (d: string | null) => (d ? d.split('-').reverse().join('.') : 
 		<section class="medien" aria-labelledby="medien-seite-titel">
 			<h2 id="medien-seite-titel">In den Medien</h2>
 			<ul>
-				{treffer.map((m) => (
-					<li>
+				{treffer.map((m, n) => (
+					<li class:list={{ extra: n >= sichtbar }}>
 						<MedienLogo medium={m.medium} />
 						<span class="text">
 							<span class="meta">{[m.medium, kurzDatum(m.datum)].filter(Boolean).join(' · ')}</span>
@@ -32,20 +33,21 @@ const kurzDatum = (d: string | null) => (d ? d.split('-').reverse().join('.') : 
 					</li>
 				))}
 			</ul>
+			{treffer.length > sichtbar && <label class="auf"><input type="checkbox" /><span class="zu-text">Mehr</span><span class="auf-text">Weniger</span></label>}
 		</section>
 	)
 }
 
 <style>
 	.medien {
-		margin: 0 0 1.25rem;
-		padding: 0.9rem 1rem 0.25rem;
+		margin: 0 0 1.5rem;
+		padding: 1.1rem 1.25rem 0.5rem;
 		border: 2px solid var(--rule);
 		border-radius: 4px;
 	}
 	h2 {
 		margin: 0 0 0.4rem;
-		font-size: 0.875rem;
+		font-size: 1.125rem;
 		font-weight: 700;
 	}
 	ul {
@@ -56,17 +58,17 @@ const kurzDatum = (d: string | null) => (d ? d.split('-').reverse().join('.') : 
 	li {
 		position: relative;
 		display: grid;
-		grid-template-columns: 2rem minmax(0, 1fr);
-		gap: 0.75rem;
-		padding: 0.7rem 0;
+		grid-template-columns: 3.25rem minmax(0, 1fr);
+		gap: 1rem;
+		padding: 0.9rem 0;
 		border-top: 1px solid var(--kontext-line);
 	}
 	li:first-child {
 		border-top: 0;
 	}
 	li :global(.medien-logo) {
-		width: 2rem;
-		height: 2rem;
+		width: 3.25rem;
+		height: 3.25rem;
 		display: grid;
 		place-items: center;
 		font-size: 0.75rem;
@@ -83,11 +85,11 @@ const kurzDatum = (d: string | null) => (d ? d.split('-').reverse().join('.') : 
 		min-width: 0;
 	}
 	.meta {
-		font-size: 0.78rem;
+		font-size: 0.875rem;
 		color: var(--muted);
 	}
 	a {
-		font-size: 0.95rem;
+		font-size: 1.125rem;
 		line-height: 1.35;
 		color: var(--text);
 		text-decoration: none;
@@ -101,5 +103,36 @@ const kurzDatum = (d: string | null) => (d ? d.split('-').reverse().join('.') : 
 	li:hover a,
 	a:focus-visible {
 		text-decoration: underline;
+	}
+	ul li.extra {
+		display: grid;
+	}
+	.medien:not(:has(.auf input:checked)) li.extra {
+		display: none;
+	}
+	.auf {
+		position: relative;
+		display: block;
+		padding: 0.75rem 0;
+		border-top: 1px solid var(--kontext-line);
+		font-weight: 700;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	.auf input {
+		position: absolute;
+		opacity: 0;
+		width: 1px;
+		height: 1px;
+	}
+	.auf:has(:focus-visible) {
+		outline: 2px solid currentColor;
+	}
+	.auf-text,
+	.auf:has(:checked) .zu-text {
+		display: none;
+	}
+	.auf:has(:checked) .auf-text {
+		display: inline;
 	}
 </style>

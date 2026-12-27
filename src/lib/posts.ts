@@ -104,15 +104,33 @@ export function verwandtePosts(aktuell: Post, alle: Post[], anzahl = 3): { posts
 /**
  * Rechte Spalte am Desktop: «gleich» = Beiträge mit dem Hauptthema, «weitere» = nach Zahl
  * gemeinsamer Themen (dann neuste). Kein Beitrag steht doppelt. `alle` ist neueste-zuerst.
+ * Je bis zu 9: die ersten sind sichtbar, der Rest hinter «Mehr».
  */
-export function seitenspalte(aktuell: Post, alle: Post[]): { thema?: string; gleich: Post[]; weitere: Post[] } {
+export function seitenspalte(aktuell: Post, alle: Post[]): { gleich: Post[]; weitere: Post[] } {
 	const tags = aktuell.data.tags;
 	const andere = alle.filter((p) => p.id !== aktuell.id);
-	const gleich = tags[0] ? andere.filter((p) => p.data.tags.includes(tags[0])).slice(0, 4) : [];
+	const gleich = tags[0] ? andere.filter((p) => p.data.tags.includes(tags[0])).slice(0, 9) : [];
 	const gemeinsam = (p: Post) => p.data.tags.filter((t) => tags.includes(t)).length;
 	const weitere = andere
 		.filter((p) => !gleich.includes(p))
 		.sort((a, b) => gemeinsam(b) - gemeinsam(a))
-		.slice(0, 3);
-	return { thema: gleich.length ? tags[0] : undefined, gleich, weitere };
+		.slice(0, 9);
+	return { gleich, weitere };
+}
+
+/**
+ * Was passt neben den Text? Kurze Beiträge bekommen weniger Kästen.
+ * Gezählt werden Wörter, eingebettete Bausteine und Bilder zählen wie 150 Wörter (LinkedIn, Instagram 300);
+ * ein Clip oder Bild ganz am Anfang steht im Kopf und zählt nicht.
+ */
+export function spaltenUmfang(body: string): { kaesten: 1 | 2 | 3; sichtbar: 2 | 3 } {
+	const text = body.replace(/\{\/\*[\s\S]*?\*\/\}/g, ' ').replace(/^import .*$/gm, ' ').trim();
+	const ohneKopf = text.replace(/^(<(Video|Bild)\b[^>]*\/>|!\[[^\]]*\]\([^)]*\))/, '');
+	const bausteine = (ohneKopf.match(/<(Video|LinkedIn|YouTube|Instagram|Bild|Box)\b|!\[/g) ?? []).length;
+	// LinkedIn- und Instagram-Kästen sind etwa doppelt so hoch wie die übrigen.
+	const hoch = (ohneKopf.match(/<(LinkedIn|Instagram)\b/g) ?? []).length;
+	const laenge = ohneKopf.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length + 150 * (bausteine + hoch);
+	if (laenge < 250) return { kaesten: 1, sichtbar: 2 };
+	if (laenge < 450) return { kaesten: 2, sichtbar: 2 };
+	return { kaesten: 3, sichtbar: 3 };
 }

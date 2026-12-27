@@ -2,7 +2,7 @@
 import { type CollectionEntry, render } from 'astro:content';
 import * as bausteine from '../../components/bausteine';
 import BlogPost from '../../layouts/BlogPost.astro';
-import { getPosts, verwandtePosts, seitenspalte } from '../../lib/posts';
+import { getPosts, verwandtePosts, seitenspalte, spaltenUmfang } from '../../lib/posts';
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
@@ -17,6 +17,6 @@ const { post, verwandte, spalte } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data} verwandte={verwandte} spalte={spalte}>
+<BlogPost {...post.data} verwandte={verwandte} spalte={spalte} umfang={spaltenUmfang(post.body ?? '')}>
 	<Content components={bausteine} />
 </BlogPost>

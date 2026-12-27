@@ -12,9 +12,9 @@ import { farbe } from '../lib/farben';
 import { teileKopfbild } from '../lib/kopfbild.mjs';
 import { type seitenspalte, type verwandtePosts, themaSlug } from '../lib/posts';
 
-type Props = CollectionEntry<'blog'>['data'] & { verwandte?: ReturnType<typeof verwandtePosts>; spalte?: ReturnType<typeof seitenspalte> };
+type Props = CollectionEntry<'blog'>['data'] & { verwandte?: ReturnType<typeof verwandtePosts>; spalte?: ReturnType<typeof seitenspalte>; umfang?: { kaesten: 1 | 2 | 3; sichtbar: 2 | 3 } };
 
-const { title, description, pubDate, updatedDate, heroImage, vorschau, vorschauAlt, tags, projekt, verwandte, spalte } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, vorschau, vorschauAlt, tags, projekt, verwandte, spalte, umfang = { kaesten: 3, sichtbar: 3 } } = Astro.props;
 const { f, i } = farbe({ projekt, tags });
 
 // Reihenfolge: Text, Box «Auch interessant für dich», Themen, Quellenhinweis (steht im Inhalt, siehe lib/quellenhinweis.mjs).
@@ -26,6 +26,9 @@ const [kopfbild, text] = teileKopfbild(inhalt, vorschauStamm);
 const ersatz = kopfbild ? undefined : (heroImage ?? (vorschau && !text.includes(`/${vorschauStamm}.`) ? vorschau : undefined));
 const mitBild = !!(kopfbild || ersatz);
 const hatSpalte = !!spalte && (spalte.gleich.length > 0 || spalte.weitere.length > 0);
+// Ohne Beiträge zum Hauptthema rücken die weiteren Vorschläge nach vorn.
+const erste = spalte && spalte.gleich.length > 0 ? spalte.gleich : (spalte?.weitere ?? []);
+const dritte = spalte && spalte.gleich.length > 0 ? spalte.weitere : [];
 const hatBox = !!verwandte && verwandte.posts.length > 0;
 ---
 
@@ -127,7 +130,7 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 			@media (min-width: 1100px) {
 				.lesen.mit-spalte {
 					display: grid;
-					grid-template-columns: minmax(0, 1fr) 22rem;
+					grid-template-columns: minmax(0, 1fr) 26rem;
 					column-gap: 3rem;
 					align-content: start;
 				}
@@ -259,9 +262,9 @@ const hatBox = !!verwandte && verwandte.posts.length > 0;
 			</article>
 			{hatSpalte && (
 				<aside class="seite">
-					{spalte!.gleich.length > 0 && <MehrZumThema schmal titel={`Mehr zu ‹${spalte!.thema}›`} posts={spalte!.gleich} />}
-					{spalte!.weitere.length > 0 && <MehrZumThema schmal posts={spalte!.weitere} />}
-					<MedienSpalte tags={tags} datum={pubDate} />
+					{erste.length > 0 && <MehrZumThema schmal titel="Weitere Beiträge" sichtbar={umfang.sichtbar} posts={erste} />}
+					{umfang.kaesten > 1 && <MedienSpalte tags={tags} datum={pubDate} sichtbar={umfang.sichtbar} />}
+					{umfang.kaesten > 2 && dritte.length > 0 && <MehrZumThema schmal sichtbar={umfang.sichtbar} posts={dritte} />}
 				</aside>
 			)}
 			<p class="zurueck unten"><a href="/blog/" data-zurueck>← Alle Beiträge</a></p>

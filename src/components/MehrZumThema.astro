@@ -9,8 +9,10 @@ interface Props {
 	titel?: string;
 	/** schmale Fassung für die rechte Spalte */
 	schmal?: boolean;
+	/** so viele sofort, der Rest hinter «Mehr» */
+	sichtbar?: number;
 }
-const { posts, titel = 'Auch interessant für dich', schmal = false } = Astro.props;
+const { posts, titel = 'Auch interessant für dich', schmal = false, sichtbar = Infinity } = Astro.props;
 const id = `mehr-${schmal ? 'seite-' : ''}${themaSlug(titel)}`;
 ---
 
@@ -18,18 +20,18 @@ const id = `mehr-${schmal ? 'seite-' : ''}${themaSlug(titel)}`;
 	<h2 id={id}>{titel}</h2>
 	<ul>
 		{
-			posts.map((post) => {
+			posts.map((post, n) => {
 				const bild = vorschauBild(post);
 				return (
-					<li>
+					<li class:list={{ extra: n >= sichtbar }}>
 						<span class="thumb" aria-hidden="true">
 							{bild ? (
 								<Image
 									src={bild.src}
 									alt=""
 									{...(bild.fokus
-										? { width: deckBreite(bild.src, 160, 107), style: `object-position: ${bild.fokus}` }
-										: { width: 160, height: 107, fit: 'cover', position: 'top' })}
+										? { width: deckBreite(bild.src, schmal ? 208 : 160, schmal ? 139 : 107), style: `object-position: ${bild.fokus}` }
+										: { width: schmal ? 208 : 160, height: schmal ? 139 : 107, fit: 'cover', position: 'top' })}
 									densities={[1, 2]}
 									format="webp"
 									loading="lazy"
@@ -51,6 +53,7 @@ const id = `mehr-${schmal ? 'seite-' : ''}${themaSlug(titel)}`;
 			})
 		}
 	</ul>
+	{posts.length > sichtbar && <label class="auf"><input type="checkbox" />​<span class="zu-text">Mehr</span><span class="auf-text">Weniger</span></label>}
 </section>
 
 <style>
@@ -135,16 +138,51 @@ const id = `mehr-${schmal ? 'seite-' : ''}${themaSlug(titel)}`;
 		color: var(--muted);
 	}
 	.mehr.schmal {
-		margin: 0 0 1.25rem;
-		padding: 0.9rem 1rem 0.25rem;
+		margin: 0 0 1.5rem;
+		padding: 1.1rem 1.25rem 0.5rem;
+	}
+	.schmal h2 {
+		font-size: 1.125rem;
+		color: var(--text);
 	}
 	.schmal li {
-		grid-template-columns: 4.5rem minmax(0, 1fr);
-		gap: 0.75rem;
-		padding: 0.75rem 0;
+		grid-template-columns: 9rem minmax(0, 1fr);
+		gap: 1rem;
+		padding: 0.9rem 0;
+	}
+	.schmal .meta {
+		font-size: 0.875rem;
 	}
 	.schmal .mehr-titel {
-		font-size: 0.98rem;
+		font-size: 1.125rem;
+	}
+	.mehr:not(:has(.auf input:checked)) li.extra {
+		display: none;
+	}
+	.auf {
+		position: relative;
+		display: block;
+		padding: 0.75rem 0;
+		border-top: 1px solid var(--kontext-line);
+		font-weight: 700;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	.auf input {
+		position: absolute;
+		opacity: 0;
+		width: 1px;
+		height: 1px;
+	}
+	.auf:has(:focus-visible) {
+		outline: 2px solid currentColor;
+	}
+	.auf-text,
+	.auf:has(:checked) .zu-text {
+		display: none;
+	}
+	.auf:has(:checked) .auf-text {
+		display: inline;
 	}
 	@media (max-width: 560px) {
 		.mehr {
